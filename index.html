@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Biodata Al Faathir Febrian</title>
+  <style>
+    /* ====== Gaya Umum ====== */
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #1e1e2f, #2a2a72, #009ffd);
+      color: white;
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+    }
+
+    header {
+      text-align: center;
+      padding: 60px 20px;
+      background: rgba(0, 0, 0, 0.3);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 0 20px rgba(0,0,0,0.5);
+      animation: fadeInDown 1.5s ease;
+    }
+
+    header h1 {
+      font-size: 2.8em;
+      letter-spacing: 2px;
+      text-shadow: 0 0 10px #00e0ff;
+    }
+
+    header p {
+      font-size: 1.2em;
+      opacity: 0.8;
+    }
+
+    /* ====== Bagian Konten ====== */
+    .container {
+      max-width: 900px;
+      margin: 50px auto;
+      background: rgba(255,255,255,0.1);
+      padding: 40px;
+      border-radius: 20px;
+      box-shadow: 0 0 25px rgba(0,0,0,0.3);
+      animation: fadeInUp 1.5s ease;
+    }
+
+    .foto {
+      text-align: center;
+    }
+
+    .foto img {
+      width: 160px;
+      height: 160px;
+      border-radius: 50%;
+      border: 3px solid #00e0ff;
+      box-shadow: 0 0 20px #00e0ff;
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+    }
+
+    .foto img:hover {
+      transform: scale(1.1);
+      box-shadow: 0 0 30px #00ffff;
+    }
+
+    .biodata {
+      margin-top: 30px;
+    }
+
+    .biodata h2 {
+      text-align: center;
+      color: #00e0ff;
+    }
+
+    table {
+      width: 100%;
+      margin-top: 20px;
+      border-collapse: collapse;
+    }
+
+    td {
+      padding: 12px 10px;
+      border-bottom: 1px solid rgba(255,255,255,0.2);
+    }
+
+    td:first-child {
+      font-weight: bold;
+      color: #00e0ff;
+      width: 40%;
+    }
+
+    /* ====== Efek Animasi ====== */
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(40px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeInDown {
+      from { opacity: 0; transform: translateY(-40px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ====== Footer ====== */
+    footer {
+      text-align: center;
+      padding: 20px;
+      font-size: 0.9em;
+      opacity: 0.7;
+    }
+
+    footer:hover {
+      opacity: 1;
+      color: #00ffff;
+      transition: 0.5s;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>✨ BIODATA DIRI ✨</h1>
+    <p>Selamat datang di halaman pribadi Al Faathir Febrian</p>
+  </header>
+
+  <div class="container">
+    <div class="foto">
+      <img src="https://i.pinimg.com/564x/f2/03/9a/f2039a2f2b1b12efb4f912af99e0f9c5.jpg" alt="Foto Al Faathir Febrian">
+    </div>
+
+    <div class="biodata">
+      <h2>🧠 Tentang Saya</h2>
+      <table>
+        <tr><td>Nama Lengkap</td><td>Al Faathir Febrian</td></tr>
+        <tr><td>Tempat, Tanggal Lahir</td><td>Jakarta, 15 Februari 2008</td></tr>
+        <tr><td>Alamat</td><td>Jl. Merdeka No. 10, Jakarta</td></tr>
+        <tr><td>Sekolah</td><td>SMK Teknologi dan Komputer</td></tr>
+        <tr><td>Jurusan</td><td>Teknik Komputer dan Jaringan (TKJ)</td></tr>
+        <tr><td>Hobi</td><td>Ngoding, Desain Web, Main Game</td></tr>
+        <tr><td>Cita-cita</td><td>Menjadi Web Developer Profesional</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <footer>
+    © 2025 Al Faathir Febrian | Dibuat dengan ❤️ dan CSS Animations
+  </footer>
+
+</body>
+</html>
