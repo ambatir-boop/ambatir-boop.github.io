@@ -1,150 +1,212 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Biodata Al Faathir Febrian</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TokoKita - Penjualan Barang Online</title>
   <style>
-    /* ====== Gaya Umum ====== */
+    /* Warna & animasi dasar */
+    :root {
+      --utama: #4CAF50;
+      --sekunder: #2C3E50;
+      --putih: #fff;
+      --abu: #f5f5f5;
+    }
+
     body {
-      font-family: 'Poppins', sans-serif;
-      background: linear-gradient(135deg, #1e1e2f, #2a2a72, #009ffd);
-      color: white;
       margin: 0;
-      padding: 0;
-      overflow-x: hidden;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #74ebd5, #ACB6E5);
+      color: var(--sekunder);
     }
 
     header {
+      background: var(--utama);
+      color: var(--putih);
+      padding: 15px 0;
       text-align: center;
-      padding: 60px 20px;
-      background: rgba(0, 0, 0, 0.3);
-      backdrop-filter: blur(10px);
-      box-shadow: 0 0 20px rgba(0,0,0,0.5);
-      animation: fadeInDown 1.5s ease;
-    }
-
-    header h1 {
-      font-size: 2.8em;
-      letter-spacing: 2px;
-      text-shadow: 0 0 10px #00e0ff;
-    }
-
-    header p {
-      font-size: 1.2em;
-      opacity: 0.8;
-    }
-
-    /* ====== Bagian Konten ====== */
-    .container {
-      max-width: 900px;
-      margin: 50px auto;
-      background: rgba(255,255,255,0.1);
-      padding: 40px;
-      border-radius: 20px;
-      box-shadow: 0 0 25px rgba(0,0,0,0.3);
-      animation: fadeInUp 1.5s ease;
-    }
-
-    .foto {
-      text-align: center;
-    }
-
-    .foto img {
-      width: 160px;
-      height: 160px;
-      border-radius: 50%;
-      border: 3px solid #00e0ff;
-      box-shadow: 0 0 20px #00e0ff;
-      transition: transform 0.4s ease, box-shadow 0.4s ease;
-    }
-
-    .foto img:hover {
-      transform: scale(1.1);
-      box-shadow: 0 0 30px #00ffff;
-    }
-
-    .biodata {
-      margin-top: 30px;
-    }
-
-    .biodata h2 {
-      text-align: center;
-      color: #00e0ff;
-    }
-
-    table {
-      width: 100%;
-      margin-top: 20px;
-      border-collapse: collapse;
-    }
-
-    td {
-      padding: 12px 10px;
-      border-bottom: 1px solid rgba(255,255,255,0.2);
-    }
-
-    td:first-child {
+      font-size: 1.8em;
       font-weight: bold;
-      color: #00e0ff;
-      width: 40%;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
     }
 
-    /* ====== Efek Animasi ====== */
-    @keyframes fadeInUp {
-      from { opacity: 0; transform: translateY(40px); }
-      to { opacity: 1; transform: translateY(0); }
+    nav {
+      background: var(--sekunder);
+      display: flex;
+      justify-content: center;
+      gap: 25px;
+      padding: 10px;
     }
 
-    @keyframes fadeInDown {
-      from { opacity: 0; transform: translateY(-40px); }
-      to { opacity: 1; transform: translateY(0); }
+    nav a {
+      color: var(--putih);
+      text-decoration: none;
+      font-weight: bold;
+      transition: 0.3s;
     }
 
-    /* ====== Footer ====== */
-    footer {
-      text-align: center;
+    nav a:hover {
+      color: #FFD700;
+      transform: scale(1.1);
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 30px auto;
       padding: 20px;
-      font-size: 0.9em;
-      opacity: 0.7;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 20px;
     }
 
-    footer:hover {
-      opacity: 1;
-      color: #00ffff;
-      transition: 0.5s;
+    .produk {
+      background: var(--putih);
+      border-radius: 15px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      padding: 15px;
+      text-align: center;
+      transition: transform 0.3s, box-shadow 0.3s;
+      animation: fadeIn 0.8s ease forwards;
     }
+
+    .produk:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+    }
+
+    .produk img {
+      width: 100%;
+      border-radius: 10px;
+    }
+
+    .produk h3 {
+      margin: 10px 0;
+      color: var(--sekunder);
+    }
+
+    .produk p {
+      color: #666;
+      margin: 5px 0;
+    }
+
+    .produk button {
+      background: var(--utama);
+      color: var(--putih);
+      border: none;
+      padding: 10px 15px;
+      border-radius: 25px;
+      cursor: pointer;
+      transition: background 0.3s, transform 0.2s;
+    }
+
+    .produk button:hover {
+      background: #45a049;
+      transform: scale(1.1);
+    }
+
+    .keranjang {
+      background: var(--putih);
+      border-radius: 15px;
+      margin: 30px auto;
+      max-width: 600px;
+      padding: 20px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    footer {
+      background: var(--sekunder);
+      color: var(--putih);
+      text-align: center;
+      padding: 15px;
+      margin-top: 40px;
+    }
+
+    @keyframes fadeIn {
+      from {opacity: 0; transform: translateY(10px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+
   </style>
 </head>
 <body>
-
   <header>
-    <h1>✨ BIODATA DIRI ✨</h1>
-    <p>Selamat datang di halaman pribadi Al Faathir Febrian</p>
+    🛍️ TokoKita - Belanja Mudah, Cepat & Aman
   </header>
 
-  <div class="container">
-    <div class="foto">
-      <img src="https://i.pinimg.com/564x/f2/03/9a/f2039a2f2b1b12efb4f912af99e0f9c5.jpg" alt="Foto Al Faathir Febrian">
+  <nav>
+    <a href="#">Beranda</a>
+    <a href="#">Produk</a>
+    <a href="#">Tentang Kami</a>
+    <a href="#">Kontak</a>
+  </nav>
+
+  <section class="container">
+    <div class="produk">
+      <img src="https://via.placeholder.com/250x200?text=Sepatu+Keren" alt="Sepatu">
+      <h3>Sepatu Sport</h3>
+      <p>Rp 250.000</p>
+      <button onclick="tambahKeranjang('Sepatu Sport', 250000)">Tambah ke Keranjang</button>
     </div>
 
-    <div class="biodata">
-      <h2>🧠 Tentang Saya</h2>
-      <table>
-        <tr><td>Nama Lengkap</td><td>Al Faathir Febrian</td></tr>
-        <tr><td>Tempat, Tanggal Lahir</td><td>Jakarta, 15 Februari 2008</td></tr>
-        <tr><td>Alamat</td><td>Jl. Merdeka No. 10, Jakarta</td></tr>
-        <tr><td>Sekolah</td><td>SMK Teknologi dan Komputer</td></tr>
-        <tr><td>Jurusan</td><td>Teknik Komputer dan Jaringan (TKJ)</td></tr>
-        <tr><td>Hobi</td><td>Ngoding, Desain Web, Main Game</td></tr>
-        <tr><td>Cita-cita</td><td>Menjadi Web Developer Profesional</td></tr>
-      </table>
+    <div class="produk">
+      <img src="https://via.placeholder.com/250x200?text=Tas+Stylish" alt="Tas">
+      <h3>Tas Stylish</h3>
+      <p>Rp 150.000</p>
+      <button onclick="tambahKeranjang('Tas Stylish', 150000)">Tambah ke Keranjang</button>
     </div>
-  </div>
+
+    <div class="produk">
+      <img src="https://via.placeholder.com/250x200?text=Jam+Tangan" alt="Jam">
+      <h3>Jam Tangan</h3>
+      <p>Rp 300.000</p>
+      <button onclick="tambahKeranjang('Jam Tangan', 300000)">Tambah ke Keranjang</button>
+    </div>
+
+    <div class="produk">
+      <img src="https://via.placeholder.com/250x200?text=Headset+Gaming" alt="Headset">
+      <h3>Headset Gaming</h3>
+      <p>Rp 200.000</p>
+      <button onclick="tambahKeranjang('Headset Gaming', 200000)">Tambah ke Keranjang</button>
+    </div>
+  </section>
+
+  <section class="keranjang" id="keranjang">
+    <h2>🛒 Keranjang Belanja</h2>
+    <ul id="daftarKeranjang"></ul>
+    <h3 id="total">Total: Rp 0</h3>
+    <button onclick="checkout()">Checkout</button>
+  </section>
 
   <footer>
-    © 2025 Al Faathir Febrian | Dibuat dengan ❤️ dan CSS Animations
+    © 2025 TokoKita | Dibuat dengan ❤️ oleh Al Faathir Febrian
   </footer>
 
+  <script>
+    let total = 0;
+    const daftarKeranjang = document.getElementById("daftarKeranjang");
+    const totalTeks = document.getElementById("total");
+
+    function tambahKeranjang(nama, harga) {
+      const item = document.createElement("li");
+      item.textContent = `${nama} - Rp ${harga.toLocaleString()}`;
+      daftarKeranjang.appendChild(item);
+      total += harga;
+      totalTeks.textContent = `Total: Rp ${total.toLocaleString()}`;
+    }
+
+    function checkout() {
+      if (total === 0) {
+        alert("Keranjang masih kosong!");
+      } else {
+        alert("Terima kasih sudah berbelanja di TokoKita!");
+        daftarKeranjang.innerHTML = "";
+        total = 0;
+        totalTeks.textContent = "Total: Rp 0";
+      }
+    }
+  </script>
 </body>
 </html>
