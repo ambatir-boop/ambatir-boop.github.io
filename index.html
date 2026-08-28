@@ -1,1450 +1,2717 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <title>Ambatir Store - Network & Computer Shop</title>
+<title>Ambatir Store - TJKT Marketplace</title>
 
-  <style>
-    * {
-      box-sizing: border-box;
-    }
+<style>
 
-    /* =========================
-       TEMA TERANG
-    ========================= */
+/* =====================================================
+   RESET
+===================================================== */
 
-    :root {
-      --bg: #eef6ff;
-      --card: #ffffff;
-      --text: #102a43;
-      --text2: #486581;
+* {
+  box-sizing: border-box;
+}
 
-      --primary: #0077ff;
-      --primary-dark: #005fcc;
-      --cyan: #00d9ff;
+html {
+  scroll-behavior: smooth;
+}
 
-      --nav: #071a2f;
-      --border: #d9e2ec;
 
-      --danger: #ff4757;
-      --success: #00c853;
+/* =====================================================
+   LIGHT MODE
+===================================================== */
 
-      --shadow: 0 8px 25px rgba(0, 70, 140, 0.15);
-    }
+:root {
 
+  --bg: #eef6ff;
+  --card: #ffffff;
 
-    /* =========================
-       TEMA GELAP
-    ========================= */
+  --text: #102a43;
+  --text2: #627d98;
 
-    body.dark {
-      --bg: #050b14;
-      --card: #0b1624;
-      --text: #e8f7ff;
-      --text2: #91a9bd;
+  --primary: #0077ff;
+  --primary-dark: #005dcc;
 
-      --primary: #00aaff;
-      --primary-dark: #0088cc;
-      --cyan: #00eaff;
+  --cyan: #00d9ff;
 
-      --nav: #02070d;
-      --border: #193047;
+  --nav: #06182c;
 
-      --danger: #ff4757;
-      --success: #00ff88;
+  --border: #d9e2ec;
 
-      --shadow: 0 8px 30px rgba(0, 217, 255, 0.12);
-    }
+  --success: #00c853;
+  --danger: #ff4757;
+  --warning: #ffb300;
 
+  --shadow:
+    0 8px 25px rgba(0,70,140,.15);
+}
 
-    /* =========================
-       BODY
-    ========================= */
 
-    body {
-      margin: 0;
-      font-family: Arial, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      transition: 0.3s;
-    }
+/* =====================================================
+   DARK MODE
+===================================================== */
 
+body.dark {
 
-    /* BACKGROUND GRID TKJ */
+  --bg: #050b14;
+  --card: #0b1624;
 
-    body::before {
-      content: "";
-      position: fixed;
-      inset: 0;
+  --text: #e8f7ff;
+  --text2: #91a9bd;
 
-      background-image:
-        linear-gradient(rgba(0,150,255,0.05) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(0,150,255,0.05) 1px, transparent 1px);
+  --primary: #00aaff;
+  --primary-dark: #0088cc;
 
-      background-size: 40px 40px;
+  --cyan: #00eaff;
 
-      pointer-events: none;
-      z-index: -1;
-    }
+  --nav: #02070d;
 
+  --border: #193047;
 
-    /* =========================
-       HEADER
-    ========================= */
+  --success: #00ff88;
+  --danger: #ff4757;
+  --warning: #ffc400;
 
-    header {
-      background:
-        linear-gradient(
-          135deg,
-          #06192e,
-          #003b66,
-          #0066a3
-        );
+  --shadow:
+    0 8px 30px rgba(0,217,255,.12);
+}
 
-      color: white;
 
-      padding: 25px 15px;
+/* =====================================================
+   BODY
+===================================================== */
 
-      text-align: center;
+body {
 
-      border-bottom: 2px solid var(--cyan);
+  margin: 0;
 
-      box-shadow:
-        0 5px 25px rgba(0, 174, 255, 0.25);
-    }
+  font-family: Arial, sans-serif;
 
+  background: var(--bg);
 
-    .logo {
-      font-size: 30px;
-      font-weight: bold;
+  color: var(--text);
 
-      color: var(--cyan);
+  transition: .3s;
+}
 
-      letter-spacing: 2px;
-    }
 
+/* GRID BACKGROUND */
 
-    .subtitle {
-      margin-top: 8px;
-      color: #d7f7ff;
-      font-size: 14px;
-    }
+body::before {
 
+  content: "";
 
-    /* =========================
-       STATUS NETWORK
-    ========================= */
+  position: fixed;
 
-    .network-status {
-      margin-top: 15px;
+  inset: 0;
 
-      font-family: monospace;
+  background-image:
 
-      font-size: 13px;
+    linear-gradient(
+      rgba(0,150,255,.04) 1px,
+      transparent 1px
+    ),
 
-      color: #00ff88;
-    }
+    linear-gradient(
+      90deg,
+      rgba(0,150,255,.04) 1px,
+      transparent 1px
+    );
 
+  background-size: 40px 40px;
 
-    .dot {
-      display: inline-block;
+  pointer-events: none;
 
-      width: 9px;
-      height: 9px;
+  z-index: -1;
+}
 
-      background: #00ff88;
 
-      border-radius: 50%;
+/* =====================================================
+   HEADER
+===================================================== */
 
-      box-shadow: 0 0 10px #00ff88;
+header {
 
-      margin-right: 5px;
-    }
+  background:
+    linear-gradient(
+      135deg,
+      #031329,
+      #00416b,
+      #0077aa
+    );
 
+  color: white;
 
-    /* =========================
-       NAVBAR
-    ========================= */
+  padding: 25px 15px;
 
-    nav {
-      background: var(--nav);
+  text-align: center;
 
-      display: flex;
+  border-bottom: 2px solid var(--cyan);
 
-      justify-content: center;
+  box-shadow:
+    0 5px 25px rgba(0,174,255,.25);
+}
 
-      align-items: center;
 
-      gap: 25px;
+.logo {
 
-      padding: 13px;
+  font-size: 30px;
 
-      position: sticky;
+  font-weight: bold;
 
-      top: 0;
+  color: var(--cyan);
 
-      z-index: 1000;
+  letter-spacing: 2px;
+}
 
-      box-shadow: 0 3px 15px rgba(0,0,0,0.25);
 
-      flex-wrap: wrap;
-    }
+.subtitle {
 
+  margin-top: 8px;
 
-    nav a {
-      color: white;
+  color: #d7f7ff;
 
-      text-decoration: none;
+  font-size: 14px;
+}
 
-      font-weight: bold;
 
-      cursor: pointer;
+.network-status {
 
-      transition: 0.3s;
-    }
+  margin-top: 15px;
 
+  font-family: monospace;
 
-    nav a:hover {
-      color: var(--cyan);
+  font-size: 13px;
 
-      text-shadow:
-        0 0 10px var(--cyan);
-    }
+  color: #00ff88;
+}
 
 
-    /* =========================
-       DARK MODE BUTTON
-    ========================= */
+.dot {
 
-    .theme-btn {
-      background: transparent;
+  display: inline-block;
 
-      border: 1px solid var(--cyan);
+  width: 9px;
 
-      color: var(--cyan);
+  height: 9px;
 
-      padding: 7px 12px;
+  background: #00ff88;
 
-      border-radius: 20px;
+  border-radius: 50%;
 
-      cursor: pointer;
+  box-shadow: 0 0 10px #00ff88;
 
-      font-weight: bold;
+  margin-right: 5px;
+}
 
-      transition: 0.3s;
-    }
 
+/* =====================================================
+   NAVBAR
+===================================================== */
 
-    .theme-btn:hover {
-      background: var(--cyan);
+nav {
 
-      color: #00121f;
-    }
+  background: var(--nav);
 
+  display: flex;
 
-    /* =========================
-       CART
-    ========================= */
+  justify-content: center;
 
-    .cart-link {
-      position: relative;
-    }
+  align-items: center;
 
+  gap: 20px;
 
-    .cart-count {
-      position: absolute;
+  padding: 13px;
 
-      top: -12px;
+  position: sticky;
 
-      right: -15px;
+  top: 0;
 
-      background: var(--danger);
+  z-index: 1000;
 
-      color: white;
+  box-shadow:
+    0 3px 15px rgba(0,0,0,.25);
 
-      font-size: 11px;
+  flex-wrap: wrap;
+}
 
-      padding: 3px 7px;
 
-      border-radius: 50%;
-    }
+nav a {
 
+  color: white;
 
-    /* =========================
-       HERO
-    ========================= */
+  text-decoration: none;
 
-    .hero {
-      max-width: 1100px;
+  font-weight: bold;
 
-      margin: 35px auto 10px;
+  cursor: pointer;
 
-      padding: 30px;
+  transition: .3s;
+}
 
-      text-align: center;
 
-      background: var(--card);
+nav a:hover {
 
-      border: 1px solid var(--border);
+  color: var(--cyan);
 
-      border-radius: 18px;
+  text-shadow:
+    0 0 10px var(--cyan);
+}
 
-      box-shadow: var(--shadow);
-    }
 
+/* =====================================================
+   SALDO
+===================================================== */
 
-    .hero h1 {
-      color: var(--primary);
+.saldo-nav {
 
-      margin-bottom: 10px;
-    }
+  background: #062b40;
 
+  border: 1px solid #00d9ff;
 
-    .hero p {
-      color: var(--text2);
-    }
+  color: #00eaff;
 
+  padding: 7px 12px;
 
-    .terminal {
-      background: #02070d;
+  border-radius: 20px;
 
-      color: #00ff88;
+  font-family: monospace;
 
-      padding: 15px;
+  cursor: pointer;
+}
 
-      border-radius: 10px;
 
-      text-align: left;
+/* =====================================================
+   THEME BUTTON
+===================================================== */
 
-      font-family: monospace;
+.theme-btn {
 
-      margin-top: 20px;
+  background: transparent;
 
-      overflow-x: auto;
-    }
+  border: 1px solid var(--cyan);
 
+  color: var(--cyan);
 
-    /* =========================
-       PRODUK
-    ========================= */
+  padding: 7px 12px;
 
-    .container {
-      max-width: 1100px;
+  border-radius: 20px;
 
-      margin: 25px auto;
+  cursor: pointer;
 
-      padding: 20px;
+  font-weight: bold;
+}
 
-      display: grid;
 
-      grid-template-columns:
-        repeat(auto-fit, minmax(230px, 1fr));
+.theme-btn:hover {
 
-      gap: 20px;
-    }
+  background: var(--cyan);
 
+  color: #00121f;
+}
 
-    .produk {
-      background: var(--card);
 
-      border: 1px solid var(--border);
+/* =====================================================
+   HERO
+===================================================== */
 
-      border-radius: 15px;
+.hero {
 
-      padding: 15px;
+  max-width: 1100px;
 
-      text-align: center;
+  margin: 30px auto;
 
-      box-shadow: var(--shadow);
+  padding: 30px;
 
-      transition: 0.3s;
+  text-align: center;
 
-      position: relative;
+  background: var(--card);
 
-      overflow: hidden;
-    }
+  border: 1px solid var(--border);
 
+  border-radius: 18px;
 
-    .produk::before {
-      content: "TJKT";
+  box-shadow: var(--shadow);
+}
 
-      position: absolute;
 
-      top: 10px;
+.hero h1 {
 
-      left: 10px;
+  color: var(--primary);
 
-      background: var(--primary);
+  margin-bottom: 10px;
+}
 
-      color: white;
 
-      padding: 4px 8px;
+.hero p {
 
-      font-size: 10px;
+  color: var(--text2);
+}
 
-      border-radius: 5px;
 
-      font-family: monospace;
-    }
+/* TERMINAL */
 
+.terminal {
 
-    .produk:hover {
-      transform: translateY(-8px);
+  background: #02070d;
 
-      border-color: var(--cyan);
+  color: #00ff88;
 
-      box-shadow:
-        0 10px 30px rgba(0,217,255,0.2);
-    }
+  padding: 15px;
 
+  border-radius: 10px;
 
-    .produk img {
-      width: 100%;
+  text-align: left;
 
-      height: 200px;
+  font-family: monospace;
 
-      object-fit: cover;
+  margin-top: 20px;
 
-      border-radius: 10px;
-    }
+  line-height: 1.7;
 
+  overflow-x: auto;
+}
 
-    .produk h3 {
-      margin: 12px 0 5px;
-    }
 
+/* =====================================================
+   SEARCH
+===================================================== */
 
-    .harga {
-      color: var(--primary);
+.search-area {
 
-      font-weight: bold;
+  max-width: 1100px;
 
-      font-size: 18px;
-    }
+  margin: auto;
 
+  padding: 0 20px;
+}
 
-    .produk button {
-      background: var(--primary);
 
-      color: white;
+.search-box {
 
-      border: none;
+  display: flex;
 
-      padding: 11px 18px;
+  gap: 10px;
 
-      border-radius: 8px;
+  margin-bottom: 15px;
+}
 
-      cursor: pointer;
 
-      font-weight: bold;
+.search-box input {
 
-      margin-top: 10px;
+  flex: 1;
 
-      transition: 0.3s;
-    }
+  padding: 14px;
 
+  border-radius: 10px;
 
-    .produk button:hover {
-      background: var(--primary-dark);
+  border: 1px solid var(--border);
 
-      box-shadow:
-        0 0 15px rgba(0,170,255,0.5);
-    }
+  background: var(--card);
 
+  color: var(--text);
 
-    /* =========================
-       KERANJANG
-    ========================= */
+  outline: none;
+}
 
-    #halamanKeranjang {
-      display: none;
 
-      max-width: 800px;
+.search-box input:focus {
 
-      margin: 30px auto;
+  border-color: var(--cyan);
 
-      padding: 20px;
-    }
+  box-shadow:
+    0 0 10px rgba(0,217,255,.2);
+}
 
 
-    .keranjang-box {
-      background: var(--card);
+/* =====================================================
+   KATEGORI
+===================================================== */
 
-      padding: 25px;
+.kategori {
 
-      border-radius: 15px;
+  display: flex;
 
-      border: 1px solid var(--border);
+  gap: 8px;
 
-      box-shadow: var(--shadow);
-    }
+  overflow-x: auto;
 
+  padding-bottom: 10px;
+}
 
-    .item-keranjang {
-      display: flex;
 
-      align-items: center;
+.kategori button {
 
-      gap: 15px;
+  border: 1px solid var(--border);
 
-      border-bottom: 1px solid var(--border);
+  background: var(--card);
 
-      padding: 15px 0;
-    }
+  color: var(--text);
 
+  padding: 9px 15px;
 
-    .item-keranjang img {
-      width: 80px;
+  border-radius: 20px;
 
-      height: 80px;
+  cursor: pointer;
 
-      object-fit: cover;
+  white-space: nowrap;
+}
 
-      border-radius: 10px;
-    }
 
+.kategori button:hover,
+.kategori button.active {
 
-    .item-info {
-      flex: 1;
-    }
+  background: var(--primary);
 
+  color: white;
 
-    .jumlah {
-      display: flex;
+  border-color: var(--primary);
+}
 
-      align-items: center;
 
-      gap: 8px;
+/* =====================================================
+   PRODUK
+===================================================== */
 
-      margin-top: 8px;
-    }
+.container {
 
+  max-width: 1100px;
 
-    .jumlah button {
-      border: none;
+  margin: 10px auto;
 
-      background: var(--primary);
+  padding: 20px;
 
-      color: white;
+  display: grid;
 
-      width: 28px;
+  grid-template-columns:
+    repeat(auto-fit,minmax(220px,1fr));
 
-      height: 28px;
+  gap: 20px;
+}
 
-      border-radius: 5px;
 
-      cursor: pointer;
-    }
+.produk {
 
+  background: var(--card);
 
-    .hapus {
-      background: var(--danger);
+  border: 1px solid var(--border);
 
-      color: white;
+  border-radius: 15px;
 
-      border: none;
+  padding: 15px;
 
-      padding: 8px 12px;
+  text-align: center;
 
-      border-radius: 7px;
+  box-shadow: var(--shadow);
 
-      cursor: pointer;
-    }
+  transition: .3s;
 
+  position: relative;
 
-    .total-box {
-      text-align: right;
+  overflow: hidden;
+}
 
-      margin-top: 20px;
 
-      font-size: 20px;
+.produk:hover {
 
-      font-weight: bold;
+  transform: translateY(-7px);
 
-      color: var(--primary);
-    }
+  border-color: var(--cyan);
 
+  box-shadow:
+    0 10px 30px rgba(0,217,255,.2);
+}
 
-    .checkout {
-      background: var(--success);
 
-      color: #00150a;
+.produk img {
 
-      border: none;
+  width: 100%;
 
-      padding: 13px 25px;
+  height: 180px;
 
-      border-radius: 8px;
+  object-fit: cover;
 
-      cursor: pointer;
+  border-radius: 10px;
+}
 
-      font-weight: bold;
 
-      margin-top: 15px;
-    }
+.badge {
 
+  display: inline-block;
 
-    .kembali {
-      background: var(--nav);
+  background: var(--primary);
 
-      color: white;
+  color: white;
 
-      border: none;
+  font-size: 10px;
 
-      padding: 10px 18px;
+  padding: 4px 8px;
 
-      border-radius: 8px;
+  border-radius: 5px;
 
-      cursor: pointer;
+  margin-top: 10px;
 
-      margin-bottom: 20px;
-    }
+  font-family: monospace;
+}
 
 
-    .kosong {
-      text-align: center;
+.produk h3 {
 
-      padding: 40px;
+  margin: 10px 0 5px;
+}
 
-      color: var(--text2);
-    }
 
+.deskripsi {
 
-    /* =========================
-       FOOTER
-    ========================= */
+  color: var(--text2);
 
-    footer {
-      background: var(--nav);
+  font-size: 13px;
 
-      color: white;
+  min-height: 35px;
+}
 
-      text-align: center;
 
-      padding: 25px;
+.harga {
 
-      margin-top: 40px;
+  color: var(--primary);
 
-      border-top: 2px solid var(--cyan);
+  font-size: 18px;
 
-      font-family: monospace;
-    }
+  font-weight: bold;
+}
 
 
-    /* =========================
-       HP
-    ========================= */
+.produk button {
 
-    @media (max-width: 600px) {
+  background: var(--primary);
 
-      nav {
-        gap: 12px;
+  color: white;
 
-        font-size: 13px;
-      }
+  border: none;
 
-      .logo {
-        font-size: 24px;
-      }
+  padding: 11px 18px;
 
-      .hero {
-        margin: 20px 12px;
-      }
+  border-radius: 8px;
 
-      .item-keranjang {
-        flex-wrap: wrap;
-      }
+  cursor: pointer;
 
-      .hapus {
-        width: 100%;
-      }
-    }
+  font-weight: bold;
 
-  </style>
+  width: 100%;
+}
+
+
+.produk button:hover {
+
+  background: var(--primary-dark);
+
+  box-shadow:
+    0 0 15px rgba(0,170,255,.5);
+}
+
+
+/* =====================================================
+   CART
+===================================================== */
+
+#halamanKeranjang {
+
+  display: none;
+
+  max-width: 850px;
+
+  margin: 30px auto;
+
+  padding: 20px;
+}
+
+
+.keranjang-box {
+
+  background: var(--card);
+
+  padding: 25px;
+
+  border-radius: 15px;
+
+  border: 1px solid var(--border);
+
+  box-shadow: var(--shadow);
+}
+
+
+.item-keranjang {
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 15px;
+
+  border-bottom: 1px solid var(--border);
+
+  padding: 15px 0;
+}
+
+
+.item-keranjang img {
+
+  width: 80px;
+
+  height: 80px;
+
+  object-fit: cover;
+
+  border-radius: 10px;
+}
+
+
+.item-info {
+
+  flex: 1;
+}
+
+
+.item-info h3 {
+
+  margin: 0 0 5px;
+}
+
+
+.jumlah {
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 8px;
+
+  margin-top: 8px;
+}
+
+
+.jumlah button {
+
+  border: none;
+
+  background: var(--primary);
+
+  color: white;
+
+  width: 28px;
+
+  height: 28px;
+
+  border-radius: 5px;
+
+  cursor: pointer;
+}
+
+
+.hapus {
+
+  background: var(--danger);
+
+  color: white;
+
+  border: none;
+
+  padding: 8px 12px;
+
+  border-radius: 7px;
+
+  cursor: pointer;
+}
+
+
+.total-box {
+
+  text-align: right;
+
+  margin-top: 20px;
+
+  font-size: 21px;
+
+  font-weight: bold;
+
+  color: var(--primary);
+}
+
+
+.checkout {
+
+  background: var(--success);
+
+  color: #00150a;
+
+  border: none;
+
+  padding: 13px 25px;
+
+  border-radius: 8px;
+
+  cursor: pointer;
+
+  font-weight: bold;
+
+  margin-top: 15px;
+}
+
+
+.kembali {
+
+  background: var(--nav);
+
+  color: white;
+
+  border: none;
+
+  padding: 10px 18px;
+
+  border-radius: 8px;
+
+  cursor: pointer;
+
+  margin-bottom: 20px;
+}
+
+
+/* =====================================================
+   MODAL
+===================================================== */
+
+.modal {
+
+  display: none;
+
+  position: fixed;
+
+  inset: 0;
+
+  background: rgba(0,0,0,.65);
+
+  z-index: 3000;
+
+  justify-content: center;
+
+  align-items: center;
+
+  padding: 20px;
+}
+
+
+.modal-box {
+
+  background: var(--card);
+
+  color: var(--text);
+
+  width: 100%;
+
+  max-width: 550px;
+
+  max-height: 90vh;
+
+  overflow-y: auto;
+
+  border-radius: 18px;
+
+  padding: 25px;
+
+  box-shadow:
+    0 15px 50px rgba(0,0,0,.4);
+}
+
+
+.modal-header {
+
+  display: flex;
+
+  justify-content: space-between;
+
+  align-items: center;
+
+  border-bottom: 1px solid var(--border);
+
+  padding-bottom: 12px;
+
+  margin-bottom: 20px;
+}
+
+
+.close {
+
+  background: none;
+
+  border: none;
+
+  font-size: 25px;
+
+  color: var(--text);
+
+  cursor: pointer;
+}
+
+
+/* =====================================================
+   FORM
+===================================================== */
+
+.form-group {
+
+  margin-bottom: 15px;
+}
+
+
+.form-group label {
+
+  display: block;
+
+  margin-bottom: 7px;
+
+  font-weight: bold;
+}
+
+
+.form-group input,
+.form-group textarea,
+.form-group select {
+
+  width: 100%;
+
+  padding: 12px;
+
+  border-radius: 8px;
+
+  border: 1px solid var(--border);
+
+  background: var(--bg);
+
+  color: var(--text);
+
+  font-family: inherit;
+
+  outline: none;
+}
+
+
+.form-group textarea {
+
+  min-height: 100px;
+
+  resize: vertical;
+}
+
+
+.payment-option {
+
+  display: block;
+
+  padding: 12px;
+
+  margin: 8px 0;
+
+  border: 1px solid var(--border);
+
+  border-radius: 10px;
+
+  cursor: pointer;
+}
+
+
+.payment-option:hover {
+
+  border-color: var(--primary);
+}
+
+
+.checkout-info {
+
+  background: var(--bg);
+
+  padding: 15px;
+
+  border-radius: 10px;
+
+  margin: 15px 0;
+}
+
+
+/* =====================================================
+   SALDO MODAL
+===================================================== */
+
+.saldo-besar {
+
+  text-align: center;
+
+  padding: 20px;
+
+  background:
+    linear-gradient(
+      135deg,
+      #003b66,
+      #0077aa
+    );
+
+  color: white;
+
+  border-radius: 12px;
+
+  margin-bottom: 20px;
+}
+
+
+.saldo-besar h2 {
+
+  color: #00eaff;
+
+  font-family: monospace;
+}
+
+
+/* =====================================================
+   FOOTER
+===================================================== */
+
+footer {
+
+  background: var(--nav);
+
+  color: white;
+
+  text-align: center;
+
+  padding: 25px;
+
+  margin-top: 40px;
+
+  border-top: 2px solid var(--cyan);
+
+  font-family: monospace;
+
+  line-height: 1.7;
+}
+
+
+/* =====================================================
+   EMPTY
+===================================================== */
+
+.kosong {
+
+  text-align: center;
+
+  padding: 40px;
+
+  color: var(--text2);
+}
+
+
+/* =====================================================
+   RESPONSIVE
+===================================================== */
+
+@media(max-width:600px) {
+
+  nav {
+
+    gap: 10px;
+
+    font-size: 12px;
+  }
+
+  .logo {
+
+    font-size: 24px;
+  }
+
+  .hero {
+
+    margin: 20px 12px;
+
+    padding: 20px;
+  }
+
+  .item-keranjang {
+
+    flex-wrap: wrap;
+  }
+
+  .hapus {
+
+    width: 100%;
+  }
+
+  .search-area {
+
+    padding: 0 12px;
+  }
+
+}
+
+</style>
 </head>
 
 
 <body>
 
-  <!-- =========================
-       HEADER
-  ========================= -->
 
-  <header>
+<!-- =====================================================
+     HEADER
+===================================================== -->
 
-    <div class="logo">
-      🌐 TJKT STORE
-    </div>
+<header>
 
-    <div class="subtitle">
-      COMPUTER • NETWORK • SERVER • HARDWARE
-    </div>
+  <div class="logo">
+    🌐 AMBATIR STORE
+  </div>
 
-    <div class="network-status">
-      <span class="dot"></span>
-      NETWORK STATUS: ONLINE
-    </div>
+  <div class="subtitle">
+    COMPUTER • NETWORK • SERVER • TJKT EQUIPMENT
+  </div>
 
-  </header>
+  <div class="network-status">
+
+    <span class="dot"></span>
+
+    NETWORK STATUS: ONLINE
+
+  </div>
+
+</header>
 
 
-  <!-- =========================
-       NAVBAR
-  ========================= -->
+<!-- =====================================================
+     NAVBAR
+===================================================== -->
 
-  <nav>
+<nav>
 
-    <a onclick="tampilkanProduk()">
-      🏠 Beranda
-    </a>
+  <a onclick="tampilkanProduk()">
+    🏠 Beranda
+  </a>
 
-    <a onclick="tampilkanProduk()">
-      💻 Produk
-    </a>
+  <a onclick="scrollProduk()">
+    💻 Produk
+  </a>
 
-    <a>
-      🌐 Tentang TJKT
-    </a>
+  <a onclick="bukaSaldo()">
+    💰 Saldo
+  </a>
 
-    <a>
-      📡 Kontak
-    </a>
+  <a onclick="tampilkanKeranjang()">
+    🛒 Keranjang
+    (<span id="cartCount">0</span>)
+  </a>
 
-    <a class="cart-link"
-       onclick="tampilkanKeranjang()">
+  <button
+    class="theme-btn"
+    onclick="toggleTheme()"
+    id="themeButton">
 
-      🛒 Keranjang
+    🌙 Dark
 
-      <span
-        class="cart-count"
-        id="cartCount">
-        0
+  </button>
+
+</nav>
+
+
+<!-- =====================================================
+     HERO
+===================================================== -->
+
+<section class="hero">
+
+  <h1>
+    ⚡ AMBATIR TJKT STORE
+  </h1>
+
+  <p>
+    Marketplace kebutuhan Teknik Jaringan Komputer
+    dan Telekomunikasi.
+  </p>
+
+
+  <div class="terminal">
+
+    > initializing AMBATIR_STORE...<br>
+
+    > network status: ONLINE<br>
+
+    > server status: ONLINE<br>
+
+    > IP Address: 192.168.1.1<br>
+
+    > gateway: 192.168.1.254<br>
+
+    > connection: STABLE<br>
+
+    > user: technician<br>
+
+    > welcome to TJKT marketplace_
+
+
+  </div>
+
+</section>
+
+
+<!-- =====================================================
+     SEARCH
+===================================================== -->
+
+<section class="search-area">
+
+  <div class="search-box">
+
+    <input
+      type="text"
+      id="searchInput"
+      placeholder="🔎 Cari router, kabel, switch, RJ45..."
+      oninput="cariProduk()">
+
+  </div>
+
+
+  <div class="kategori">
+
+    <button
+      class="active"
+      onclick="filterKategori('Semua',this)">
+
+      Semua
+
+    </button>
+
+    <button
+      onclick="filterKategori('Networking',this)">
+
+      🌐 Networking
+
+    </button>
+
+    <button
+      onclick="filterKategori('Kabel',this)">
+
+      🔌 Kabel
+
+    </button>
+
+    <button
+      onclick="filterKategori('Tools',this)">
+
+      🔧 Tools
+
+    </button>
+
+    <button
+      onclick="filterKategori('Hardware',this)">
+
+      💻 Hardware
+
+    </button>
+
+    <button
+      onclick="filterKategori('Server',this)">
+
+      🖥️ Server
+
+    </button>
+
+  </div>
+
+</section>
+
+
+<!-- =====================================================
+     PRODUK
+===================================================== -->
+
+<section
+  class="container"
+  id="produkContainer">
+</section>
+
+
+<!-- =====================================================
+     HALAMAN KERANJANG
+===================================================== -->
+
+<section id="halamanKeranjang">
+
+  <button
+    class="kembali"
+    onclick="tampilkanProduk()">
+
+    ← Kembali Belanja
+
+  </button>
+
+
+  <div class="keranjang-box">
+
+    <h2>
+      🛒 Keranjang AMBATIR STORE
+    </h2>
+
+
+    <div id="daftarKeranjang"></div>
+
+
+    <div class="total-box">
+
+      Total:
+      <span id="total">
+        Rp 0
       </span>
 
-    </a>
-
-    <!-- DARK MODE -->
-
-    <button
-      class="theme-btn"
-      onclick="toggleTheme()"
-      id="themeButton">
-
-      🌙 Dark
-
-    </button>
-
-  </nav>
-
-
-  <!-- =========================
-       HERO
-  ========================= -->
-
-  <section class="hero">
-
-    <h1>
-      ⚡ Selamat Datang di TJKT Store
-    </h1>
-
-    <p>
-      Pusat kebutuhan Teknik Jaringan Komputer dan Telekomunikasi.
-    </p>
-
-    <div class="terminal">
-
-      > booting TJKT_STORE...<br>
-      > checking network... OK<br>
-      > server status... ONLINE<br>
-      > IP Address: 192.168.1.1<br>
-      > gateway: 192.168.1.254<br>
-      > connection: STABLE<br>
-      > welcome, technician!_
-
     </div>
-
-  </section>
-
-
-  <!-- =========================
-       PRODUK
-  ========================= -->
-
-  <section
-    class="container"
-    id="produkContainer">
-
-
-    <!-- RJ45 -->
-
-    <div class="produk">
-
-      <img
-        src="https://images.unsplash.com/photo-1597423244030-1c5a1c5a1c5a?auto=format&fit=crop&w=600&q=80"
-        alt="RJ45">
-
-      <h3>
-        Connector RJ45
-      </h3>
-
-      <p class="harga">
-        Rp 15.000
-      </p>
-
-      <button
-        onclick="tambahKeranjang(
-          'Connector RJ45',
-          15000,
-          'https://images.unsplash.com/photo-1597423244030-1c5a1c5a1c5a?auto=format&fit=crop&w=600&q=80'
-        )">
-
-        🔌 Tambah
-
-      </button>
-
-    </div>
-
-
-    <!-- LAN TESTER -->
-
-    <div class="produk">
-
-      <img
-        src="https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=600&q=80"
-        alt="LAN Tester">
-
-      <h3>
-        LAN Cable Tester
-      </h3>
-
-      <p class="harga">
-        Rp 75.000
-      </p>
-
-      <button
-        onclick="tambahKeranjang(
-          'LAN Cable Tester',
-          75000,
-          'https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=600&q=80'
-        )">
-
-        🔧 Tambah
-
-      </button>
-
-    </div>
-
-
-    <!-- ROUTER -->
-
-    <div class="produk">
-
-      <img
-        src="https://images.unsplash.com/photo-1606904825846-647eb07f5be2?auto=format&fit=crop&w=600&q=80"
-        alt="Router">
-
-      <h3>
-        WiFi Router
-      </h3>
-
-      <p class="harga">
-        Rp 350.000
-      </p>
-
-      <button
-        onclick="tambahKeranjang(
-          'WiFi Router',
-          350000,
-          'https://images.unsplash.com/photo-1606904825846-647eb07f5be2?auto=format&fit=crop&w=600&q=80'
-        )">
-
-        📡 Tambah
-
-      </button>
-
-    </div>
-
-
-    <!-- SWITCH -->
-
-    <div class="produk">
-
-      <img
-        src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=600&q=80"
-        alt="Network Switch">
-
-      <h3>
-        Network Switch
-      </h3>
-
-      <p class="harga">
-        Rp 450.000
-      </p>
-
-      <button
-        onclick="tambahKeranjang(
-          'Network Switch',
-          450000,
-          'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=600&q=80'
-        )">
-
-        🌐 Tambah
-
-      </button>
-
-    </div>
-
-
-  </section>
-
-
-  <!-- =========================
-       HALAMAN KERANJANG
-  ========================= -->
-
-  <section
-    id="halamanKeranjang">
 
 
     <button
-      class="kembali"
-      onclick="tampilkanProduk()">
+      class="checkout"
+      onclick="bukaCheckout()">
 
-      ← Kembali ke Produk
+      💳 Lanjut Checkout
 
     </button>
 
+  </div>
 
-    <div class="keranjang-box">
+</section>
+
+
+<!-- =====================================================
+     MODAL SALDO
+===================================================== -->
+
+<div
+  class="modal"
+  id="saldoModal">
+
+  <div class="modal-box">
+
+    <div class="modal-header">
 
       <h2>
-        🛒 TJKT Shopping Cart
+        💰 Saldo AMBATIR
       </h2>
 
-      <div id="daftarKeranjang"></div>
+      <button
+        class="close"
+        onclick="tutupModal('saldoModal')">
+
+        ×
+
+      </button>
+
+    </div>
 
 
-      <div class="total-box">
+    <div class="saldo-besar">
 
-        Total:
-        <span id="total">
+      <div>
+        Saldo Saat Ini
+      </div>
+
+      <h2 id="saldoDisplay">
+        Rp 0
+      </h2>
+
+    </div>
+
+
+    <h3>
+      Pilih Nominal Isi Saldo
+    </h3>
+
+
+    <button
+      class="checkout"
+      onclick="isiSaldo(50000)">
+
+      + Rp 50.000
+
+    </button>
+
+
+    <button
+      class="checkout"
+      onclick="isiSaldo(100000)">
+
+      + Rp 100.000
+
+    </button>
+
+
+    <button
+      class="checkout"
+      onclick="isiSaldo(250000)">
+
+      + Rp 250.000
+
+    </button>
+
+
+    <button
+      class="checkout"
+      onclick="isiSaldo(500000)">
+
+      + Rp 500.000
+
+    </button>
+
+
+    <p style="color:var(--text2);font-size:13px;margin-top:20px">
+
+      ⚠️ Ini hanya simulasi saldo untuk
+      demonstrasi website. Tidak ada transaksi
+      uang sungguhan.
+
+    </p>
+
+  </div>
+
+</div>
+
+
+<!-- =====================================================
+     MODAL CHECKOUT
+===================================================== -->
+
+<div
+  class="modal"
+  id="checkoutModal">
+
+  <div class="modal-box">
+
+    <div class="modal-header">
+
+      <h2>
+        📦 Checkout
+      </h2>
+
+      <button
+        class="close"
+        onclick="tutupModal('checkoutModal')">
+
+        ×
+
+      </button>
+
+    </div>
+
+
+    <div class="checkout-info">
+
+      <b>
+        Total Pembayaran:
+      </b>
+
+      <h2
+        id="checkoutTotal"
+        style="color:var(--primary)">
+
+        Rp 0
+
+      </h2>
+
+      <p>
+        Saldo:
+        <b id="checkoutSaldo">
           Rp 0
-        </span>
+        </b>
+      </p>
+
+    </div>
+
+
+    <h3>
+      📍 Alamat Pengiriman
+    </h3>
+
+
+    <div class="form-group">
+
+      <label>
+        Nama Penerima
+      </label>
+
+      <input
+        type="text"
+        id="namaPenerima"
+        placeholder="Masukkan nama penerima">
+
+    </div>
+
+
+    <div class="form-group">
+
+      <label>
+        Nomor HP
+      </label>
+
+      <input
+        type="tel"
+        id="nomorHP"
+        placeholder="Masukkan nomor HP">
+
+    </div>
+
+
+    <div class="form-group">
+
+      <label>
+        Alamat Lengkap
+      </label>
+
+      <textarea
+        id="alamat"
+        placeholder="Contoh: Jl. Teknologi No. 10, Kecamatan..., Kabupaten...">
+      </textarea>
+
+    </div>
+
+
+    <div class="form-group">
+
+      <label>
+        🚚 Kurir
+      </label>
+
+      <select id="kurir">
+
+        <option>
+          JNE
+        </option>
+
+        <option>
+          J&T Express
+        </option>
+
+        <option>
+          SiCepat
+        </option>
+
+        <option>
+          POS Indonesia
+        </option>
+
+      </select>
+
+    </div>
+
+
+    <h3>
+      💳 Metode Pembayaran
+    </h3>
+
+
+    <label class="payment-option">
+
+      <input
+        type="radio"
+        name="payment"
+        value="Saldo"
+        checked>
+
+      💰 Saldo AMBATIR
+
+    </label>
+
+
+    <label class="payment-option">
+
+      <input
+        type="radio"
+        name="payment"
+        value="COD">
+
+      💵 COD
+
+    </label>
+
+
+    <label class="payment-option">
+
+      <input
+        type="radio"
+        name="payment"
+        value="Transfer">
+
+      🏦 Transfer Bank
+
+    </label>
+
+
+    <button
+      class="checkout"
+      style="width:100%"
+      onclick="prosesCheckout()">
+
+      🚀 Buat Pesanan
+
+    </button>
+
+  </div>
+
+</div>
+
+
+<!-- =====================================================
+     FOOTER
+===================================================== -->
+
+<footer>
+
+  <div>
+    © 2026 AMBATIR STORE
+  </div>
+
+  <div>
+    Built with HTML • CSS • JavaScript
+  </div>
+
+  <div>
+    [ TJKT SYSTEM ONLINE ] •
+    [ NETWORK CONNECTED ]
+  </div>
+
+</footer>
+
+
+<script>
+
+/* =====================================================
+   DATA PRODUK
+===================================================== */
+
+const produk = [
+
+  {
+    nama:"Connector RJ45",
+    harga:15000,
+    kategori:"Kabel",
+    gambar:"https://images.unsplash.com/photo-1597423244030-1c5a1c5a1c5a?auto=format&fit=crop&w=600&q=80",
+    deskripsi:"Konektor RJ45 untuk kabel jaringan."
+  },
+
+  {
+    nama:"LAN Cable Tester",
+    harga:75000,
+    kategori:"Tools",
+    gambar:"https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=600&q=80",
+    deskripsi:"Alat untuk mengecek koneksi kabel LAN."
+  },
+
+  {
+    nama:"WiFi Router",
+    harga:350000,
+    kategori:"Networking",
+    gambar:"https://images.unsplash.com/photo-1606904825846-647eb07f5be2?auto=format&fit=crop&w=600&q=80",
+    deskripsi:"Router untuk membangun jaringan WiFi."
+  },
+
+  {
+    nama:"Network Switch",
+    harga:450000,
+    kategori:"Networking",
+    gambar:"https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=600&q=80",
+    deskripsi:"Switch untuk menghubungkan perangkat jaringan."
+  },
+
+  {
+    nama:"Kabel UTP Cat5e",
+    harga:85000,
+    kategori:"Kabel",
+    gambar:"https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=600&q=80",
+    deskripsi:"Kabel UTP Cat5e untuk jaringan LAN."
+  },
+
+  {
+    nama:"Kabel UTP Cat6",
+    harga:120000,
+    kategori:"Kabel",
+    gambar:"https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=600&q=80",
+    deskripsi:"Kabel Cat6 dengan performa jaringan tinggi."
+  },
+
+  {
+    nama:"Tang Crimping",
+    harga:65000,
+    kategori:"Tools",
+    gambar:"https://images.unsplash.com/photo-1504148455328-c376907d081c?auto=format&fit=crop&w=600&q=80",
+    deskripsi:"Tang untuk memasang konektor RJ45."
+  },
+
+  {
+    nama:"Obeng Set",
+    harga:55000,
+    kategori:"Tools",
+    gambar:"https://images.unsplash.com/photo-1581147036324-c17ac41a1d16?auto=format&fit=crop&w=600&q=80",
+    deskripsi:"Set obeng untuk perbaikan perangkat komputer."
+  },
+
+  {
+    nama:"USB WiFi Adapter",
+    harga:85000,
+    kategori:"Networking",
+    gambar:"https://images.unsplash.com/photo-1563770660941-10a4a7f7f7f7?auto=format&fit=crop&w=600&q=80",
+    deskripsi:"Adapter WiFi USB untuk komputer."
+  },
+
+  {
+    nama:"Access Point",
+    harga:325000,
+    kategori:"Networking",
+    gambar:"https://images.unsplash.com/photo-1606904825846-647eb07f5be2?auto=format&fit=crop&w=600&q=80",
+    deskripsi:"Perangkat untuk menyediakan akses jaringan WiFi."
+  },
+
+  {
+    nama:"Patch Cord LAN",
+    harga:25000,
+    kategori:"Kabel",
+    gambar:"https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=600&q=80",
+    deskripsi:"Kabel LAN siap pakai untuk koneksi jaringan."
+  },
+
+  {
+    nama:"Keystone Jack",
+    harga:30000,
+    kategori:"Kabel",
+    gambar:"https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=600&q=80",
+    deskripsi:"Modul konektor untuk instalasi jaringan."
+  },
+
+  {
+    nama:"Rack Server 6U",
+    harga:850000,
+    kategori:"Server",
+    gambar:"https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=600&q=80",
+    deskripsi:"Rack untuk menyimpan perangkat jaringan."
+  },
+
+  {
+    nama:"Server Mini",
+    harga:2500000,
+    kategori:"Server",
+    gambar:"https://images.unsplash.com/photo-1597852074816-d933c7d2b988?auto=format&fit=crop&w=600&q=80",
+    deskripsi:"Mini server untuk kebutuhan jaringan."
+  },
+
+  {
+    nama:"RAM DDR4 8GB",
+    harga:350000,
+    kategori:"Hardware",
+    gambar:"https://images.unsplash.com/photo-1562976540-1502c2145186?auto=format&fit=crop&w=600&q=80",
+    deskripsi:"RAM DDR4 kapasitas 8GB."
+  },
+
+  {
+    nama:"SSD 256GB",
+    harga:450000,
+    kategori:"Hardware",
+    gambar:"https://images.unsplash.com/photo-1597872200969-2b65d56bd16b?auto=format&fit=crop&w=600&q=80",
+    deskripsi:"SSD 256GB untuk penyimpanan cepat."
+  },
+
+  {
+    nama:"Thermal Paste",
+    harga:35000,
+    kategori:"Hardware",
+    gambar:"https://images.unsplash.com/photo-1591799264318-7e6ef8ddb7ea?auto=format&fit=crop&w=600&q=80",
+    deskripsi:"Thermal paste untuk membantu pendinginan CPU."
+  },
+
+  {
+    nama:"Power Supply 450W",
+    harga:450000,
+    kategori:"Hardware",
+    gambar:"https://images.unsplash.com/photo-1591488320449-011701bb6704?auto=format&fit=crop&w=600&q=80",
+    deskripsi:"PSU 450W untuk komputer desktop."
+  },
+
+  {
+    nama:"USB LAN Adapter",
+    harga:70000,
+    kategori:"Networking",
+    gambar:"https://images.unsplash.com/photo-1625842268584-8f3296236761?auto=format&fit=crop&w=600&q=80",
+    deskripsi:"Adapter LAN USB untuk perangkat tanpa port LAN."
+  },
+
+  {
+    nama:"Fiber Optic Tester",
+    harga:750000,
+    kategori:"Tools",
+    gambar:"https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=600&q=80",
+    deskripsi:"Alat bantu pengecekan jaringan fiber optic."
+  }
+
+];
+
+
+/* =====================================================
+   STATE
+===================================================== */
+
+let keranjang =
+  JSON.parse(
+    localStorage.getItem("keranjang")
+  ) || [];
+
+
+let saldo =
+  Number(
+    localStorage.getItem("saldo")
+  ) || 0;
+
+
+let kategoriAktif = "Semua";
+
+
+/* =====================================================
+   ELEMENT
+===================================================== */
+
+const produkContainer =
+  document.getElementById(
+    "produkContainer"
+  );
+
+
+const halamanKeranjang =
+  document.getElementById(
+    "halamanKeranjang"
+  );
+
+
+const daftarKeranjang =
+  document.getElementById(
+    "daftarKeranjang"
+  );
+
+
+const cartCount =
+  document.getElementById(
+    "cartCount"
+  );
+
+
+const totalTeks =
+  document.getElementById(
+    "total"
+  );
+
+
+/* =====================================================
+   FORMAT RUPIAH
+===================================================== */
+
+function rupiah(angka) {
+
+  return "Rp " +
+    angka.toLocaleString("id-ID");
+
+}
+
+
+/* =====================================================
+   TAMPIL PRODUK
+===================================================== */
+
+function tampilkanProduk() {
+
+  halamanKeranjang.style.display =
+    "none";
+
+  produkContainer.style.display =
+    "grid";
+
+  document.querySelector(
+    ".search-area"
+  ).style.display =
+    "block";
+
+  document.querySelector(
+    ".hero"
+  ).style.display =
+    "block";
+
+  renderProduk();
+
+  window.scrollTo({
+
+    top:0,
+
+    behavior:"smooth"
+
+  });
+
+}
+
+
+/* =====================================================
+   RENDER PRODUK
+===================================================== */
+
+function renderProduk(
+  daftar = produk
+) {
+
+  produkContainer.innerHTML = "";
+
+
+  if(daftar.length === 0) {
+
+    produkContainer.innerHTML = `
+
+      <div class="kosong"
+           style="grid-column:1/-1">
+
+        <h2>
+          🔎 Produk tidak ditemukan
+        </h2>
+
+        <p>
+          Coba gunakan kata kunci lain.
+        </p>
 
       </div>
 
+    `;
+
+    return;
+
+  }
+
+
+  daftar.forEach((item,index) => {
+
+    const div =
+      document.createElement("div");
+
+    div.className =
+      "produk";
+
+
+    div.innerHTML = `
+
+      <img
+        src="${item.gambar}"
+        alt="${item.nama}"
+        loading="lazy">
+
+      <span class="badge">
+        ${item.kategori}
+      </span>
+
+      <h3>
+        ${item.nama}
+      </h3>
+
+      <p class="deskripsi">
+        ${item.deskripsi}
+      </p>
+
+      <p class="harga">
+        ${rupiah(item.harga)}
+      </p>
 
       <button
-        class="checkout"
-        onclick="checkout()">
+        onclick="tambahKeranjang(
+          ${index}
+        )">
 
-        💳 Checkout
+        🛒 Tambah ke Keranjang
 
       </button>
 
-    </div>
-
-  </section>
+    `;
 
 
-  <!-- =========================
-       FOOTER
-  ========================= -->
+    produkContainer.appendChild(div);
 
-  <footer>
+  });
 
-    <div>
-      © 2026 TJKT STORE
-    </div>
-
-    <div>
-      Built by TJKT Student 💻
-    </div>
-
-    <div>
-      <br>
-      [ SYSTEM ONLINE ] • [ NETWORK CONNECTED ]
-    </div>
-
-  </footer>
+}
 
 
-  <script>
+/* =====================================================
+   TAMBAH KERANJANG
+===================================================== */
 
-    /* =========================
-       KERANJANG
-    ========================= */
+function tambahKeranjang(index) {
 
-    let keranjang = [];
-
-
-    const produkContainer =
-      document.getElementById(
-        "produkContainer"
-      );
+  const item =
+    produk[index];
 
 
-    const halamanKeranjang =
-      document.getElementById(
-        "halamanKeranjang"
-      );
+  const ada =
+    keranjang.find(
+      x => x.nama === item.nama
+    );
 
 
-    const daftarKeranjang =
-      document.getElementById(
-        "daftarKeranjang"
-      );
+  if(ada) {
+
+    ada.jumlah++;
+
+  }
+
+  else {
+
+    keranjang.push({
+
+      ...item,
+
+      jumlah:1
+
+    });
+
+  }
 
 
-    const totalTeks =
-      document.getElementById(
-        "total"
-      );
+  simpanKeranjang();
+
+  alert(
+    "✓ " +
+    item.nama +
+    " berhasil ditambahkan!"
+  );
+
+}
 
 
-    const cartCount =
-      document.getElementById(
-        "cartCount"
-      );
+/* =====================================================
+   SIMPAN KERANJANG
+===================================================== */
+
+function simpanKeranjang() {
+
+  localStorage.setItem(
+    "keranjang",
+    JSON.stringify(keranjang)
+  );
+
+  updateKeranjang();
+
+}
 
 
-    /* =========================
-       TAMBAH PRODUK
-    ========================= */
+/* =====================================================
+   UPDATE KERANJANG
+===================================================== */
 
-    function tambahKeranjang(
-      nama,
-      harga,
-      gambar
-    ) {
+function updateKeranjang() {
 
-      const produkSudahAda =
-        keranjang.find(
-          item => item.nama === nama
+  daftarKeranjang.innerHTML = "";
+
+  let total = 0;
+
+  let jumlahBarang = 0;
+
+
+  if(
+    keranjang.length === 0
+  ) {
+
+    daftarKeranjang.innerHTML = `
+
+      <div class="kosong">
+
+        <h3>
+          🛒 Keranjang Kosong
+        </h3>
+
+        <p>
+          Belum ada perangkat TJKT.
+        </p>
+
+      </div>
+
+    `;
+
+  }
+
+
+  keranjang.forEach(
+    (item,index) => {
+
+      total +=
+        item.harga *
+        item.jumlah;
+
+      jumlahBarang +=
+        item.jumlah;
+
+
+      const div =
+        document.createElement(
+          "div"
         );
 
 
-      if (produkSudahAda) {
-
-        produkSudahAda.jumlah++;
-
-      }
-
-      else {
-
-        keranjang.push({
-
-          nama: nama,
-
-          harga: harga,
-
-          gambar: gambar,
-
-          jumlah: 1
-
-        });
-
-      }
+      div.className =
+        "item-keranjang";
 
 
-      updateKeranjang();
+      div.innerHTML = `
 
+        <img
+          src="${item.gambar}"
+          alt="${item.nama}">
 
-      alert(
-        "✓ " +
-        nama +
-        " berhasil masuk keranjang!"
-      );
+        <div class="item-info">
 
-    }
+          <h3>
+            ${item.nama}
+          </h3>
 
+          <p>
+            ${rupiah(item.harga)}
+          </p>
 
-    /* =========================
-       UPDATE
-    ========================= */
-
-    function updateKeranjang() {
-
-      daftarKeranjang.innerHTML = "";
-
-
-      let total = 0;
-
-      let jumlahBarang = 0;
-
-
-      if (keranjang.length === 0) {
-
-        daftarKeranjang.innerHTML = `
-
-          <div class="kosong">
-
-            <h3>
-              🛒 Keranjang Kosong
-            </h3>
-
-            <p>
-              Belum ada perangkat jaringan.
-            </p>
-
-          </div>
-
-        `;
-
-      }
-
-
-      keranjang.forEach(
-        (item, index) => {
-
-          total +=
-            item.harga *
-            item.jumlah;
-
-
-          jumlahBarang +=
-            item.jumlah;
-
-
-          const div =
-            document.createElement(
-              "div"
-            );
-
-
-          div.className =
-            "item-keranjang";
-
-
-          div.innerHTML = `
-
-            <img
-              src="${item.gambar}"
-              alt="${item.nama}">
-
-
-            <div class="item-info">
-
-              <h3>
-                ${item.nama}
-              </h3>
-
-              <p>
-                Rp ${item.harga.toLocaleString("id-ID")}
-              </p>
-
-
-              <div class="jumlah">
-
-                <button
-                  onclick="kurangi(${index})">
-
-                  −
-
-                </button>
-
-
-                <span>
-                  ${item.jumlah}
-                </span>
-
-
-                <button
-                  onclick="tambahJumlah(${index})">
-
-                  +
-
-                </button>
-
-              </div>
-
-            </div>
-
+          <div class="jumlah">
 
             <button
-              class="hapus"
-              onclick="hapusBarang(${index})">
+              onclick="kurangi(${index})">
 
-              🗑️ Hapus
+              −
 
             </button>
 
-          `;
+            <span>
+              ${item.jumlah}
+            </span>
+
+            <button
+              onclick="tambahJumlah(${index})">
+
+              +
+
+            </button>
+
+          </div>
+
+        </div>
+
+        <button
+          class="hapus"
+          onclick="hapusBarang(${index})">
+
+          🗑️ Hapus
+
+        </button>
+
+      `;
 
 
-          daftarKeranjang.appendChild(
-            div
-          );
+      daftarKeranjang.appendChild(div);
 
-        }
+    }
+  );
+
+
+  totalTeks.textContent =
+    rupiah(total);
+
+  cartCount.textContent =
+    jumlahBarang;
+
+}
+
+
+/* =====================================================
+   TAMBAH JUMLAH
+===================================================== */
+
+function tambahJumlah(index) {
+
+  keranjang[index].jumlah++;
+
+  simpanKeranjang();
+
+}
+
+
+/* =====================================================
+   KURANGI JUMLAH
+===================================================== */
+
+function kurangi(index) {
+
+  if(
+    keranjang[index].jumlah > 1
+  ) {
+
+    keranjang[index].jumlah--;
+
+  }
+
+  else {
+
+    keranjang.splice(
+      index,
+      1
+    );
+
+  }
+
+
+  simpanKeranjang();
+
+}
+
+
+/* =====================================================
+   HAPUS
+===================================================== */
+
+function hapusBarang(index) {
+
+  keranjang.splice(
+    index,
+    1
+  );
+
+  simpanKeranjang();
+
+}
+
+
+/* =====================================================
+   TAMPIL KERANJANG
+===================================================== */
+
+function tampilkanKeranjang() {
+
+  produkContainer.style.display =
+    "none";
+
+  halamanKeranjang.style.display =
+    "block";
+
+  document.querySelector(
+    ".search-area"
+  ).style.display =
+    "none";
+
+  document.querySelector(
+    ".hero"
+  ).style.display =
+    "none";
+
+  updateKeranjang();
+
+  window.scrollTo({
+
+    top:0,
+
+    behavior:"smooth"
+
+  });
+
+}
+
+
+/* =====================================================
+   SEARCH
+===================================================== */
+
+function cariProduk() {
+
+  const keyword =
+    document
+      .getElementById(
+        "searchInput"
+      )
+      .value
+      .toLowerCase();
+
+
+  const hasil =
+    produk.filter(item => {
+
+      const cocokNama =
+        item.nama
+          .toLowerCase()
+          .includes(keyword);
+
+
+      const cocokKategori =
+        item.kategori
+          .toLowerCase()
+          .includes(keyword);
+
+
+      const cocokDeskripsi =
+        item.deskripsi
+          .toLowerCase()
+          .includes(keyword);
+
+
+      const cocokFilter =
+        kategoriAktif === "Semua" ||
+        item.kategori === kategoriAktif;
+
+
+      return (
+        (cocokNama ||
+         cocokKategori ||
+         cocokDeskripsi)
+        &&
+        cocokFilter
       );
 
+    });
 
-      totalTeks.textContent =
-        "Rp " +
-        total.toLocaleString(
-          "id-ID"
-        );
 
+  renderProduk(hasil);
 
-      cartCount.textContent =
-        jumlahBarang;
+}
 
-    }
 
+/* =====================================================
+   FILTER KATEGORI
+===================================================== */
 
-    /* =========================
-       TAMBAH JUMLAH
-    ========================= */
+function filterKategori(
+  kategori,
+  tombol
+) {
 
-    function tambahJumlah(index) {
+  kategoriAktif =
+    kategori;
 
-      keranjang[index].jumlah++;
 
-      updateKeranjang();
-
-    }
-
-
-    /* =========================
-       KURANGI
-    ========================= */
-
-    function kurangi(index) {
-
-      if (
-        keranjang[index].jumlah > 1
-      ) {
-
-        keranjang[index].jumlah--;
-
-      }
-
-      else {
-
-        keranjang.splice(
-          index,
-          1
-        );
-
-      }
-
-
-      updateKeranjang();
-
-    }
-
-
-    /* =========================
-       HAPUS
-    ========================= */
-
-    function hapusBarang(index) {
-
-      keranjang.splice(
-        index,
-        1
-      );
-
-
-      updateKeranjang();
-
-    }
-
-
-    /* =========================
-       TAMPIL PRODUK
-    ========================= */
-
-    function tampilkanProduk() {
-
-      halamanKeranjang.style.display =
-        "none";
-
-
-      produkContainer.style.display =
-        "grid";
-
-
-      window.scrollTo({
-
-        top: 0,
-
-        behavior: "smooth"
-
-      });
-
-    }
-
-
-    /* =========================
-       TAMPIL KERANJANG
-    ========================= */
-
-    function tampilkanKeranjang() {
-
-      produkContainer.style.display =
-        "none";
-
-
-      halamanKeranjang.style.display =
-        "block";
-
-
-      updateKeranjang();
-
-
-      window.scrollTo({
-
-        top: 0,
-
-        behavior: "smooth"
-
-      });
-
-    }
-
-
-    /* =========================
-       CHECKOUT
-    ========================= */
-
-    function checkout() {
-
-      if (
-        keranjang.length === 0
-      ) {
-
-        alert(
-          "⚠️ Keranjang masih kosong!"
-        );
-
-        return;
-
-      }
-
-
-      let total =
-        keranjang.reduce(
-
-          (jumlah, item) =>
-
-            jumlah +
-            item.harga *
-            item.jumlah,
-
-          0
-
-        );
-
-
-      alert(
-
-        "✓ CHECKOUT BERHASIL\n\n" +
-
-        "Total: Rp " +
-
-        total.toLocaleString(
-          "id-ID"
-        ) +
-
-        "\n\n" +
-
-        "Terima kasih sudah berbelanja di TJKT Store!"
-
-      );
-
-
-      keranjang = [];
-
-
-      updateKeranjang();
-
-    }
-
-
-    /* =========================
-       DARK / LIGHT MODE
-    ========================= */
-
-    function toggleTheme() {
-
-      document.body.classList.toggle(
-        "dark"
-      );
-
-
-      const button =
-        document.getElementById(
-          "themeButton"
-        );
-
-
-      if (
-        document.body.classList.contains(
-          "dark"
+  document
+    .querySelectorAll(
+      ".kategori button"
+    )
+    .forEach(
+      btn =>
+        btn.classList.remove(
+          "active"
         )
-      ) {
-
-        button.textContent =
-          "☀️ Light";
+    );
 
 
-        localStorage.setItem(
-          "theme",
-          "dark"
-        );
-
-      }
-
-      else {
-
-        button.textContent =
-          "🌙 Dark";
+  tombol.classList.add(
+    "active"
+  );
 
 
-        localStorage.setItem(
-          "theme",
-          "light"
-        );
+  cariProduk();
 
-      }
-
-    }
+}
 
 
-    /* =========================
-       SIMPAN TEMA
-    ========================= */
+/* =====================================================
+   SCROLL PRODUK
+===================================================== */
 
-    if (
-      localStorage.getItem(
-        "theme"
-      ) === "dark"
-    ) {
+function scrollProduk() {
 
-      document.body.classList.add(
-        "dark"
-      );
+  tampilkanProduk();
+
+  setTimeout(() => {
+
+    window.scrollTo({
+
+      top:
+        document
+          .querySelector(
+            ".search-area"
+          )
+          .offsetTop - 70,
+
+      behavior:"smooth"
+
+    });
+
+  },100);
+
+}
 
 
-      document.getElementById(
-        "themeButton"
-      ).textContent =
-        "☀️ Light";
+/* =====================================================
+   SALDO
+===================================================== */
 
-    }
+function bukaSaldo() {
+
+  updateSaldo();
+
+  document.getElementById(
+    "saldoModal"
+  ).style.display =
+    "flex";
+
+}
 
 
-    /* =========================
-       START
-    ========================= */
+function updateSaldo() {
 
-    updateKeranjang();
+  document.getElementById(
+    "saldoDisplay"
+  ).textContent =
+    rupiah(saldo);
 
-  </script>
+}
+
+
+function isiSaldo(nominal) {
+
+  saldo += nominal;
+
+
+  localStorage.setItem(
+    "saldo",
+    saldo
+  );
+
+
+  updateSaldo();
+
+
+  alert(
+    "✓ Saldo berhasil ditambahkan!\n\n" +
+    "Nominal: " +
+    rupiah(nominal) +
+    "\nSaldo sekarang: " +
+    rupiah(saldo)
+  );
+
+}
+
+
+/* =====================================================
+   HITUNG TOTAL
+===================================================== */
+
+function hitungTotal() {
+
+  return keranjang.reduce(
+
+    (total,item) =>
+
+      total +
+      item.harga *
+      item.jumlah,
+
+    0
+
+  );
+
+}
+
+
+/* =====================================================
+   CHECKOUT
+===================================================== */
+
+function bukaCheckout() {
+
+  if(
+    keranjang.length === 0
+  ) {
+
+    alert(
+      "⚠️ Keranjang masih kosong!"
+    );
+
+    return;
+
+  }
+
+
+  const total =
+    hitungTotal();
+
+
+  document.getElementById(
+    "checkoutTotal"
+  ).textContent =
+    rupiah(total);
+
+
+  document.getElementById(
+    "checkoutSaldo"
+  ).textContent =
+    rupiah(saldo);
+
+
+  document.getElementById(
+    "checkoutModal"
+  ).style.display =
+    "flex";
+
+}
+
+
+/* =====================================================
+   PROSES CHECKOUT
+===================================================== */
+
+function prosesCheckout() {
+
+  const nama =
+    document.getElementById(
+      "namaPenerima"
+    ).value.trim();
+
+
+  const nomor =
+    document.getElementById(
+      "nomorHP"
+    ).value.trim();
+
+
+  const alamat =
+    document.getElementById(
+      "alamat"
+    ).value.trim();
+
+
+  const kurir =
+    document.getElementById(
+      "kurir"
+    ).value;
+
+
+  const pembayaran =
+    document.querySelector(
+      'input[name="payment"]:checked'
+    ).value;
+
+
+  const total =
+    hitungTotal();
+
+
+  /* VALIDASI */
+
+  if(!nama) {
+
+    alert(
+      "⚠️ Nama penerima wajib diisi!"
+    );
+
+    return;
+
+  }
+
+
+  if(!nomor) {
+
+    alert(
+      "⚠️ Nomor HP wajib diisi!"
+    );
+
+    return;
+
+  }
+
+
+  if(!alamat) {
+
+    alert(
+      "⚠️ Alamat pengiriman wajib diisi!"
+    );
+
+    return;
+
+  }
+
+
+  /* SALDO */
+
+  if(
+    pembayaran === "Saldo"
+    &&
+    saldo < total
+  ) {
+
+    alert(
+
+      "❌ Saldo tidak cukup!\n\n" +
+
+      "Total: " +
+      rupiah(total) +
+
+      "\nSaldo: " +
+      rupiah(saldo) +
+
+      "\n\nSilakan isi saldo terlebih dahulu."
+
+    );
+
+    tutupModal(
+      "checkoutModal"
+    );
+
+    bukaSaldo();
+
+    return;
+
+  }
+
+
+  /* SIMULASI PESANAN */
+
+  if(
+    pembayaran === "Saldo"
+  ) {
+
+    saldo -= total;
+
+    localStorage.setItem(
+      "saldo",
+      saldo
+    );
+
+  }
+
+
+  alert(
+
+    "🎉 PESANAN BERHASIL!\n\n" +
+
+    "Pembeli: " +
+    nama +
+
+    "\nKurir: " +
+    kurir +
+
+    "\nPembayaran: " +
+    pembayaran +
+
+    "\nTotal: " +
+    rupiah(total) +
+
+    "\n\n📦 Pesanan sedang diproses."
+
+  );
+
+
+  /* KOSONGKAN CART */
+
+  keranjang = [];
+
+  simpanKeranjang();
+
+
+  /* RESET FORM */
+
+  document.getElementById(
+    "namaPenerima"
+  ).value = "";
+
+  document.getElementById(
+    "nomorHP"
+  ).value = "";
+
+  document.getElementById(
+    "alamat"
+  ).value = "";
+
+
+  tutupModal(
+    "checkoutModal"
+  );
+
+
+  tampilkanProduk();
+
+}
+
+
+/* =====================================================
+   MODAL
+===================================================== */
+
+function tutupModal(id) {
+
+  document.getElementById(
+    id
+  ).style.display =
+    "none";
+
+}
+
+
+/* =====================================================
+   DARK MODE
+===================================================== */
+
+function toggleTheme() {
+
+  document.body.classList.toggle(
+    "dark"
+  );
+
+
+  const dark =
+    document.body.classList.contains(
+      "dark"
+    );
+
+
+  document.getElementById(
+    "themeButton"
+  ).textContent =
+    dark
+      ? "☀️ Light"
+      : "🌙 Dark";
+
+
+  localStorage.setItem(
+    "theme",
+    dark
+      ? "dark"
+      : "light"
+  );
+
+}
+
+
+/* =====================================================
+   LOAD TEMA
+===================================================== */
+
+if(
+  localStorage.getItem(
+    "theme"
+  ) === "dark"
+) {
+
+  document.body.classList.add(
+    "dark"
+  );
+
+  document.getElementById(
+    "themeButton"
+  ).textContent =
+    "☀️ Light";
+
+}
+
+
+/* =====================================================
+   START
+===================================================== */
+
+renderProduk();
+
+updateKeranjang();
+
+</script>
 
 </body>
 </html>
