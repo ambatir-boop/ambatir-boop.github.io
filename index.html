@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<<!DOCTYPE html>
 <html lang="id">
 
 <head>
@@ -28,10 +28,9 @@ body {
         radial-gradient(circle at 85% 90%, rgba(0,100,255,.08), transparent 25%),
         #05080d;
     color: #e8faff;
-    transition: .3s;
 }
 
-/* CYBER GRID */
+/* GRID */
 
 body::before {
     content: "";
@@ -63,7 +62,7 @@ body::before {
 }
 
 /* =====================================================
-THEME
+VARIABLE
 ===================================================== */
 
 :root {
@@ -87,21 +86,6 @@ THEME
     --shadow:
         0 0 20px rgba(0,229,255,.08),
         0 10px 30px rgba(0,0,0,.4);
-}
-
-body.dark {
-    --bg: #05080d;
-    --card: #09121c;
-    --text: #e8faff;
-    --text2: #78909c;
-
-    --primary: #00e5ff;
-    --primary-dark: #00a8c7;
-
-    --nav: #060c13;
-    --nav-text: #e8faff;
-
-    --border: rgba(0,229,255,.18);
 }
 
 /* =====================================================
@@ -150,20 +134,6 @@ LOGIN
     box-shadow:
         0 0 30px rgba(0,229,255,.12),
         0 20px 60px rgba(0,0,0,.5);
-
-    animation: loginIn .5s ease;
-}
-
-@keyframes loginIn {
-    from {
-        opacity: 0;
-        transform: translateY(20px);
-    }
-
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
 }
 
 .login-logo {
@@ -185,8 +155,6 @@ LOGIN
             #00bcd4
         );
 
-    color: #00e5ff;
-
     font-size: 28px;
 
     box-shadow:
@@ -203,9 +171,6 @@ LOGIN
     font-size: 27px;
 
     letter-spacing: 2px;
-
-    text-shadow:
-        0 0 10px rgba(0,229,255,.5);
 }
 
 .login-subtitle {
@@ -250,13 +215,6 @@ LOGIN
     outline: none;
 
     font-size: 14px;
-}
-
-.login-group input:focus {
-    border-color: var(--primary);
-
-    box-shadow:
-        0 0 12px rgba(0,229,255,.15);
 }
 
 .password-wrapper {
@@ -311,15 +269,6 @@ LOGIN
     cursor: pointer;
 
     margin-top: 5px;
-
-    transition: .3s;
-}
-
-.login-btn:hover {
-    transform: translateY(-2px);
-
-    box-shadow:
-        0 0 20px rgba(0,229,255,.35);
 }
 
 .login-note {
@@ -400,7 +349,7 @@ nav {
 
     align-items: center;
 
-    gap: 12px;
+    gap: 8px;
 
     padding: 12px 15px;
 
@@ -429,16 +378,15 @@ nav a {
 
     cursor: pointer;
 
-    transition: .2s;
-
     padding: 7px 10px;
+
+    border-radius: 6px;
 }
 
 nav a:hover {
     color: var(--primary);
 
-    text-shadow:
-        0 0 8px rgba(0,229,255,.6);
+    background: rgba(0,229,255,.06);
 }
 
 .user-box {
@@ -480,9 +428,6 @@ nav a:hover {
     border-color: var(--primary);
 
     color: var(--primary);
-
-    box-shadow:
-        0 0 10px rgba(0,229,255,.15);
 }
 
 /* =====================================================
@@ -497,8 +442,6 @@ HERO
     padding: 35px;
 
     border-radius: 15px;
-
-    color: white;
 
     background:
         linear-gradient(
@@ -519,8 +462,6 @@ HERO
     margin: 0 0 8px;
 
     font-size: 30px;
-
-    color: #e8faff;
 }
 
 .hero p {
@@ -591,21 +532,7 @@ SEARCH
     color: var(--text);
 
     outline: none;
-
-    box-shadow:
-        0 0 15px rgba(0,0,0,.25);
 }
-
-.search-box input:focus {
-    border-color: var(--primary);
-
-    box-shadow:
-        0 0 15px rgba(0,229,255,.12);
-}
-
-/* =====================================================
-CATEGORY
-===================================================== */
 
 .kategori {
     display: flex;
@@ -644,9 +571,6 @@ CATEGORY
 
     border-color:
         #00e5ff;
-
-    box-shadow:
-        0 0 12px rgba(0,229,255,.12);
 }
 
 /* =====================================================
@@ -697,28 +621,6 @@ PRODUCT
     overflow: hidden;
 }
 
-.produk::before {
-    content: "";
-
-    position: absolute;
-
-    top: 0;
-    left: 0;
-
-    width: 100%;
-    height: 2px;
-
-    background:
-        linear-gradient(
-            90deg,
-            transparent,
-            #00e5ff,
-            transparent
-        );
-
-    opacity: .6;
-}
-
 .produk:hover {
     transform: translateY(-7px);
 
@@ -742,14 +644,6 @@ PRODUCT
 
     border:
         1px solid rgba(0,229,255,.15);
-
-    transition: .3s;
-}
-
-.produk:hover img {
-    transform: scale(1.03);
-
-    filter: brightness(1.1);
 }
 
 .badge {
@@ -772,16 +666,12 @@ PRODUCT
     font-size: 10px;
 
     font-weight: bold;
-
-    text-transform: uppercase;
 }
 
 .produk h3 {
     margin: 10px 0 5px;
 
     font-size: 16px;
-
-    color: #e8faff;
 }
 
 .deskripsi {
@@ -800,9 +690,6 @@ PRODUCT
     font-weight: bold;
 
     margin: 10px 0;
-
-    text-shadow:
-        0 0 8px rgba(0,255,204,.35);
 }
 
 .produk button {
@@ -827,29 +714,14 @@ PRODUCT
     font-weight: bold;
 
     cursor: pointer;
-
-    transition: .25s;
-}
-
-.produk button:hover {
-    background:
-        linear-gradient(
-            135deg,
-            #00a8c7,
-            #00e5ff
-        );
-
-    color: #001014;
-
-    box-shadow:
-        0 0 18px rgba(0,229,255,.4);
 }
 
 /* =====================================================
-CART
+KERANJANG
 ===================================================== */
 
-#halamanKeranjang {
+#halamanKeranjang,
+#halamanPesanan {
     display: none;
 
     max-width: 850px;
@@ -859,7 +731,8 @@ CART
     padding: 20px;
 }
 
-.keranjang-box {
+.keranjang-box,
+.pesanan-box {
     background:
         #09121c;
 
@@ -894,9 +767,6 @@ CART
     object-fit: cover;
 
     border-radius: 8px;
-
-    border:
-        1px solid rgba(0,229,255,.15);
 }
 
 .item-info {
@@ -982,11 +852,6 @@ CART
     margin-top: 15px;
 }
 
-.checkout:hover {
-    box-shadow:
-        0 0 18px rgba(0,255,136,.25);
-}
-
 .kembali {
     border:
         1px solid rgba(0,229,255,.2);
@@ -1002,6 +867,234 @@ CART
     cursor: pointer;
 
     margin-bottom: 15px;
+}
+
+/* =====================================================
+PESANAN
+===================================================== */
+
+.pesanan-card {
+    background:
+        linear-gradient(
+            145deg,
+            #0a1823,
+            #061019
+        );
+
+    border:
+        1px solid rgba(0,229,255,.16);
+
+    border-radius: 12px;
+
+    padding: 20px;
+
+    margin-bottom: 18px;
+
+    box-shadow:
+        0 0 18px rgba(0,229,255,.05);
+}
+
+.pesanan-header {
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    gap: 10px;
+
+    margin-bottom: 15px;
+}
+
+.pesanan-header h3 {
+    margin: 0;
+
+    color: #e8faff;
+}
+
+.nomor-pesanan {
+    color: var(--text2);
+
+    font-size: 11px;
+}
+
+.status-badge {
+    display: inline-block;
+
+    padding: 7px 11px;
+
+    border-radius: 20px;
+
+    font-size: 11px;
+
+    font-weight: bold;
+}
+
+.status-proses {
+    background: rgba(255,208,0,.1);
+
+    color: #ffd000;
+
+    border: 1px solid rgba(255,208,0,.3);
+}
+
+.status-kurir {
+    background: rgba(0,180,255,.1);
+
+    color: #00cfff;
+
+    border: 1px solid rgba(0,180,255,.3);
+}
+
+.status-selesai {
+    background: rgba(0,255,136,.1);
+
+    color: #00ff88;
+
+    border: 1px solid rgba(0,255,136,.3);
+}
+
+/* TIMELINE */
+
+.timeline {
+    display: flex;
+
+    justify-content: space-between;
+
+    position: relative;
+
+    margin: 25px 5px;
+}
+
+.timeline::before {
+    content: "";
+
+    position: absolute;
+
+    top: 15px;
+
+    left: 5%;
+
+    right: 5%;
+
+    height: 3px;
+
+    background: #20313b;
+
+    z-index: 0;
+}
+
+.timeline-progress {
+    position: absolute;
+
+    top: 15px;
+
+    left: 5%;
+
+    height: 3px;
+
+    background: #00e5ff;
+
+    z-index: 1;
+
+    transition: .5s;
+}
+
+.timeline-step {
+    position: relative;
+
+    z-index: 2;
+
+    text-align: center;
+
+    width: 30%;
+
+    font-size: 11px;
+
+    color: #617783;
+}
+
+.timeline-icon {
+    width: 32px;
+    height: 32px;
+
+    margin: 0 auto 8px;
+
+    border-radius: 50%;
+
+    background: #101d25;
+
+    border: 2px solid #31434d;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    font-size: 14px;
+}
+
+.timeline-step.active {
+    color: #00e5ff;
+}
+
+.timeline-step.active .timeline-icon {
+    background: #004c5c;
+
+    border-color: #00e5ff;
+
+    box-shadow:
+        0 0 15px rgba(0,229,255,.3);
+}
+
+.detail-pesanan {
+    background: #050c13;
+
+    border-radius: 8px;
+
+    padding: 15px;
+
+    margin-top: 15px;
+
+    border:
+        1px solid rgba(0,229,255,.1);
+}
+
+.detail-pesanan p {
+    margin: 7px 0;
+
+    font-size: 13px;
+}
+
+.detail-pesanan b {
+    color: #9defff;
+}
+
+.simulasi-btn {
+    width: 100%;
+
+    margin-top: 15px;
+
+    padding: 11px;
+
+    border: 1px solid rgba(0,229,255,.3);
+
+    background: #063544;
+
+    color: #00e5ff;
+
+    border-radius: 7px;
+
+    cursor: pointer;
+
+    font-weight: bold;
+}
+
+.simulasi-btn:disabled {
+    opacity: .5;
+
+    cursor: not-allowed;
 }
 
 /* =====================================================
@@ -1049,8 +1142,7 @@ MODAL
     padding: 25px;
 
     box-shadow:
-        0 0 35px rgba(0,229,255,.12),
-        0 20px 60px rgba(0,0,0,.5);
+        0 0 35px rgba(0,229,255,.12);
 }
 
 .modal-header {
@@ -1117,15 +1209,6 @@ FORM
     outline: none;
 }
 
-.form-group input:focus,
-.form-group textarea:focus,
-.form-group select:focus {
-    border-color: #00e5ff;
-
-    box-shadow:
-        0 0 10px rgba(0,229,255,.1);
-}
-
 .form-group textarea {
     min-height: 90px;
 
@@ -1145,10 +1228,6 @@ FORM
     border-radius: 8px;
 
     cursor: pointer;
-}
-
-.payment-option:hover {
-    border-color: #00e5ff;
 }
 
 .checkout-info {
@@ -1195,9 +1274,20 @@ SALDO
     color: #00e5ff;
 
     margin: 8px 0 0;
+}
 
-    text-shadow:
-        0 0 10px rgba(0,229,255,.5);
+/* =====================================================
+EMPTY
+===================================================== */
+
+.kosong {
+    grid-column: 1 / -1;
+
+    text-align: center;
+
+    padding: 50px;
+
+    color: var(--text2);
 }
 
 /* =====================================================
@@ -1221,20 +1311,6 @@ footer {
 
     border-top:
         1px solid rgba(0,229,255,.12);
-}
-
-/* =====================================================
-EMPTY
-===================================================== */
-
-.kosong {
-    grid-column: 1 / -1;
-
-    text-align: center;
-
-    padding: 50px;
-
-    color: var(--text2);
 }
 
 /* =====================================================
@@ -1262,7 +1338,13 @@ MOBILE
     }
 
     nav {
-        gap: 5px;
+        gap: 4px;
+    }
+
+    nav a {
+        font-size: 11px;
+
+        padding: 6px;
     }
 
     .item-keranjang {
@@ -1271,6 +1353,10 @@ MOBILE
 
     .hapus {
         width: 100%;
+    }
+
+    .timeline-step {
+        font-size: 9px;
     }
 
 }
@@ -1300,9 +1386,7 @@ LOGIN
 
         <div class="login-group">
 
-            <label>
-                Username
-            </label>
+            <label>Username</label>
 
             <input
                 type="text"
@@ -1313,9 +1397,7 @@ LOGIN
 
         <div class="login-group">
 
-            <label>
-                Password
-            </label>
+            <label>Password</label>
 
             <div class="password-wrapper">
 
@@ -1345,8 +1427,7 @@ LOGIN
         </button>
 
         <p class="login-note">
-            Demo website — data login hanya tersimpan
-            di browser.
+            Demo website — data login hanya tersimpan di browser.
         </p>
 
     </div>
@@ -1387,6 +1468,11 @@ NAVBAR
         💰 Saldo
     </a>
 
+    <a onclick="tampilkanPesanan()">
+        📦 Pesanan
+        (<span id="orderCount">0</span>)
+    </a>
+
     <a onclick="tampilkanKeranjang()">
         🛒 Keranjang
         (<span id="cartCount">0</span>)
@@ -1405,7 +1491,7 @@ NAVBAR
         onclick="toggleTheme()"
         id="themeButton">
 
-        ☀️
+        🌙
 
     </button>
 
@@ -1569,6 +1655,36 @@ KERANJANG
             💳 Lanjut Checkout
 
         </button>
+
+    </div>
+
+</section>
+
+<!-- =====================================================
+HALAMAN PESANAN
+===================================================== -->
+
+<section id="halamanPesanan">
+
+    <button
+        class="kembali"
+        onclick="tampilkanProduk()">
+
+        ← Kembali Belanja
+
+    </button>
+
+    <div class="pesanan-box">
+
+        <h2>
+            📦 Pesanan Saya
+        </h2>
+
+        <p style="color:var(--text2);font-size:13px;">
+            Pantau status pesanan kamu di sini.
+        </p>
+
+        <div id="daftarPesanan"></div>
 
     </div>
 
@@ -1763,21 +1879,13 @@ CHECKOUT
 
             <select id="kurir">
 
-                <option>
-                    JNE
-                </option>
+                <option>JNE</option>
 
-                <option>
-                    J&T Express
-                </option>
+                <option>J&T Express</option>
 
-                <option>
-                    SiCepat
-                </option>
+                <option>SiCepat</option>
 
-                <option>
-                    POS Indonesia
-                </option>
+                <option>POS Indonesia</option>
 
             </select>
 
@@ -2062,8 +2170,6 @@ gambar:"https://images.unsplash.com/photo-1625842268584-8f3296236761?auto=format
 deskripsi:"UPS untuk menjaga perangkat tetap menyala."
 }
 
-/* TOTAL 25 PRODUK */
-
 ];
 
 /* =====================================================
@@ -2071,16 +2177,43 @@ STATE
 ===================================================== */
 
 let keranjang =
-    JSON.parse(
-        localStorage.getItem("keranjang")
-    ) || [];
+    JSON.parse(localStorage.getItem("keranjang")) || [];
+
+let pesanan =
+    JSON.parse(localStorage.getItem("pesanan")) || [];
 
 let saldo =
-    Number(
-        localStorage.getItem("saldo")
-    ) || 0;
+    Number(localStorage.getItem("saldo")) || 0;
 
 let kategoriAktif = "Semua";
+
+/* =====================================================
+ELEMENT
+===================================================== */
+
+const produkContainer =
+    document.getElementById("produkContainer");
+
+const halamanKeranjang =
+    document.getElementById("halamanKeranjang");
+
+const halamanPesanan =
+    document.getElementById("halamanPesanan");
+
+const daftarKeranjang =
+    document.getElementById("daftarKeranjang");
+
+const daftarPesanan =
+    document.getElementById("daftarPesanan");
+
+const totalTeks =
+    document.getElementById("total");
+
+const cartCount =
+    document.getElementById("cartCount");
+
+const orderCount =
+    document.getElementById("orderCount");
 
 /* =====================================================
 LOGIN
@@ -2089,16 +2222,10 @@ LOGIN
 function login() {
 
     const username =
-        document
-        .getElementById("loginUsername")
-        .value
-        .trim();
+        document.getElementById("loginUsername").value.trim();
 
     const password =
-        document
-        .getElementById("loginPassword")
-        .value
-        .trim();
+        document.getElementById("loginPassword").value.trim();
 
     if(!username) {
 
@@ -2114,69 +2241,49 @@ function login() {
         return;
     }
 
-    localStorage.setItem(
-        "login",
-        "true"
-    );
+    localStorage.setItem("login","true");
 
-    localStorage.setItem(
-        "username",
-        username
-    );
+    localStorage.setItem("username",username);
 
-    document.getElementById(
-        "loginScreen"
-    ).style.display = "none";
+    document.getElementById("loginScreen").style.display = "none";
 
-    document.getElementById(
-        "userDisplay"
-    ).textContent =
+    document.getElementById("userDisplay").textContent =
         "👤 " + username;
 }
 
 function togglePassword() {
 
     const input =
-        document.getElementById(
-            "loginPassword"
-        );
+        document.getElementById("loginPassword");
 
     const button =
-        document.querySelector(
-            ".show-password"
-        );
+        document.querySelector(".show-password");
 
     if(input.type === "password") {
 
         input.type = "text";
 
-        button.textContent =
-            "Sembunyikan";
+        button.textContent = "Sembunyikan";
 
     } else {
 
         input.type = "password";
 
-        button.textContent =
-            "Lihat";
+        button.textContent = "Lihat";
     }
 }
 
 function logout() {
 
-    localStorage.removeItem(
-        "login"
-    );
+    localStorage.removeItem("login");
 
-    localStorage.removeItem(
-        "username"
-    );
+    localStorage.removeItem("username");
 
     location.reload();
 }
 
 /* =====================================================
-FORMAT RUPIAH
+RUPIAH
 ===================================================== */
 
 function rupiah(angka) {
@@ -2189,9 +2296,7 @@ function rupiah(angka) {
 RENDER PRODUK
 ===================================================== */
 
-function renderProduk(
-    daftar = produk
-) {
+function renderProduk(daftar = produk) {
 
     produkContainer.innerHTML = "";
 
@@ -2224,8 +2329,7 @@ function renderProduk(
         const div =
             document.createElement("div");
 
-        div.className =
-            "produk";
+        div.className = "produk";
 
         div.innerHTML = `
 
@@ -2264,13 +2368,12 @@ function renderProduk(
 }
 
 /* =====================================================
-TAMBAH KERANJANG
+KERANJANG
 ===================================================== */
 
 function tambahKeranjang(index) {
 
-    const item =
-        produk[index];
+    const item = produk[index];
 
     const ada =
         keranjang.find(
@@ -2284,9 +2387,7 @@ function tambahKeranjang(index) {
     } else {
 
         keranjang.push({
-
             ...item,
-
             jumlah: 1
         });
     }
@@ -2300,10 +2401,6 @@ function tambahKeranjang(index) {
     );
 }
 
-/* =====================================================
-SIMPAN KERANJANG
-===================================================== */
-
 function simpanKeranjang() {
 
     localStorage.setItem(
@@ -2314,10 +2411,6 @@ function simpanKeranjang() {
     updateKeranjang();
 }
 
-/* =====================================================
-UPDATE KERANJANG
-===================================================== */
-
 function updateKeranjang() {
 
     daftarKeranjang.innerHTML = "";
@@ -2326,75 +2419,72 @@ function updateKeranjang() {
 
     let jumlahBarang = 0;
 
-    keranjang.forEach(
-        (item,index) => {
+    keranjang.forEach((item,index) => {
 
-            total +=
-                item.harga *
-                item.jumlah;
+        total +=
+            item.harga *
+            item.jumlah;
 
-            jumlahBarang +=
-                item.jumlah;
+        jumlahBarang +=
+            item.jumlah;
 
-            const div =
-                document.createElement("div");
+        const div =
+            document.createElement("div");
 
-            div.className =
-                "item-keranjang";
+        div.className = "item-keranjang";
 
-            div.innerHTML = `
+        div.innerHTML = `
 
-                <img
-                    src="${item.gambar}"
-                    alt="${item.nama}">
+            <img
+                src="${item.gambar}"
+                alt="${item.nama}">
 
-                <div class="item-info">
+            <div class="item-info">
 
-                    <h3>
-                        ${item.nama}
-                    </h3>
+                <h3>
+                    ${item.nama}
+                </h3>
 
-                    <p>
-                        ${rupiah(item.harga)}
-                    </p>
+                <p>
+                    ${rupiah(item.harga)}
+                </p>
 
-                    <div class="jumlah">
+                <div class="jumlah">
 
-                        <button
-                            onclick="kurangi(${index})">
+                    <button
+                        onclick="kurangi(${index})">
 
-                            −
+                        −
 
-                        </button>
+                    </button>
 
-                        <span>
-                            ${item.jumlah}
-                        </span>
+                    <span>
+                        ${item.jumlah}
+                    </span>
 
-                        <button
-                            onclick="tambahJumlah(${index})">
+                    <button
+                        onclick="tambahJumlah(${index})">
 
-                            +
+                        +
 
-                        </button>
-
-                    </div>
+                    </button>
 
                 </div>
 
-                <button
-                    class="hapus"
-                    onclick="hapusBarang(${index})">
+            </div>
 
-                    🗑️ Hapus
+            <button
+                class="hapus"
+                onclick="hapusBarang(${index})">
 
-                </button>
+                🗑️ Hapus
 
-            `;
+            </button>
 
-            daftarKeranjang.appendChild(div);
-        }
-    );
+        `;
+
+        daftarKeranjang.appendChild(div);
+    });
 
     if(keranjang.length === 0) {
 
@@ -2422,10 +2512,6 @@ function updateKeranjang() {
         jumlahBarang;
 }
 
-/* =====================================================
-JUMLAH
-===================================================== */
-
 function tambahJumlah(index) {
 
     keranjang[index].jumlah++;
@@ -2435,18 +2521,13 @@ function tambahJumlah(index) {
 
 function kurangi(index) {
 
-    if(
-        keranjang[index].jumlah > 1
-    ) {
+    if(keranjang[index].jumlah > 1) {
 
         keranjang[index].jumlah--;
 
     } else {
 
-        keranjang.splice(
-            index,
-            1
-        );
+        keranjang.splice(index,1);
     }
 
     simpanKeranjang();
@@ -2454,10 +2535,7 @@ function kurangi(index) {
 
 function hapusBarang(index) {
 
-    keranjang.splice(
-        index,
-        1
-    );
+    keranjang.splice(index,1);
 
     simpanKeranjang();
 }
@@ -2466,23 +2544,28 @@ function hapusBarang(index) {
 HALAMAN
 ===================================================== */
 
+function sembunyikanSemuaHalaman() {
+
+    produkContainer.style.display = "none";
+
+    halamanKeranjang.style.display = "none";
+
+    halamanPesanan.style.display = "none";
+
+    document.querySelector(".search-area").style.display = "none";
+
+    document.querySelector(".hero").style.display = "none";
+}
+
 function tampilkanProduk() {
 
-    halamanKeranjang.style.display =
-        "none";
+    sembunyikanSemuaHalaman();
 
-    produkContainer.style.display =
-        "grid";
+    produkContainer.style.display = "grid";
 
-    document.querySelector(
-        ".search-area"
-    ).style.display =
-        "block";
+    document.querySelector(".search-area").style.display = "block";
 
-    document.querySelector(
-        ".hero"
-    ).style.display =
-        "block";
+    document.querySelector(".hero").style.display = "block";
 
     renderProduk();
 
@@ -2494,23 +2577,25 @@ function tampilkanProduk() {
 
 function tampilkanKeranjang() {
 
-    produkContainer.style.display =
-        "none";
+    sembunyikanSemuaHalaman();
 
-    halamanKeranjang.style.display =
-        "block";
-
-    document.querySelector(
-        ".search-area"
-    ).style.display =
-        "none";
-
-    document.querySelector(
-        ".hero"
-    ).style.display =
-        "none";
+    halamanKeranjang.style.display = "block";
 
     updateKeranjang();
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+}
+
+function tampilkanPesanan() {
+
+    sembunyikanSemuaHalaman();
+
+    halamanPesanan.style.display = "block";
+
+    renderPesanan();
 
     window.scrollTo({
         top: 0,
@@ -2527,13 +2612,10 @@ function scrollProduk() {
         window.scrollTo({
 
             top:
-                document
-                .querySelector(
-                    ".search-area"
-                )
-                .offsetTop - 70,
+                document.querySelector(".search-area").offsetTop - 70,
 
             behavior: "smooth"
+
         });
 
     },100);
@@ -2547,9 +2629,7 @@ function cariProduk() {
 
     const keyword =
         document
-        .getElementById(
-            "searchInput"
-        )
+        .getElementById("searchInput")
         .value
         .toLowerCase();
 
@@ -2558,21 +2638,15 @@ function cariProduk() {
 
             const cocok =
 
-                item.nama
-                .toLowerCase()
-                .includes(keyword)
+                item.nama.toLowerCase().includes(keyword)
 
                 ||
 
-                item.kategori
-                .toLowerCase()
-                .includes(keyword)
+                item.kategori.toLowerCase().includes(keyword)
 
                 ||
 
-                item.deskripsi
-                .toLowerCase()
-                .includes(keyword);
+                item.deskripsi.toLowerCase().includes(keyword);
 
             const filter =
 
@@ -2580,8 +2654,7 @@ function cariProduk() {
 
                 ||
 
-                item.kategori ===
-                kategoriAktif;
+                item.kategori === kategoriAktif;
 
             return cocok && filter;
         });
@@ -2589,32 +2662,19 @@ function cariProduk() {
     renderProduk(hasil);
 }
 
-/* =====================================================
-FILTER
-===================================================== */
+function filterKategori(kategori,tombol) {
 
-function filterKategori(
-    kategori,
-    tombol
-) {
-
-    kategoriAktif =
-        kategori;
+    kategoriAktif = kategori;
 
     document
-    .querySelectorAll(
-        ".kategori button"
-    )
-    .forEach(
-        btn =>
-        btn.classList.remove(
-            "active"
-        )
-    );
+    .querySelectorAll(".kategori button")
+    .forEach(btn => {
 
-    tombol.classList.add(
-        "active"
-    );
+        btn.classList.remove("active");
+
+    });
+
+    tombol.classList.add("active");
 
     cariProduk();
 }
@@ -2627,17 +2687,12 @@ function bukaSaldo() {
 
     updateSaldo();
 
-    document.getElementById(
-        "saldoModal"
-    ).style.display =
-        "flex";
+    document.getElementById("saldoModal").style.display = "flex";
 }
 
 function updateSaldo() {
 
-    document.getElementById(
-        "saldoDisplay"
-    ).textContent =
+    document.getElementById("saldoDisplay").textContent =
         rupiah(saldo);
 }
 
@@ -2645,19 +2700,14 @@ function isiSaldo(nominal) {
 
     saldo += nominal;
 
-    localStorage.setItem(
-        "saldo",
-        saldo
-    );
+    localStorage.setItem("saldo",saldo);
 
     updateSaldo();
 
     alert(
         "✓ Saldo berhasil ditambahkan!\n\n" +
-
         "Nominal: " +
         rupiah(nominal) +
-
         "\nSaldo: " +
         rupiah(saldo)
     );
@@ -2683,57 +2733,42 @@ function hitungTotal() {
 
 function bukaCheckout() {
 
-    if(
-        keranjang.length === 0
-    ) {
+    if(keranjang.length === 0) {
 
-        alert(
-            "⚠️ Keranjang masih kosong!"
-        );
+        alert("⚠️ Keranjang masih kosong!");
 
         return;
     }
 
-    const total =
-        hitungTotal();
+    const total = hitungTotal();
 
-    document.getElementById(
-        "checkoutTotal"
-    ).textContent =
+    document.getElementById("checkoutTotal").textContent =
         rupiah(total);
 
-    document.getElementById(
-        "checkoutSaldo"
-    ).textContent =
+    document.getElementById("checkoutSaldo").textContent =
         rupiah(saldo);
 
-    document.getElementById(
-        "checkoutModal"
-    ).style.display =
+    document.getElementById("checkoutModal").style.display =
         "flex";
 }
+
+/* =====================================================
+BUAT PESANAN
+===================================================== */
 
 function prosesCheckout() {
 
     const nama =
-        document.getElementById(
-            "namaPenerima"
-        ).value.trim();
+        document.getElementById("namaPenerima").value.trim();
 
     const nomor =
-        document.getElementById(
-            "nomorHP"
-        ).value.trim();
+        document.getElementById("nomorHP").value.trim();
 
     const alamat =
-        document.getElementById(
-            "alamat"
-        ).value.trim();
+        document.getElementById("alamat").value.trim();
 
     const kurir =
-        document.getElementById(
-            "kurir"
-        ).value;
+        document.getElementById("kurir").value;
 
     const pembayaran =
         document.querySelector(
@@ -2745,27 +2780,21 @@ function prosesCheckout() {
 
     if(!nama) {
 
-        alert(
-            "⚠️ Nama penerima wajib diisi!"
-        );
+        alert("⚠️ Nama penerima wajib diisi!");
 
         return;
     }
 
     if(!nomor) {
 
-        alert(
-            "⚠️ Nomor HP wajib diisi!"
-        );
+        alert("⚠️ Nomor HP wajib diisi!");
 
         return;
     }
 
     if(!alamat) {
 
-        alert(
-            "⚠️ Alamat pengiriman wajib diisi!"
-        );
+        alert("⚠️ Alamat pengiriman wajib diisi!");
 
         return;
     }
@@ -2784,23 +2813,17 @@ function prosesCheckout() {
             rupiah(total) +
 
             "\nSaldo: " +
-            rupiah(saldo) +
-
-            "\n\nSilakan isi saldo terlebih dahulu."
+            rupiah(saldo)
         );
 
-        tutupModal(
-            "checkoutModal"
-        );
+        tutupModal("checkoutModal");
 
         bukaSaldo();
 
         return;
     }
 
-    if(
-        pembayaran === "Saldo"
-    ) {
+    if(pembayaran === "Saldo") {
 
         saldo -= total;
 
@@ -2810,46 +2833,332 @@ function prosesCheckout() {
         );
     }
 
-    alert(
+    const nomorPesanan =
+        "AMB-" +
+        Date.now().toString().slice(-8);
 
-        "🎉 PESANAN BERHASIL!\n\n" +
+    const pesananBaru = {
 
-        "Pembeli: " +
-        nama +
+        id: nomorPesanan,
 
-        "\nKurir: " +
-        kurir +
+        username:
+            localStorage.getItem("username") || "Guest",
 
-        "\nPembayaran: " +
-        pembayaran +
+        nama,
 
-        "\nTotal: " +
-        rupiah(total) +
+        nomor,
 
-        "\n\nPesanan sedang diproses."
+        alamat,
+
+        kurir,
+
+        pembayaran,
+
+        total,
+
+        tanggal:
+            new Date().toLocaleString("id-ID"),
+
+        status: 0,
+
+        statusText:
+            "Pesanan Sedang Diproses",
+
+        items:
+            keranjang.map(item => ({
+                nama: item.nama,
+                harga: item.harga,
+                jumlah: item.jumlah
+            }))
+    };
+
+    pesanan.unshift(pesananBaru);
+
+    localStorage.setItem(
+        "pesanan",
+        JSON.stringify(pesanan)
     );
 
     keranjang = [];
 
     simpanKeranjang();
 
-    document.getElementById(
-        "namaPenerima"
-    ).value = "";
+    document.getElementById("namaPenerima").value = "";
 
-    document.getElementById(
-        "nomorHP"
-    ).value = "";
+    document.getElementById("nomorHP").value = "";
 
-    document.getElementById(
-        "alamat"
-    ).value = "";
+    document.getElementById("alamat").value = "";
 
-    tutupModal(
-        "checkoutModal"
+    tutupModal("checkoutModal");
+
+    updateOrderCount();
+
+    alert(
+        "🎉 PESANAN BERHASIL DIBUAT!\n\n" +
+
+        "Nomor Pesanan: " +
+        nomorPesanan +
+
+        "\n\nPesanan kamu sekarang sedang diproses."
     );
 
-    tampilkanProduk();
+    tampilkanPesanan();
+}
+
+/* =====================================================
+RENDER PESANAN
+===================================================== */
+
+function renderPesanan() {
+
+    daftarPesanan.innerHTML = "";
+
+    if(pesanan.length === 0) {
+
+        daftarPesanan.innerHTML = `
+
+            <div class="kosong">
+
+                <h2>
+                    📦 Belum Ada Pesanan
+                </h2>
+
+                <p>
+                    Pesanan yang kamu buat akan muncul di sini.
+                </p>
+
+            </div>
+
+        `;
+
+        return;
+    }
+
+    pesanan.forEach((order,index) => {
+
+        let statusClass = "status-proses";
+
+        if(order.status === 1) {
+
+            statusClass = "status-kurir";
+
+        }
+
+        if(order.status === 2) {
+
+            statusClass = "status-selesai";
+
+        }
+
+        const progress =
+            order.status === 0
+            ? 0
+            : order.status === 1
+            ? 50
+            : 100;
+
+        let statusText =
+            order.status === 0
+            ? "📦 Pesanan Sedang Diproses"
+            : order.status === 1
+            ? "🚚 Menunggu Kurir"
+            : "✅ Pesanan Sudah Diterima";
+
+        const itemList =
+            order.items
+            .map(item =>
+                `${item.nama} × ${item.jumlah}`
+            )
+            .join("<br>");
+
+        const div =
+            document.createElement("div");
+
+        div.className = "pesanan-card";
+
+        div.innerHTML = `
+
+            <div class="pesanan-header">
+
+                <div>
+
+                    <h3>
+                        📦 ${order.id}
+                    </h3>
+
+                    <span class="nomor-pesanan">
+                        ${order.tanggal}
+                    </span>
+
+                </div>
+
+                <span class="status-badge ${statusClass}">
+                    ${statusText}
+                </span>
+
+            </div>
+
+            <div class="timeline">
+
+                <div
+                    class="timeline-progress"
+                    style="width:${progress}%">
+                </div>
+
+                <div class="
+                    timeline-step
+                    ${order.status >= 0 ? "active" : ""}
+                ">
+
+                    <div class="timeline-icon">
+                        📦
+                    </div>
+
+                    Diproses
+
+                </div>
+
+                <div class="
+                    timeline-step
+                    ${order.status >= 1 ? "active" : ""}
+                ">
+
+                    <div class="timeline-icon">
+                        🚚
+                    </div>
+
+                    Menunggu Kurir
+
+                </div>
+
+                <div class="
+                    timeline-step
+                    ${order.status >= 2 ? "active" : ""}
+                ">
+
+                    <div class="timeline-icon">
+                        ✅
+                    </div>
+
+                    Diterima
+
+                </div>
+
+            </div>
+
+            <div class="detail-pesanan">
+
+                <p>
+                    <b>Penerima:</b>
+                    ${order.nama}
+                </p>
+
+                <p>
+                    <b>No. HP:</b>
+                    ${order.nomor}
+                </p>
+
+                <p>
+                    <b>Alamat:</b>
+                    ${order.alamat}
+                </p>
+
+                <p>
+                    <b>Kurir:</b>
+                    ${order.kurir}
+                </p>
+
+                <p>
+                    <b>Pembayaran:</b>
+                    ${order.pembayaran}
+                </p>
+
+                <p>
+                    <b>Produk:</b><br>
+                    ${itemList}
+                </p>
+
+                <p>
+                    <b>Total:</b>
+                    <span style="color:#00ffcc;">
+                        ${rupiah(order.total)}
+                    </span>
+                </p>
+
+            </div>
+
+            <button
+                class="simulasi-btn"
+                onclick="ubahStatusPesanan(${index})"
+                ${order.status >= 2 ? "disabled" : ""}>
+
+                ${
+                    order.status === 0
+                    ? "🚚 Simulasikan: Pesanan Dikirim"
+                    : order.status === 1
+                    ? "✅ Simulasikan: Pesanan Diterima"
+                    : "✓ Pesanan Selesai"
+                }
+
+            </button>
+
+        `;
+
+        daftarPesanan.appendChild(div);
+
+    });
+}
+
+/* =====================================================
+UBAH STATUS PESANAN
+===================================================== */
+
+function ubahStatusPesanan(index) {
+
+    if(!pesanan[index]) return;
+
+    if(pesanan[index].status < 2) {
+
+        pesanan[index].status++;
+
+        if(pesanan[index].status === 1) {
+
+            pesanan[index].statusText =
+                "Menunggu Kurir";
+
+            alert(
+                "🚚 Status pesanan berubah!\n\n" +
+                "Pesanan sekarang menunggu kurir."
+            );
+
+        } else {
+
+            pesanan[index].statusText =
+                "Pesanan Sudah Diterima";
+
+            alert(
+                "✅ Pesanan sudah diterima!\n\n" +
+                "Terima kasih sudah berbelanja di AMBATIR STORE."
+            );
+        }
+
+        localStorage.setItem(
+            "pesanan",
+            JSON.stringify(pesanan)
+        );
+
+        renderPesanan();
+    }
+}
+
+/* =====================================================
+ORDER COUNT
+===================================================== */
+
+function updateOrderCount() {
+
+    orderCount.textContent =
+        pesanan.length;
 }
 
 /* =====================================================
@@ -2858,9 +3167,7 @@ MODAL
 
 function tutupModal(id) {
 
-    document.getElementById(
-        id
-    ).style.display =
+    document.getElementById(id).style.display =
         "none";
 }
 
@@ -2870,18 +3177,12 @@ THEME
 
 function toggleTheme() {
 
-    document.body.classList.toggle(
-        "dark"
-    );
+    document.body.classList.toggle("dark");
 
     const dark =
-        document.body.classList.contains(
-            "dark"
-        );
+        document.body.classList.contains("dark");
 
-    document.getElementById(
-        "themeButton"
-    ).textContent =
+    document.getElementById("themeButton").textContent =
         dark
         ? "☀️"
         : "🌙";
@@ -2895,86 +3196,46 @@ function toggleTheme() {
 }
 
 /* =====================================================
-LOAD
+LOAD DATA
 ===================================================== */
 
-const produkContainer =
-    document.getElementById(
-        "produkContainer"
-    );
-
-const halamanKeranjang =
-    document.getElementById(
-        "halamanKeranjang"
-    );
-
-const daftarKeranjang =
-    document.getElementById(
-        "daftarKeranjang"
-    );
-
-const totalTeks =
-    document.getElementById(
-        "total"
-    );
-
-const cartCount =
-    document.getElementById(
-        "cartCount"
-    );
-
-/* FIX THEME */
-
-if (
-    localStorage.getItem("theme") ===
-    "dark"
+if(
+    localStorage.getItem("theme") === "dark"
 ) {
 
-    document.body.classList.add(
-        "dark"
-    );
+    document.body.classList.add("dark");
 
-    document.getElementById(
-        "themeButton"
-    ).textContent =
+    document.getElementById("themeButton").textContent =
         "☀️";
 }
 
-/* LOGIN CHECK */
-
 const sudahLogin =
-    localStorage.getItem(
-        "login"
-    );
+    localStorage.getItem("login");
 
-if(
-    sudahLogin === "true"
-) {
+if(sudahLogin === "true") {
 
-    document.getElementById(
-        "loginScreen"
-    ).style.display =
+    document.getElementById("loginScreen").style.display =
         "none";
 
     const username =
-        localStorage.getItem(
-            "username"
-        );
+        localStorage.getItem("username");
 
     if(username) {
 
-        document.getElementById(
-            "userDisplay"
-        ).textContent =
+        document.getElementById("userDisplay").textContent =
             "👤 " + username;
     }
 }
 
-/* START */
+/* =====================================================
+START
+===================================================== */
 
 renderProduk();
 
 updateKeranjang();
+
+updateOrderCount();
 
 </script>
 
