@@ -3,210 +3,634 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>TokoKita - Penjualan Barang Online</title>
+
+  <title>TokoKita - Belanja Online</title>
+
   <style>
-    /* Warna & animasi dasar */
+    * {
+      box-sizing: border-box;
+    }
+
     :root {
       --utama: #4CAF50;
+      --utama-gelap: #388E3C;
       --sekunder: #2C3E50;
-      --putih: #fff;
+      --putih: #ffffff;
       --abu: #f5f5f5;
+      --merah: #e74c3c;
     }
 
     body {
       margin: 0;
-      font-family: 'Poppins', sans-serif;
+      font-family: Arial, sans-serif;
       background: linear-gradient(135deg, #74ebd5, #ACB6E5);
       color: var(--sekunder);
     }
 
+    /* HEADER */
     header {
       background: var(--utama);
-      color: var(--putih);
-      padding: 15px 0;
+      color: white;
+      padding: 18px;
       text-align: center;
-      font-size: 1.8em;
+      font-size: 25px;
       font-weight: bold;
       box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+
+    /* NAVBAR */
+    nav {
+      background: var(--sekunder);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 25px;
+      padding: 12px;
       position: sticky;
       top: 0;
       z-index: 1000;
     }
 
-    nav {
-      background: var(--sekunder);
-      display: flex;
-      justify-content: center;
-      gap: 25px;
-      padding: 10px;
-    }
-
     nav a {
-      color: var(--putih);
+      color: white;
       text-decoration: none;
       font-weight: bold;
+      cursor: pointer;
       transition: 0.3s;
     }
 
     nav a:hover {
       color: #FFD700;
-      transform: scale(1.1);
     }
 
+    /* BADGE KERANJANG */
+    .cart-link {
+      position: relative;
+    }
+
+    .cart-count {
+      position: absolute;
+      top: -12px;
+      right: -15px;
+      background: red;
+      color: white;
+      font-size: 11px;
+      padding: 3px 7px;
+      border-radius: 50%;
+    }
+
+    /* PRODUK */
     .container {
       max-width: 1100px;
       margin: 30px auto;
       padding: 20px;
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
       gap: 20px;
     }
 
     .produk {
-      background: var(--putih);
+      background: white;
       border-radius: 15px;
-      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
       padding: 15px;
       text-align: center;
-      transition: transform 0.3s, box-shadow 0.3s;
-      animation: fadeIn 0.8s ease forwards;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+      transition: 0.3s;
     }
 
     .produk:hover {
-      transform: translateY(-5px);
-      box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+      transform: translateY(-7px);
     }
 
     .produk img {
       width: 100%;
-      border-radius: 10px;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 12px;
     }
 
     .produk h3 {
-      margin: 10px 0;
-      color: var(--sekunder);
+      margin: 12px 0 5px;
     }
 
-    .produk p {
-      color: #666;
-      margin: 5px 0;
+    .harga {
+      color: var(--utama-gelap);
+      font-weight: bold;
+      font-size: 18px;
     }
 
     .produk button {
       background: var(--utama);
-      color: var(--putih);
+      color: white;
       border: none;
-      padding: 10px 15px;
+      padding: 11px 18px;
       border-radius: 25px;
       cursor: pointer;
-      transition: background 0.3s, transform 0.2s;
+      font-weight: bold;
+      margin-top: 10px;
     }
 
     .produk button:hover {
-      background: #45a049;
-      transform: scale(1.1);
+      background: var(--utama-gelap);
     }
 
-    .keranjang {
-      background: var(--putih);
-      border-radius: 15px;
+    /* HALAMAN KERANJANG */
+    #halamanKeranjang {
+      display: none;
+      max-width: 800px;
       margin: 30px auto;
-      max-width: 600px;
       padding: 20px;
-      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
     }
 
+    .keranjang-box {
+      background: white;
+      padding: 25px;
+      border-radius: 15px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+    }
+
+    .item-keranjang {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      border-bottom: 1px solid #ddd;
+      padding: 15px 0;
+    }
+
+    .item-keranjang img {
+      width: 80px;
+      height: 80px;
+      object-fit: cover;
+      border-radius: 10px;
+    }
+
+    .item-info {
+      flex: 1;
+    }
+
+    .item-info h3 {
+      margin: 0 0 5px;
+    }
+
+    .jumlah {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .jumlah button {
+      border: none;
+      background: var(--utama);
+      color: white;
+      width: 28px;
+      height: 28px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .hapus {
+      background: var(--merah);
+      color: white;
+      border: none;
+      padding: 8px 12px;
+      border-radius: 7px;
+      cursor: pointer;
+    }
+
+    .total-box {
+      text-align: right;
+      margin-top: 20px;
+      font-size: 20px;
+      font-weight: bold;
+    }
+
+    .checkout {
+      background: var(--utama);
+      color: white;
+      border: none;
+      padding: 13px 25px;
+      border-radius: 25px;
+      cursor: pointer;
+      font-weight: bold;
+      margin-top: 15px;
+    }
+
+    .kembali {
+      background: var(--sekunder);
+      color: white;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 20px;
+      cursor: pointer;
+      margin-bottom: 20px;
+    }
+
+    .kosong {
+      text-align: center;
+      padding: 40px;
+      color: #777;
+    }
+
+    /* FOOTER */
     footer {
       background: var(--sekunder);
-      color: var(--putih);
+      color: white;
       text-align: center;
-      padding: 15px;
+      padding: 20px;
       margin-top: 40px;
     }
 
-    @keyframes fadeIn {
-      from {opacity: 0; transform: translateY(10px);}
-      to {opacity: 1; transform: translateY(0);}
-    }
+    /* HP */
+    @media (max-width: 600px) {
+      nav {
+        gap: 12px;
+        font-size: 13px;
+      }
 
-  </style>
-</head>
-<body>
-  <header>
-    🛍️ TokoKita - Belanja Mudah, Cepat & Aman
-  </header>
+      header {
+        font-size: 20px;
+      }
 
-  <nav>
-    <a href="#">Beranda</a>
-    <a href="#">Produk</a>
-    <a href="#">Tentang Kami</a>
-    <a href="#">Kontak</a>
-  </nav>
+      .item-keranjang {
+        flex-wrap: wrap;
+      }
 
-  <section class="container">
-    <div class="produk">
-      <img src="https://via.placeholder.com/250x200?text=Sepatu+Keren" alt="Sepatu">
-      <h3>Sepatu Sport</h3>
-      <p>Rp 250.000</p>
-      <button onclick="tambahKeranjang('Sepatu Sport', 250000)">Tambah ke Keranjang</button>
-    </div>
-
-    <div class="produk">
-      <img src="https://via.placeholder.com/250x200?text=Tas+Stylish" alt="Tas">
-      <h3>Tas Stylish</h3>
-      <p>Rp 150.000</p>
-      <button onclick="tambahKeranjang('Tas Stylish', 150000)">Tambah ke Keranjang</button>
-    </div>
-
-    <div class="produk">
-      <img src="https://via.placeholder.com/250x200?text=Jam+Tangan" alt="Jam">
-      <h3>Jam Tangan</h3>
-      <p>Rp 300.000</p>
-      <button onclick="tambahKeranjang('Jam Tangan', 300000)">Tambah ke Keranjang</button>
-    </div>
-
-    <div class="produk">
-      <img src="https://via.placeholder.com/250x200?text=Headset+Gaming" alt="Headset">
-      <h3>Headset Gaming</h3>
-      <p>Rp 200.000</p>
-      <button onclick="tambahKeranjang('Headset Gaming', 200000)">Tambah ke Keranjang</button>
-    </div>
-  </section>
-
-  <section class="keranjang" id="keranjang">
-    <h2>🛒 Keranjang Belanja</h2>
-    <ul id="daftarKeranjang"></ul>
-    <h3 id="total">Total: Rp 0</h3>
-    <button onclick="checkout()">Checkout</button>
-  </section>
-
-  <footer>
-    © 2025 TokoKita | Dibuat dengan ❤️ oleh Al Faathir Febrian
-  </footer>
-
-  <script>
-    let total = 0;
-    const daftarKeranjang = document.getElementById("daftarKeranjang");
-    const totalTeks = document.getElementById("total");
-
-    function tambahKeranjang(nama, harga) {
-      const item = document.createElement("li");
-      item.textContent = `${nama} - Rp ${harga.toLocaleString()}`;
-      daftarKeranjang.appendChild(item);
-      total += harga;
-      totalTeks.textContent = `Total: Rp ${total.toLocaleString()}`;
-    }
-
-    function checkout() {
-      if (total === 0) {
-        alert("Keranjang masih kosong!");
-      } else {
-        alert("Terima kasih sudah berbelanja di TokoKita!");
-        daftarKeranjang.innerHTML = "";
-        total = 0;
-        totalTeks.textContent = "Total: Rp 0";
+      .hapus {
+        width: 100%;
       }
     }
+  </style>
+</head>
+
+<body>
+
+  <!-- HEADER -->
+  <header>
+    🛍️ TokoKita
+    <div style="font-size: 14px; font-weight: normal;">
+      Belanja Mudah, Cepat & Aman
+    </div>
+  </header>
+
+  <!-- NAVBAR -->
+  <nav>
+    <a onclick="tampilkanProduk()">Beranda</a>
+    <a onclick="tampilkanProduk()">Produk</a>
+    <a>Tentang Kami</a>
+    <a>Kontak</a>
+
+    <a class="cart-link" onclick="tampilkanKeranjang()">
+      🛒 Keranjang
+      <span class="cart-count" id="cartCount">0</span>
+    </a>
+  </nav>
+
+  <!-- DAFTAR PRODUK -->
+  <section class="container" id="produkContainer">
+
+    <div class="produk">
+      <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=600&q=80"
+           alt="Sepatu Sport">
+
+      <h3>Sepatu Sport</h3>
+      <p class="harga">Rp 250.000</p>
+
+      <button onclick="tambahKeranjang(
+        'Sepatu Sport',
+        250000,
+        'https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=600&q=80'
+      )">
+        🛒 Tambah ke Keranjang
+      </button>
+    </div>
+
+
+    <div class="produk">
+      <img src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=600&q=80"
+           alt="Tas Stylish">
+
+      <h3>Tas Stylish</h3>
+      <p class="harga">Rp 150.000</p>
+
+      <button onclick="tambahKeranjang(
+        'Tas Stylish',
+        150000,
+        'https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=600&q=80'
+      )">
+        🛒 Tambah ke Keranjang
+      </button>
+    </div>
+
+
+    <div class="produk">
+      <img src="https://images.unsplash.com/photo-1524805444758-089113d48a6d?auto=format&fit=crop&w=600&q=80"
+           alt="Jam Tangan">
+
+      <h3>Jam Tangan</h3>
+      <p class="harga">Rp 300.000</p>
+
+      <button onclick="tambahKeranjang(
+        'Jam Tangan',
+        300000,
+        'https://images.unsplash.com/photo-1524805444758-089113d48a6d?auto=format&fit=crop&w=600&q=80'
+      )">
+        🛒 Tambah ke Keranjang
+      </button>
+    </div>
+
+
+    <div class="produk">
+      <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=600&q=80"
+           alt="Headset Gaming">
+
+      <h3>Headset Gaming</h3>
+      <p class="harga">Rp 200.000</p>
+
+      <button onclick="tambahKeranjang(
+        'Headset Gaming',
+        200000,
+        'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=600&q=80'
+      )">
+        🛒 Tambah ke Keranjang
+      </button>
+    </div>
+
+  </section>
+
+
+  <!-- HALAMAN KERANJANG -->
+  <section id="halamanKeranjang">
+
+    <button class="kembali" onclick="tampilkanProduk()">
+      ← Kembali Belanja
+    </button>
+
+    <div class="keranjang-box">
+
+      <h2>🛒 Keranjang Belanja</h2>
+
+      <div id="daftarKeranjang"></div>
+
+      <div class="total-box">
+        Total: <span id="total">Rp 0</span>
+      </div>
+
+      <button class="checkout" onclick="checkout()">
+        💳 Checkout
+      </button>
+
+    </div>
+
+  </section>
+
+
+  <!-- FOOTER -->
+  <footer>
+    © 2026 TokoKita | Dibuat dengan ❤️ oleh Al Faathir Febrian
+  </footer>
+
+
+  <script>
+
+    let keranjang = [];
+
+    const produkContainer =
+      document.getElementById("produkContainer");
+
+    const halamanKeranjang =
+      document.getElementById("halamanKeranjang");
+
+    const daftarKeranjang =
+      document.getElementById("daftarKeranjang");
+
+    const totalTeks =
+      document.getElementById("total");
+
+    const cartCount =
+      document.getElementById("cartCount");
+
+
+    /* TAMBAH BARANG */
+    function tambahKeranjang(nama, harga, gambar) {
+
+      const produkSudahAda =
+        keranjang.find(item => item.nama === nama);
+
+      if (produkSudahAda) {
+
+        produkSudahAda.jumlah++;
+
+      } else {
+
+        keranjang.push({
+          nama: nama,
+          harga: harga,
+          gambar: gambar,
+          jumlah: 1
+        });
+
+      }
+
+      updateKeranjang();
+
+      alert(nama + " berhasil ditambahkan ke keranjang!");
+
+    }
+
+
+    /* UPDATE KERANJANG */
+    function updateKeranjang() {
+
+      daftarKeranjang.innerHTML = "";
+
+      let total = 0;
+      let jumlahBarang = 0;
+
+
+      if (keranjang.length === 0) {
+
+        daftarKeranjang.innerHTML = `
+          <div class="kosong">
+            <h3>🛒 Keranjang masih kosong</h3>
+            <p>Yuk pilih produk yang kamu suka!</p>
+          </div>
+        `;
+
+      }
+
+
+      keranjang.forEach((item, index) => {
+
+        total += item.harga * item.jumlah;
+        jumlahBarang += item.jumlah;
+
+
+        const div =
+          document.createElement("div");
+
+        div.className = "item-keranjang";
+
+
+        div.innerHTML = `
+
+          <img src="${item.gambar}" alt="${item.nama}">
+
+          <div class="item-info">
+
+            <h3>${item.nama}</h3>
+
+            <p>
+              Rp ${item.harga.toLocaleString("id-ID")}
+            </p>
+
+            <div class="jumlah">
+
+              <button onclick="kurangi(${index})">
+                −
+              </button>
+
+              <span>${item.jumlah}</span>
+
+              <button onclick="tambahJumlah(${index})">
+                +
+              </button>
+
+            </div>
+
+          </div>
+
+          <button
+            class="hapus"
+            onclick="hapusBarang(${index})">
+            🗑️ Hapus
+          </button>
+
+        `;
+
+
+        daftarKeranjang.appendChild(div);
+
+      });
+
+
+      totalTeks.textContent =
+        "Rp " + total.toLocaleString("id-ID");
+
+      cartCount.textContent =
+        jumlahBarang;
+
+    }
+
+
+    /* TAMBAH JUMLAH */
+    function tambahJumlah(index) {
+
+      keranjang[index].jumlah++;
+
+      updateKeranjang();
+
+    }
+
+
+    /* KURANGI JUMLAH */
+    function kurangi(index) {
+
+      if (keranjang[index].jumlah > 1) {
+
+        keranjang[index].jumlah--;
+
+      } else {
+
+        keranjang.splice(index, 1);
+
+      }
+
+      updateKeranjang();
+
+    }
+
+
+    /* HAPUS BARANG */
+    function hapusBarang(index) {
+
+      keranjang.splice(index, 1);
+
+      updateKeranjang();
+
+    }
+
+
+    /* TAMPILKAN KERANJANG */
+    function tampilkanKeranjang() {
+
+      produkContainer.style.display = "none";
+
+      halamanKeranjang.style.display = "block";
+
+      updateKeranjang();
+
+      window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+      });
+
+    }
+
+
+    /* KEMBALI KE PRODUK */
+    function tampilkanProduk() {
+
+      halamanKeranjang.style.display = "none";
+
+      produkContainer.style.display = "grid";
+
+      window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+      });
+
+    }
+
+
+    /* CHECKOUT */
+    function checkout() {
+
+      if (keranjang.length === 0) {
+
+        alert("Keranjang masih kosong!");
+
+        return;
+
+      }
+
+
+      let total = keranjang.reduce(
+        (jumlah, item) =>
+          jumlah + item.harga * item.jumlah,
+        0
+      );
+
+
+      alert(
+        "Checkout berhasil! 🎉\n\n" +
+        "Total pembayaran: Rp " +
+        total.toLocaleString("id-ID") +
+        "\n\nTerima kasih sudah berbelanja di TokoKita!"
+      );
+
+
+      keranjang = [];
+
+      updateKeranjang();
+
+    }
+
+
+    /* JALANKAN SAAT WEBSITE DIBUKA */
+    updateKeranjang();
+
   </script>
+
 </body>
 </html>
