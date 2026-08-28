@@ -1,12 +1,7 @@
-<!DOCTYPE html>
-<html lang="id">
+<!DOCTYPE html><html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>Ambatir Store - TJKT Marketplace</title>
-
-<style>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"><title>AMBATIR STORE</title><style>
 
 /* =====================================================
    RESET
@@ -20,113 +15,307 @@ html {
   scroll-behavior: smooth;
 }
 
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background: #f4f7fb;
+  color: #172b4d;
+  transition: .3s;
+}
+
 
 /* =====================================================
-   LIGHT MODE
+   THEME
 ===================================================== */
 
 :root {
-
-  --bg: #eef6ff;
+  --bg: #f4f7fb;
   --card: #ffffff;
+  --text: #172b4d;
+  --text2: #6b7c93;
 
-  --text: #102a43;
-  --text2: #627d98;
+  --primary: #1769ff;
+  --primary-dark: #0b55d8;
 
-  --primary: #0077ff;
-  --primary-dark: #005dcc;
+  --nav: #ffffff;
+  --nav-text: #172b4d;
 
-  --cyan: #00d9ff;
+  --border: #e2e8f0;
 
-  --nav: #06182c;
-
-  --border: #d9e2ec;
-
-  --success: #00c853;
-  --danger: #ff4757;
-  --warning: #ffb300;
+  --success: #16a34a;
+  --danger: #ef4444;
+  --warning: #f59e0b;
 
   --shadow:
-    0 8px 25px rgba(0,70,140,.15);
+    0 8px 25px rgba(30, 64, 175, .08);
 }
-
-
-/* =====================================================
-   DARK MODE
-===================================================== */
 
 body.dark {
+  --bg: #08111f;
+  --card: #0f1b2d;
+  --text: #e8f0f8;
+  --text2: #91a4ba;
 
-  --bg: #050b14;
-  --card: #0b1624;
+  --primary: #3b8cff;
+  --primary-dark: #2474df;
 
-  --text: #e8f7ff;
-  --text2: #91a9bd;
+  --nav: #0b1626;
+  --nav-text: #e8f0f8;
 
-  --primary: #00aaff;
-  --primary-dark: #0088cc;
-
-  --cyan: #00eaff;
-
-  --nav: #02070d;
-
-  --border: #193047;
-
-  --success: #00ff88;
-  --danger: #ff4757;
-  --warning: #ffc400;
+  --border: #203149;
 
   --shadow:
-    0 8px 30px rgba(0,217,255,.12);
+    0 10px 30px rgba(0,0,0,.3);
 }
 
 
 /* =====================================================
-   BODY
+   LOGIN SCREEN
 ===================================================== */
 
-body {
+#loginScreen {
+
+  position: fixed;
+  inset: 0;
+
+  background:
+    radial-gradient(
+      circle at top right,
+      rgba(23,105,255,.25),
+      transparent 35%
+    ),
+    radial-gradient(
+      circle at bottom left,
+      rgba(0,180,255,.18),
+      transparent 35%
+    ),
+    var(--bg);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 20px;
+
+  z-index: 9999;
+}
+
+
+.login-card {
+
+  width: 100%;
+  max-width: 420px;
+
+  background: var(--card);
+
+  border: 1px solid var(--border);
+
+  border-radius: 20px;
+
+  padding: 35px;
+
+  box-shadow:
+    0 20px 60px rgba(0,0,0,.12);
+
+  animation: loginIn .5s ease;
+}
+
+@keyframes loginIn {
+
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+.login-logo {
+
+  width: 65px;
+  height: 65px;
+
+  margin: 0 auto 18px;
+
+  border-radius: 16px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background:
+    linear-gradient(
+      135deg,
+      #1769ff,
+      #00b8ff
+    );
+
+  color: white;
+
+  font-size: 28px;
+
+  box-shadow:
+    0 10px 25px rgba(23,105,255,.25);
+}
+
+
+.login-card h1 {
+
+  text-align: center;
 
   margin: 0;
 
-  font-family: Arial, sans-serif;
+  color: var(--text);
+
+  font-size: 27px;
+}
+
+
+.login-subtitle {
+
+  text-align: center;
+
+  color: var(--text2);
+
+  font-size: 14px;
+
+  margin: 8px 0 25px;
+}
+
+
+.login-group {
+
+  margin-bottom: 17px;
+}
+
+
+.login-group label {
+
+  display: block;
+
+  font-size: 13px;
+
+  font-weight: bold;
+
+  margin-bottom: 7px;
+}
+
+
+.login-group input {
+
+  width: 100%;
+
+  padding: 13px;
+
+  border-radius: 10px;
+
+  border: 1px solid var(--border);
 
   background: var(--bg);
 
   color: var(--text);
 
+  outline: none;
+
+  font-size: 14px;
+}
+
+
+.login-group input:focus {
+
+  border-color: var(--primary);
+
+  box-shadow:
+    0 0 0 3px rgba(23,105,255,.1);
+}
+
+
+.password-wrapper {
+
+  position: relative;
+}
+
+
+.password-wrapper input {
+
+  padding-right: 70px;
+}
+
+
+.show-password {
+
+  position: absolute;
+
+  right: 10px;
+  top: 50%;
+
+  transform: translateY(-50%);
+
+  border: none;
+
+  background: none;
+
+  color: var(--primary);
+
+  cursor: pointer;
+
+  font-size: 12px;
+
+  font-weight: bold;
+}
+
+
+.login-btn {
+
+  width: 100%;
+
+  border: none;
+
+  padding: 14px;
+
+  border-radius: 10px;
+
+  background:
+    linear-gradient(
+      135deg,
+      #1769ff,
+      #008cff
+    );
+
+  color: white;
+
+  font-weight: bold;
+
+  cursor: pointer;
+
+  margin-top: 5px;
+
   transition: .3s;
 }
 
 
-/* GRID BACKGROUND */
+.login-btn:hover {
 
-body::before {
+  transform: translateY(-2px);
 
-  content: "";
+  box-shadow:
+    0 8px 20px rgba(23,105,255,.25);
+}
 
-  position: fixed;
 
-  inset: 0;
+.login-note {
 
-  background-image:
+  text-align: center;
 
-    linear-gradient(
-      rgba(0,150,255,.04) 1px,
-      transparent 1px
-    ),
+  color: var(--text2);
 
-    linear-gradient(
-      90deg,
-      rgba(0,150,255,.04) 1px,
-      transparent 1px
-    );
+  font-size: 11px;
 
-  background-size: 40px 40px;
-
-  pointer-events: none;
-
-  z-index: -1;
+  margin-top: 18px;
 }
 
 
@@ -139,73 +328,35 @@ header {
   background:
     linear-gradient(
       135deg,
-      #031329,
-      #00416b,
-      #0077aa
+      #0b2550,
+      #1769ff
     );
 
   color: white;
 
-  padding: 25px 15px;
+  padding: 24px 15px;
 
   text-align: center;
-
-  border-bottom: 2px solid var(--cyan);
-
-  box-shadow:
-    0 5px 25px rgba(0,174,255,.25);
 }
 
 
 .logo {
 
-  font-size: 30px;
+  font-size: 28px;
 
   font-weight: bold;
 
-  color: var(--cyan);
-
-  letter-spacing: 2px;
+  letter-spacing: 1px;
 }
 
 
 .subtitle {
 
-  margin-top: 8px;
-
-  color: #d7f7ff;
-
-  font-size: 14px;
-}
-
-
-.network-status {
-
-  margin-top: 15px;
-
-  font-family: monospace;
+  margin-top: 6px;
 
   font-size: 13px;
 
-  color: #00ff88;
-}
-
-
-.dot {
-
-  display: inline-block;
-
-  width: 9px;
-
-  height: 9px;
-
-  background: #00ff88;
-
-  border-radius: 50%;
-
-  box-shadow: 0 0 10px #00ff88;
-
-  margin-right: 5px;
+  opacity: .85;
 }
 
 
@@ -217,15 +368,17 @@ nav {
 
   background: var(--nav);
 
+  border-bottom: 1px solid var(--border);
+
   display: flex;
 
   justify-content: center;
 
   align-items: center;
 
-  gap: 20px;
+  gap: 18px;
 
-  padding: 13px;
+  padding: 12px 15px;
 
   position: sticky;
 
@@ -234,7 +387,7 @@ nav {
   z-index: 1000;
 
   box-shadow:
-    0 3px 15px rgba(0,0,0,.25);
+    0 3px 15px rgba(0,0,0,.05);
 
   flex-wrap: wrap;
 }
@@ -242,60 +395,49 @@ nav {
 
 nav a {
 
-  color: white;
+  color: var(--nav-text);
 
   text-decoration: none;
+
+  font-size: 14px;
 
   font-weight: bold;
 
   cursor: pointer;
 
-  transition: .3s;
+  transition: .2s;
 }
 
 
 nav a:hover {
 
-  color: var(--cyan);
-
-  text-shadow:
-    0 0 10px var(--cyan);
+  color: var(--primary);
 }
 
 
-/* =====================================================
-   SALDO
-===================================================== */
+.user-box {
 
-.saldo-nav {
+  background: rgba(23,105,255,.1);
 
-  background: #062b40;
-
-  border: 1px solid #00d9ff;
-
-  color: #00eaff;
+  color: var(--primary);
 
   padding: 7px 12px;
 
   border-radius: 20px;
 
-  font-family: monospace;
+  font-size: 12px;
 
-  cursor: pointer;
+  font-weight: bold;
 }
 
 
-/* =====================================================
-   THEME BUTTON
-===================================================== */
+.nav-btn {
 
-.theme-btn {
+  border: 1px solid var(--border);
 
-  background: transparent;
+  background: var(--card);
 
-  border: 1px solid var(--cyan);
-
-  color: var(--cyan);
+  color: var(--text);
 
   padding: 7px 12px;
 
@@ -307,11 +449,11 @@ nav a:hover {
 }
 
 
-.theme-btn:hover {
+.nav-btn:hover {
 
-  background: var(--cyan);
+  border-color: var(--primary);
 
-  color: #00121f;
+  color: var(--primary);
 }
 
 
@@ -323,57 +465,66 @@ nav a:hover {
 
   max-width: 1100px;
 
-  margin: 30px auto;
+  margin: 25px auto;
 
-  padding: 30px;
+  padding: 35px;
 
-  text-align: center;
+  border-radius: 20px;
 
-  background: var(--card);
+  color: white;
 
-  border: 1px solid var(--border);
+  background:
+    linear-gradient(
+      135deg,
+      #0b2550,
+      #1769ff 55%,
+      #00a8ff
+    );
 
-  border-radius: 18px;
-
-  box-shadow: var(--shadow);
+  box-shadow:
+    0 15px 35px rgba(23,105,255,.18);
 }
 
 
 .hero h1 {
 
-  color: var(--primary);
+  margin: 0 0 8px;
 
-  margin-bottom: 10px;
+  font-size: 30px;
 }
 
 
 .hero p {
 
-  color: var(--text2);
+  margin: 0;
+
+  opacity: .9;
 }
 
 
-/* TERMINAL */
+.hero-badges {
 
-.terminal {
+  display: flex;
 
-  background: #02070d;
+  gap: 10px;
 
-  color: #00ff88;
+  flex-wrap: wrap;
 
-  padding: 15px;
+  margin-top: 22px;
+}
 
-  border-radius: 10px;
 
-  text-align: left;
+.hero-badge {
 
-  font-family: monospace;
+  background: rgba(255,255,255,.15);
 
-  margin-top: 20px;
+  border: 1px solid rgba(255,255,255,.25);
 
-  line-height: 1.7;
+  padding: 8px 12px;
 
-  overflow-x: auto;
+  border-radius: 20px;
+
+  font-size: 12px;
 }
 
 
@@ -385,7 +536,7 @@ nav a:hover {
 
   max-width: 1100px;
 
-  margin: auto;
+  margin: 0 auto;
 
   padding: 0 20px;
 }
@@ -396,18 +547,16 @@ nav a:hover {
   display: flex;
 
   gap: 10px;
-
-  margin-bottom: 15px;
 }
 
 
 .search-box input {
 
-  flex: 1;
+  width: 100%;
 
-  padding: 14px;
+  padding: 14px 17px;
 
-  border-radius: 10px;
+  border-radius: 12px;
 
   border: 1px solid var(--border);
 
@@ -416,20 +565,19 @@ nav a:hover {
   color: var(--text);
 
   outline: none;
+
+  box-shadow: var(--shadow);
 }
 
 
 .search-box input:focus {
 
-  border-color: var(--cyan);
-
-  box-shadow:
-    0 0 10px rgba(0,217,255,.2);
+  border-color: var(--primary);
 }
 
 
 /* =====================================================
-   KATEGORI
+   CATEGORY
 ===================================================== */
 
 .kategori {
@@ -440,7 +588,7 @@ nav a:hover {
 
   overflow-x: auto;
 
-  padding-bottom: 10px;
+  padding: 15px 0;
 }
 
 
@@ -462,8 +610,8 @@ nav a:hover {
 }
 
 
-.kategori button:hover,
-.kategori button.active {
+.kategori button.active,
+.kategori button:hover {
 
   background: var(--primary);
 
@@ -474,23 +622,26 @@ nav a:hover {
 
 
 /* =====================================================
-   PRODUK
+   PRODUCT
 ===================================================== */
 
 .container {
 
   max-width: 1100px;
 
-  margin: 10px auto;
+  margin: auto;
 
-  padding: 20px;
+  padding: 10px 20px 30px;
 
   display: grid;
 
   grid-template-columns:
-    repeat(auto-fit,minmax(220px,1fr));
+    repeat(
+      auto-fit,
+      minmax(220px,1fr)
+    );
 
-  gap: 20px;
+  gap: 18px;
 }
 
 
@@ -502,15 +653,11 @@ nav a:hover {
 
   border-radius: 15px;
 
-  padding: 15px;
-
-  text-align: center;
+  padding: 13px;
 
   box-shadow: var(--shadow);
 
-  transition: .3s;
-
-  position: relative;
+  transition: .25s;
 
   overflow: hidden;
 }
@@ -518,12 +665,12 @@ nav a:hover {
 
 .produk:hover {
 
-  transform: translateY(-7px);
+  transform: translateY(-5px);
 
-  border-color: var(--cyan);
+  border-color: rgba(23,105,255,.4);
 
   box-shadow:
-    0 10px 30px rgba(0,217,255,.2);
+    0 15px 30px rgba(23,105,255,.12);
 }
 
 
@@ -531,11 +678,13 @@ nav a:hover {
 
   width: 100%;
 
-  height: 180px;
+  height: 175px;
 
   object-fit: cover;
 
-  border-radius: 10px;
+  border-radius: 11px;
+
+  background: #eef2f7;
 }
 
 
@@ -543,25 +692,27 @@ nav a:hover {
 
   display: inline-block;
 
-  background: var(--primary);
-
-  color: white;
-
-  font-size: 10px;
+  margin-top: 10px;
 
   padding: 4px 8px;
 
   border-radius: 5px;
 
-  margin-top: 10px;
+  background: rgba(23,105,255,.1);
 
-  font-family: monospace;
+  color: var(--primary);
+
+  font-size: 10px;
+
+  font-weight: bold;
 }
 
 
 .produk h3 {
 
-  margin: 10px 0 5px;
+  margin: 9px 0 5px;
+
+  font-size: 16px;
 }
 
 
@@ -569,9 +720,9 @@ nav a:hover {
 
   color: var(--text2);
 
-  font-size: 13px;
+  font-size: 12px;
 
-  min-height: 35px;
+  min-height: 32px;
 }
 
 
@@ -582,35 +733,36 @@ nav a:hover {
   font-size: 18px;
 
   font-weight: bold;
+
+  margin: 10px 0;
 }
 
 
 .produk button {
 
+  width: 100%;
+
+  padding: 11px;
+
+  border: none;
+
+  border-radius: 9px;
+
   background: var(--primary);
 
   color: white;
 
-  border: none;
-
-  padding: 11px 18px;
-
-  border-radius: 8px;
+  font-weight: bold;
 
   cursor: pointer;
 
-  font-weight: bold;
-
-  width: 100%;
+  transition: .2s;
 }
 
 
 .produk button:hover {
 
   background: var(--primary-dark);
-
-  box-shadow:
-    0 0 15px rgba(0,170,255,.5);
 }
 
 
@@ -624,7 +776,7 @@ nav a:hover {
 
   max-width: 850px;
 
-  margin: 30px auto;
+  margin: 25px auto;
 
   padding: 20px;
 }
@@ -634,11 +786,11 @@ nav a:hover {
 
   background: var(--card);
 
-  padding: 25px;
-
-  border-radius: 15px;
-
   border: 1px solid var(--border);
+
+  border-radius: 17px;
+
+  padding: 25px;
 
   box-shadow: var(--shadow);
 }
@@ -652,9 +804,9 @@ nav a:hover {
 
   gap: 15px;
 
-  border-bottom: 1px solid var(--border);
-
   padding: 15px 0;
+
+  border-bottom: 1px solid var(--border);
 }
 
 
@@ -696,17 +848,16 @@ nav a:hover {
 
 .jumlah button {
 
+  width: 28px;
+  height: 28px;
+
   border: none;
+
+  border-radius: 6px;
 
   background: var(--primary);
 
   color: white;
-
-  width: 28px;
-
-  height: 28px;
-
-  border-radius: 5px;
 
   cursor: pointer;
 }
@@ -714,11 +865,11 @@ nav a:hover {
 
 .hapus {
 
+  border: none;
+
   background: var(--danger);
 
   color: white;
-
-  border: none;
 
   padding: 8px 12px;
 
@@ -744,15 +895,15 @@ nav a:hover {
 
 .checkout {
 
-  background: var(--success);
-
-  color: #00150a;
-
   border: none;
 
-  padding: 13px 25px;
+  background: var(--success);
 
-  border-radius: 8px;
+  color: white;
+
+  padding: 13px 22px;
+
+  border-radius: 9px;
 
   cursor: pointer;
 
@@ -764,19 +915,21 @@ nav a:hover {
 
 .kembali {
 
-  background: var(--nav);
-
-  color: white;
-
   border: none;
 
-  padding: 10px 18px;
+  background: var(--nav);
+
+  color: var(--text);
+
+  border: 1px solid var(--border);
+
+  padding: 10px 17px;
 
   border-radius: 8px;
 
   cursor: pointer;
 
-  margin-bottom: 20px;
+  margin-bottom: 15px;
 }
 
 
@@ -792,7 +945,7 @@ nav a:hover {
 
   inset: 0;
 
-  background: rgba(0,0,0,.65);
+  background: rgba(0,0,0,.6);
 
   z-index: 3000;
 
@@ -806,10 +959,6 @@ nav a:hover {
 
 .modal-box {
 
-  background: var(--card);
-
-  color: var(--text);
-
   width: 100%;
 
   max-width: 550px;
@@ -818,12 +967,16 @@ nav a:hover {
 
   overflow-y: auto;
 
+  background: var(--card);
+
+  color: var(--text);
+
   border-radius: 18px;
 
   padding: 25px;
 
   box-shadow:
-    0 15px 50px rgba(0,0,0,.4);
+    0 20px 60px rgba(0,0,0,.35);
 }
 
 
@@ -839,7 +992,7 @@ nav a:hover {
 
   padding-bottom: 12px;
 
-  margin-bottom: 20px;
+  margin-bottom: 18px;
 }
 
 
@@ -849,9 +1002,9 @@ nav a:hover {
 
   border: none;
 
-  font-size: 25px;
-
   color: var(--text);
+
+  font-size: 25px;
 
   cursor: pointer;
 }
@@ -871,9 +1024,11 @@ nav a:hover {
 
   display: block;
 
-  margin-bottom: 7px;
-
   font-weight: bold;
+
+  font-size: 13px;
+
+  margin-bottom: 7px;
 }
 
 
@@ -893,15 +1048,13 @@ nav a:hover {
 
   color: var(--text);
 
-  font-family: inherit;
-
   outline: none;
 }
 
 
 .form-group textarea {
 
-  min-height: 100px;
+  min-height: 90px;
 
   resize: vertical;
 }
@@ -923,12 +1076,6 @@ nav a:hover {
 }
 
 
-.payment-option:hover {
-
-  border-color: var(--primary);
-}
-
-
 .checkout-info {
 
   background: var(--bg);
@@ -937,30 +1084,30 @@ nav a:hover {
 
   border-radius: 10px;
 
-  margin: 15px 0;
+  margin-bottom: 20px;
 }
 
 
 /* =====================================================
-   SALDO MODAL
+   SALDO
 ===================================================== */
 
 .saldo-besar {
 
   text-align: center;
 
-  padding: 20px;
+  padding: 22px;
+
+  border-radius: 13px;
 
   background:
     linear-gradient(
       135deg,
-      #003b66,
-      #0077aa
+      #0b2550,
+      #1769ff
     );
 
   color: white;
-
-  border-radius: 12px;
 
   margin-bottom: 20px;
 }
@@ -968,9 +1115,9 @@ nav a:hover {
 
 .saldo-besar h2 {
 
-  color: #00eaff;
+  color: #8ee7ff;
 
-  font-family: monospace;
+  margin: 8px 0 0;
 }
 
 
@@ -980,21 +1127,19 @@ nav a:hover {
 
 footer {
 
-  background: var(--nav);
+  background: #0b1626;
 
-  color: white;
+  color: #b7c7d9;
 
   text-align: center;
 
   padding: 25px;
 
-  margin-top: 40px;
+  margin-top: 30px;
 
-  border-top: 2px solid var(--cyan);
+  font-size: 13px;
 
-  font-family: monospace;
-
-  line-height: 1.7;
+  line-height: 1.8;
 }
 
 
@@ -1004,591 +1149,525 @@ footer {
 
 .kosong {
 
+  grid-column: 1 / -1;
+
   text-align: center;
 
-  padding: 40px;
+  padding: 50px;
 
   color: var(--text2);
 }
 
 
 /* =====================================================
-   RESPONSIVE
+   MOBILE
 ===================================================== */
 
 @media(max-width:600px) {
 
-  nav {
-
-    gap: 10px;
-
-    font-size: 12px;
+  .login-card {
+    padding: 25px;
   }
 
   .logo {
-
     font-size: 24px;
   }
 
   .hero {
+    margin: 15px 12px;
+    padding: 25px 20px;
+  }
 
-    margin: 20px 12px;
+  .hero h1 {
+    font-size: 24px;
+  }
 
-    padding: 20px;
+  nav {
+    gap: 9px;
+    font-size: 12px;
   }
 
   .item-keranjang {
-
     flex-wrap: wrap;
   }
 
   .hapus {
-
     width: 100%;
-  }
-
-  .search-area {
-
-    padding: 0 12px;
   }
 
 }
 
-</style>
-</head>
+</style></head><body><!-- =====================================================
+     LOGIN
+===================================================== --><div id="loginScreen">  <div class="login-card"><div class="login-logo">
+  🛒
+</div>
+
+<h1>AMBATIR STORE</h1>
+
+<p class="login-subtitle">
+  Silakan login untuk masuk ke marketplace.
+</p>
 
 
-<body>
+<div class="login-group">
+
+  <label>
+    Username
+  </label>
+
+  <input
+    type="text"
+    id="loginUsername"
+    placeholder="Masukkan username">
+
+</div>
 
 
-<!-- =====================================================
-     HEADER
-===================================================== -->
+<div class="login-group">
 
-<header>
+  <label>
+    Password
+  </label>
 
-  <div class="logo">
-    🌐 AMBATIR STORE
-  </div>
-
-  <div class="subtitle">
-    COMPUTER • NETWORK • SERVER • TJKT EQUIPMENT
-  </div>
-
-  <div class="network-status">
-
-    <span class="dot"></span>
-
-    NETWORK STATUS: ONLINE
-
-  </div>
-
-</header>
-
-
-<!-- =====================================================
-     NAVBAR
-===================================================== -->
-
-<nav>
-
-  <a onclick="tampilkanProduk()">
-    🏠 Beranda
-  </a>
-
-  <a onclick="scrollProduk()">
-    💻 Produk
-  </a>
-
-  <a onclick="bukaSaldo()">
-    💰 Saldo
-  </a>
-
-  <a onclick="tampilkanKeranjang()">
-    🛒 Keranjang
-    (<span id="cartCount">0</span>)
-  </a>
-
-  <button
-    class="theme-btn"
-    onclick="toggleTheme()"
-    id="themeButton">
-
-    🌙 Dark
-
-  </button>
-
-</nav>
-
-
-<!-- =====================================================
-     HERO
-===================================================== -->
-
-<section class="hero">
-
-  <h1>
-    ⚡ AMBATIR TJKT STORE
-  </h1>
-
-  <p>
-    Marketplace kebutuhan Teknik Jaringan Komputer
-    dan Telekomunikasi.
-  </p>
-
-
-  <div class="terminal">
-
-    > initializing AMBATIR_STORE...<br>
-
-    > network status: ONLINE<br>
-
-    > server status: ONLINE<br>
-
-    > IP Address: 192.168.1.1<br>
-
-    > gateway: 192.168.1.254<br>
-
-    > connection: STABLE<br>
-
-    > user: technician<br>
-
-    > welcome to TJKT marketplace_
-
-
-  </div>
-
-</section>
-
-
-<!-- =====================================================
-     SEARCH
-===================================================== -->
-
-<section class="search-area">
-
-  <div class="search-box">
+  <div class="password-wrapper">
 
     <input
-      type="text"
-      id="searchInput"
-      placeholder="🔎 Cari router, kabel, switch, RJ45..."
-      oninput="cariProduk()">
-
-  </div>
-
-
-  <div class="kategori">
+      type="password"
+      id="loginPassword"
+      placeholder="Masukkan password">
 
     <button
-      class="active"
-      onclick="filterKategori('Semua',this)">
+      class="show-password"
+      onclick="togglePassword()">
 
-      Semua
-
-    </button>
-
-    <button
-      onclick="filterKategori('Networking',this)">
-
-      🌐 Networking
-
-    </button>
-
-    <button
-      onclick="filterKategori('Kabel',this)">
-
-      🔌 Kabel
-
-    </button>
-
-    <button
-      onclick="filterKategori('Tools',this)">
-
-      🔧 Tools
-
-    </button>
-
-    <button
-      onclick="filterKategori('Hardware',this)">
-
-      💻 Hardware
-
-    </button>
-
-    <button
-      onclick="filterKategori('Server',this)">
-
-      🖥️ Server
+      Lihat
 
     </button>
 
   </div>
 
-</section>
+</div>
 
 
-<!-- =====================================================
+<button
+  class="login-btn"
+  onclick="login()">
+
+  Masuk
+
+</button>
+
+
+<p class="login-note">
+  Demo website — data login hanya tersimpan
+  di browser.
+</p>
+
+  </div></div><!-- =====================================================
+     HEADER
+===================================================== --><header>  <div class="logo">
+    AMBATIR STORE
+  </div>  <div class="subtitle">
+    Computer • Network • Hardware
+  </div></header><!-- =====================================================
+     NAVBAR
+===================================================== --><nav>  <a onclick="tampilkanProduk()">
+    🏠 Beranda
+  </a>  <a onclick="scrollProduk()">
+    🛍️ Produk
+  </a>  <a onclick="bukaSaldo()">
+    💰 Saldo
+  </a>  <a onclick="tampilkanKeranjang()">
+    🛒 Keranjang
+    (<span id="cartCount">0</span>)
+  </a><span
+class="user-box"
+id="userDisplay">
+
+👤 Guest
+
+  </span><button
+class="nav-btn"
+onclick="toggleTheme()"
+id="themeButton">
+
+🌙
+
+  </button><button
+class="nav-btn"
+onclick="logout()">
+
+Keluar
+
+  </button></nav><!-- =====================================================
+     HERO
+===================================================== --><section class="hero">  <h1>
+    Belanja kebutuhan jaringan lebih mudah.
+  </h1>  <p>
+    Temukan berbagai peralatan TJKT,
+    networking, hardware, tools, dan server.
+  </p>  <div class="hero-badges"><span class="hero-badge">
+  🚚 Pengiriman
+</span>
+
+<span class="hero-badge">
+  🔧 Peralatan TJKT
+</span>
+
+<span class="hero-badge">
+  💳 Checkout Mudah
+</span>
+
+<span class="hero-badge">
+  🔒 Sistem Aman
+</span>
+
+  </div></section><!-- =====================================================
+     SEARCH
+===================================================== --><section class="search-area">  <div class="search-box"><input
+  type="text"
+  id="searchInput"
+  placeholder="🔎 Cari produk..."
+  oninput="cariProduk()">
+
+  </div>  <div class="kategori"><button
+  class="active"
+  onclick="filterKategori('Semua',this)">
+
+  Semua
+
+</button>
+
+<button
+  onclick="filterKategori('Networking',this)">
+
+  🌐 Networking
+
+</button>
+
+<button
+  onclick="filterKategori('Kabel',this)">
+
+  🔌 Kabel
+
+</button>
+
+<button
+  onclick="filterKategori('Tools',this)">
+
+  🔧 Tools
+
+</button>
+
+<button
+  onclick="filterKategori('Hardware',this)">
+
+  💻 Hardware
+
+</button>
+
+<button
+  onclick="filterKategori('Server',this)">
+
+  🖥️ Server
+
+</button>
+
+  </div></section><!-- =====================================================
      PRODUK
-===================================================== -->
-
-<section
+===================================================== --><section
   class="container"
   id="produkContainer">
-</section>
+</section><!-- =====================================================
+     KERANJANG
+===================================================== --><section id="halamanKeranjang"><button
+class="kembali"
+onclick="tampilkanProduk()">
+
+← Kembali Belanja
+
+  </button>  <div class="keranjang-box"><h2>
+  🛒 Keranjang
+</h2>
+
+<div id="daftarKeranjang"></div>
 
 
-<!-- =====================================================
-     HALAMAN KERANJANG
-===================================================== -->
+<div class="total-box">
 
-<section id="halamanKeranjang">
+  Total:
+  <span id="total">
+    Rp 0
+  </span>
+
+</div>
+
+
+<button
+  class="checkout"
+  onclick="bukaCheckout()">
+
+  💳 Lanjut Checkout
+
+</button>
+
+  </div></section><!-- =====================================================
+     MODAL SALDO
+===================================================== --><div
+  class="modal"
+  id="saldoModal">  <div class="modal-box"><div class="modal-header">
+
+  <h2>
+    💰 Saldo
+  </h2>
 
   <button
-    class="kembali"
-    onclick="tampilkanProduk()">
+    class="close"
+    onclick="tutupModal('saldoModal')">
 
-    ← Kembali Belanja
+    ×
 
   </button>
 
-
-  <div class="keranjang-box">
-
-    <h2>
-      🛒 Keranjang AMBATIR STORE
-    </h2>
+</div>
 
 
-    <div id="daftarKeranjang"></div>
+<div class="saldo-besar">
 
+  Saldo Saat Ini
 
-    <div class="total-box">
-
-      Total:
-      <span id="total">
-        Rp 0
-      </span>
-
-    </div>
-
-
-    <button
-      class="checkout"
-      onclick="bukaCheckout()">
-
-      💳 Lanjut Checkout
-
-    </button>
-
-  </div>
-
-</section>
-
-
-<!-- =====================================================
-     MODAL SALDO
-===================================================== -->
-
-<div
-  class="modal"
-  id="saldoModal">
-
-  <div class="modal-box">
-
-    <div class="modal-header">
-
-      <h2>
-        💰 Saldo AMBATIR
-      </h2>
-
-      <button
-        class="close"
-        onclick="tutupModal('saldoModal')">
-
-        ×
-
-      </button>
-
-    </div>
-
-
-    <div class="saldo-besar">
-
-      <div>
-        Saldo Saat Ini
-      </div>
-
-      <h2 id="saldoDisplay">
-        Rp 0
-      </h2>
-
-    </div>
-
-
-    <h3>
-      Pilih Nominal Isi Saldo
-    </h3>
-
-
-    <button
-      class="checkout"
-      onclick="isiSaldo(50000)">
-
-      + Rp 50.000
-
-    </button>
-
-
-    <button
-      class="checkout"
-      onclick="isiSaldo(100000)">
-
-      + Rp 100.000
-
-    </button>
-
-
-    <button
-      class="checkout"
-      onclick="isiSaldo(250000)">
-
-      + Rp 250.000
-
-    </button>
-
-
-    <button
-      class="checkout"
-      onclick="isiSaldo(500000)">
-
-      + Rp 500.000
-
-    </button>
-
-
-    <p style="color:var(--text2);font-size:13px;margin-top:20px">
-
-      ⚠️ Ini hanya simulasi saldo untuk
-      demonstrasi website. Tidak ada transaksi
-      uang sungguhan.
-
-    </p>
-
-  </div>
+  <h2 id="saldoDisplay">
+    Rp 0
+  </h2>
 
 </div>
 
 
-<!-- =====================================================
-     MODAL CHECKOUT
-===================================================== -->
+<h3>
+  Isi Saldo
+</h3>
 
-<div
+
+<button
+  class="checkout"
+  onclick="isiSaldo(50000)">
+
+  + Rp 50.000
+
+</button>
+
+
+<button
+  class="checkout"
+  onclick="isiSaldo(100000)">
+
+  + Rp 100.000
+
+</button>
+
+
+<button
+  class="checkout"
+  onclick="isiSaldo(250000)">
+
+  + Rp 250.000
+
+</button>
+
+
+<button
+  class="checkout"
+  onclick="isiSaldo(500000)">
+
+  + Rp 500.000
+
+</button>
+
+
+<p style="color:var(--text2);font-size:12px;margin-top:20px">
+
+  Ini merupakan simulasi saldo.
+  Tidak ada transaksi uang sungguhan.
+
+</p>
+
+  </div></div><!-- =====================================================
+     CHECKOUT
+===================================================== --><div
   class="modal"
-  id="checkoutModal">
+  id="checkoutModal">  <div class="modal-box"><div class="modal-header">
 
-  <div class="modal-box">
+  <h2>
+    📦 Checkout
+  </h2>
 
-    <div class="modal-header">
+  <button
+    class="close"
+    onclick="tutupModal('checkoutModal')">
 
-      <h2>
-        📦 Checkout
-      </h2>
+    ×
 
-      <button
-        class="close"
-        onclick="tutupModal('checkoutModal')">
-
-        ×
-
-      </button>
-
-    </div>
-
-
-    <div class="checkout-info">
-
-      <b>
-        Total Pembayaran:
-      </b>
-
-      <h2
-        id="checkoutTotal"
-        style="color:var(--primary)">
-
-        Rp 0
-
-      </h2>
-
-      <p>
-        Saldo:
-        <b id="checkoutSaldo">
-          Rp 0
-        </b>
-      </p>
-
-    </div>
-
-
-    <h3>
-      📍 Alamat Pengiriman
-    </h3>
-
-
-    <div class="form-group">
-
-      <label>
-        Nama Penerima
-      </label>
-
-      <input
-        type="text"
-        id="namaPenerima"
-        placeholder="Masukkan nama penerima">
-
-    </div>
-
-
-    <div class="form-group">
-
-      <label>
-        Nomor HP
-      </label>
-
-      <input
-        type="tel"
-        id="nomorHP"
-        placeholder="Masukkan nomor HP">
-
-    </div>
-
-
-    <div class="form-group">
-
-      <label>
-        Alamat Lengkap
-      </label>
-
-      <textarea
-        id="alamat"
-        placeholder="Contoh: Jl. Teknologi No. 10, Kecamatan..., Kabupaten...">
-      </textarea>
-
-    </div>
-
-
-    <div class="form-group">
-
-      <label>
-        🚚 Kurir
-      </label>
-
-      <select id="kurir">
-
-        <option>
-          JNE
-        </option>
-
-        <option>
-          J&T Express
-        </option>
-
-        <option>
-          SiCepat
-        </option>
-
-        <option>
-          POS Indonesia
-        </option>
-
-      </select>
-
-    </div>
-
-
-    <h3>
-      💳 Metode Pembayaran
-    </h3>
-
-
-    <label class="payment-option">
-
-      <input
-        type="radio"
-        name="payment"
-        value="Saldo"
-        checked>
-
-      💰 Saldo AMBATIR
-
-    </label>
-
-
-    <label class="payment-option">
-
-      <input
-        type="radio"
-        name="payment"
-        value="COD">
-
-      💵 COD
-
-    </label>
-
-
-    <label class="payment-option">
-
-      <input
-        type="radio"
-        name="payment"
-        value="Transfer">
-
-      🏦 Transfer Bank
-
-    </label>
-
-
-    <button
-      class="checkout"
-      style="width:100%"
-      onclick="prosesCheckout()">
-
-      🚀 Buat Pesanan
-
-    </button>
-
-  </div>
+  </button>
 
 </div>
 
 
-<!-- =====================================================
+<div class="checkout-info">
+
+  <b>
+    Total Pembayaran
+  </b>
+
+  <h2
+    id="checkoutTotal"
+    style="color:var(--primary)">
+
+    Rp 0
+
+  </h2>
+
+  <p>
+    Saldo:
+    <b id="checkoutSaldo">
+      Rp 0
+    </b>
+  </p>
+
+</div>
+
+
+<h3>
+  📍 Alamat Pengiriman
+</h3>
+
+
+<div class="form-group">
+
+  <label>
+    Nama Penerima
+  </label>
+
+  <input
+    type="text"
+    id="namaPenerima"
+    placeholder="Nama penerima">
+
+</div>
+
+
+<div class="form-group">
+
+  <label>
+    Nomor HP
+  </label>
+
+  <input
+    type="tel"
+    id="nomorHP"
+    placeholder="08xxxxxxxxxx">
+
+</div>
+
+
+<div class="form-group">
+
+  <label>
+    Alamat Lengkap
+  </label>
+
+  <textarea
+    id="alamat"
+    placeholder="Masukkan alamat lengkap">
+  </textarea>
+
+</div>
+
+
+<div class="form-group">
+
+  <label>
+    🚚 Kurir
+  </label>
+
+  <select id="kurir">
+
+    <option>JNE</option>
+
+    <option>J&T Express</option>
+
+    <option>SiCepat</option>
+
+    <option>POS Indonesia</option>
+
+  </select>
+
+</div>
+
+
+<h3>
+  💳 Metode Pembayaran
+</h3>
+
+
+<label class="payment-option">
+
+  <input
+    type="radio"
+    name="payment"
+    value="Saldo"
+    checked>
+
+  💰 Saldo
+
+</label>
+
+
+<label class="payment-option">
+
+  <input
+    type="radio"
+    name="payment"
+    value="COD">
+
+  💵 COD
+
+</label>
+
+
+<label class="payment-option">
+
+  <input
+    type="radio"
+    name="payment"
+    value="Transfer">
+
+  🏦 Transfer Bank
+
+</label>
+
+
+<button
+  class="checkout"
+  style="width:100%"
+  onclick="prosesCheckout()">
+
+  🚀 Buat Pesanan
+
+</button>
+
+  </div></div><!-- =====================================================
      FOOTER
-===================================================== -->
-
-<footer>
-
-  <div>
+===================================================== --><footer>  <div>
     © 2026 AMBATIR STORE
-  </div>
-
-  <div>
-    Built with HTML • CSS • JavaScript
-  </div>
-
-  <div>
-    [ TJKT SYSTEM ONLINE ] •
-    [ NETWORK CONNECTED ]
-  </div>
-
-</footer>
-
-
-<script>
+  </div>  <div>
+    Computer • Network • Hardware
+  </div>  <div>
+    Marketplace TJKT
+  </div></footer><script>
 
 /* =====================================================
-   DATA PRODUK
+   PRODUK
 ===================================================== */
 
 const produk = [
@@ -1597,7 +1676,7 @@ const produk = [
     nama:"Connector RJ45",
     harga:15000,
     kategori:"Kabel",
-    gambar:"https://images.unsplash.com/photo-1597423244030-1c5a1c5a1c5a?auto=format&fit=crop&w=600&q=80",
+    gambar:"https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=600&q=80",
     deskripsi:"Konektor RJ45 untuk kabel jaringan."
   },
 
@@ -1606,7 +1685,7 @@ const produk = [
     harga:75000,
     kategori:"Tools",
     gambar:"https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=600&q=80",
-    deskripsi:"Alat untuk mengecek koneksi kabel LAN."
+    deskripsi:"Alat untuk mengecek kabel LAN."
   },
 
   {
@@ -1614,7 +1693,7 @@ const produk = [
     harga:350000,
     kategori:"Networking",
     gambar:"https://images.unsplash.com/photo-1606904825846-647eb07f5be2?auto=format&fit=crop&w=600&q=80",
-    deskripsi:"Router untuk membangun jaringan WiFi."
+    deskripsi:"Router untuk jaringan WiFi."
   },
 
   {
@@ -1622,7 +1701,7 @@ const produk = [
     harga:450000,
     kategori:"Networking",
     gambar:"https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=600&q=80",
-    deskripsi:"Switch untuk menghubungkan perangkat jaringan."
+    deskripsi:"Switch untuk menghubungkan perangkat."
   },
 
   {
@@ -1630,7 +1709,7 @@ const produk = [
     harga:85000,
     kategori:"Kabel",
     gambar:"https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=600&q=80",
-    deskripsi:"Kabel UTP Cat5e untuk jaringan LAN."
+    deskripsi:"Kabel UTP untuk jaringan LAN."
   },
 
   {
@@ -1638,7 +1717,7 @@ const produk = [
     harga:120000,
     kategori:"Kabel",
     gambar:"https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=600&q=80",
-    deskripsi:"Kabel Cat6 dengan performa jaringan tinggi."
+    deskripsi:"Kabel Cat6 untuk jaringan berkecepatan tinggi."
   },
 
   {
@@ -1646,7 +1725,7 @@ const produk = [
     harga:65000,
     kategori:"Tools",
     gambar:"https://images.unsplash.com/photo-1504148455328-c376907d081c?auto=format&fit=crop&w=600&q=80",
-    deskripsi:"Tang untuk memasang konektor RJ45."
+    deskripsi:"Alat memasang konektor RJ45."
   },
 
   {
@@ -1654,7 +1733,7 @@ const produk = [
     harga:55000,
     kategori:"Tools",
     gambar:"https://images.unsplash.com/photo-1581147036324-c17ac41a1d16?auto=format&fit=crop&w=600&q=80",
-    deskripsi:"Set obeng untuk perbaikan perangkat komputer."
+    deskripsi:"Set obeng untuk perbaikan komputer."
   },
 
   {
@@ -1662,7 +1741,7 @@ const produk = [
     harga:85000,
     kategori:"Networking",
     gambar:"https://images.unsplash.com/photo-1563770660941-10a4a7f7f7f7?auto=format&fit=crop&w=600&q=80",
-    deskripsi:"Adapter WiFi USB untuk komputer."
+    deskripsi:"Adapter WiFi USB."
   },
 
   {
@@ -1670,7 +1749,7 @@ const produk = [
     harga:325000,
     kategori:"Networking",
     gambar:"https://images.unsplash.com/photo-1606904825846-647eb07f5be2?auto=format&fit=crop&w=600&q=80",
-    deskripsi:"Perangkat untuk menyediakan akses jaringan WiFi."
+    deskripsi:"Perangkat akses jaringan WiFi."
   },
 
   {
@@ -1678,7 +1757,7 @@ const produk = [
     harga:25000,
     kategori:"Kabel",
     gambar:"https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=600&q=80",
-    deskripsi:"Kabel LAN siap pakai untuk koneksi jaringan."
+    deskripsi:"Kabel LAN siap digunakan."
   },
 
   {
@@ -1686,7 +1765,7 @@ const produk = [
     harga:30000,
     kategori:"Kabel",
     gambar:"https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=600&q=80",
-    deskripsi:"Modul konektor untuk instalasi jaringan."
+    deskripsi:"Modul konektor instalasi jaringan."
   },
 
   {
@@ -1694,7 +1773,7 @@ const produk = [
     harga:850000,
     kategori:"Server",
     gambar:"https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=600&q=80",
-    deskripsi:"Rack untuk menyimpan perangkat jaringan."
+    deskripsi:"Rack untuk perangkat jaringan."
   },
 
   {
@@ -1702,7 +1781,7 @@ const produk = [
     harga:2500000,
     kategori:"Server",
     gambar:"https://images.unsplash.com/photo-1597852074816-d933c7d2b988?auto=format&fit=crop&w=600&q=80",
-    deskripsi:"Mini server untuk kebutuhan jaringan."
+    deskripsi:"Mini server untuk jaringan."
   },
 
   {
@@ -1718,7 +1797,7 @@ const produk = [
     harga:450000,
     kategori:"Hardware",
     gambar:"https://images.unsplash.com/photo-1597872200969-2b65d56bd16b?auto=format&fit=crop&w=600&q=80",
-    deskripsi:"SSD 256GB untuk penyimpanan cepat."
+    deskripsi:"SSD 256GB berkecepatan tinggi."
   },
 
   {
@@ -1726,7 +1805,7 @@ const produk = [
     harga:35000,
     kategori:"Hardware",
     gambar:"https://images.unsplash.com/photo-1591799264318-7e6ef8ddb7ea?auto=format&fit=crop&w=600&q=80",
-    deskripsi:"Thermal paste untuk membantu pendinginan CPU."
+    deskripsi:"Thermal paste untuk pendingin CPU."
   },
 
   {
@@ -1734,7 +1813,7 @@ const produk = [
     harga:450000,
     kategori:"Hardware",
     gambar:"https://images.unsplash.com/photo-1591488320449-011701bb6704?auto=format&fit=crop&w=600&q=80",
-    deskripsi:"PSU 450W untuk komputer desktop."
+    deskripsi:"Power supply untuk komputer."
   },
 
   {
@@ -1742,15 +1821,15 @@ const produk = [
     harga:70000,
     kategori:"Networking",
     gambar:"https://images.unsplash.com/photo-1625842268584-8f3296236761?auto=format&fit=crop&w=600&q=80",
-    deskripsi:"Adapter LAN USB untuk perangkat tanpa port LAN."
+    deskripsi:"Adapter LAN USB."
   },
 
   {
     nama:"Fiber Optic Tester",
-    harga:750000,
+    harga750000,
     kategori:"Tools",
     gambar:"https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=600&q=80",
-    deskripsi:"Alat bantu pengecekan jaringan fiber optic."
+    deskripsi:"Alat pengecekan jaringan fiber optic."
   }
 
 ];
@@ -1765,48 +1844,123 @@ let keranjang =
     localStorage.getItem("keranjang")
   ) || [];
 
-
 let saldo =
   Number(
     localStorage.getItem("saldo")
   ) || 0;
 
-
 let kategoriAktif = "Semua";
 
 
 /* =====================================================
-   ELEMENT
+   LOGIN
 ===================================================== */
 
-const produkContainer =
-  document.getElementById(
-    "produkContainer"
+function login() {
+
+  const username =
+    document
+      .getElementById("loginUsername")
+      .value
+      .trim();
+
+  const password =
+    document
+      .getElementById("loginPassword")
+      .value
+      .trim();
+
+
+  if(!username) {
+
+    alert("⚠️ Username wajib diisi!");
+
+    return;
+
+  }
+
+
+  if(!password) {
+
+    alert("⚠️ Password wajib diisi!");
+
+    return;
+
+  }
+
+
+  localStorage.setItem(
+    "login",
+    "true"
+  );
+
+  localStorage.setItem(
+    "username",
+    username
   );
 
 
-const halamanKeranjang =
   document.getElementById(
-    "halamanKeranjang"
+    "loginScreen"
+  ).style.display =
+    "none";
+
+
+  document.getElementById(
+    "userDisplay"
+  ).textContent =
+    "👤 " + username;
+
+}
+
+
+function togglePassword() {
+
+  const input =
+    document.getElementById(
+      "loginPassword"
+    );
+
+  const button =
+    document.querySelector(
+      ".show-password"
+    );
+
+
+  if(input.type === "password") {
+
+    input.type = "text";
+
+    button.textContent =
+      "Sembunyikan";
+
+  }
+
+  else {
+
+    input.type = "password";
+
+    button.textContent =
+      "Lihat";
+
+  }
+
+}
+
+
+function logout() {
+
+  localStorage.removeItem(
+    "login"
   );
 
-
-const daftarKeranjang =
-  document.getElementById(
-    "daftarKeranjang"
+  localStorage.removeItem(
+    "username"
   );
 
+  location.reload();
 
-const cartCount =
-  document.getElementById(
-    "cartCount"
-  );
-
-
-const totalTeks =
-  document.getElementById(
-    "total"
-  );
+}
 
 
 /* =====================================================
@@ -1817,41 +1971,6 @@ function rupiah(angka) {
 
   return "Rp " +
     angka.toLocaleString("id-ID");
-
-}
-
-
-/* =====================================================
-   TAMPIL PRODUK
-===================================================== */
-
-function tampilkanProduk() {
-
-  halamanKeranjang.style.display =
-    "none";
-
-  produkContainer.style.display =
-    "grid";
-
-  document.querySelector(
-    ".search-area"
-  ).style.display =
-    "block";
-
-  document.querySelector(
-    ".hero"
-  ).style.display =
-    "block";
-
-  renderProduk();
-
-  window.scrollTo({
-
-    top:0,
-
-    behavior:"smooth"
-
-  });
 
 }
 
@@ -1871,11 +1990,10 @@ function renderProduk(
 
     produkContainer.innerHTML = `
 
-      <div class="kosong"
-           style="grid-column:1/-1">
+      <div class="kosong">
 
         <h2>
-          🔎 Produk tidak ditemukan
+          Produk tidak ditemukan
         </h2>
 
         <p>
@@ -1891,10 +2009,15 @@ function renderProduk(
   }
 
 
-  daftar.forEach((item,index) => {
+  daftar.forEach(item => {
+
+    const index =
+      produk.indexOf(item);
+
 
     const div =
       document.createElement("div");
+
 
     div.className =
       "produk";
@@ -1924,9 +2047,7 @@ function renderProduk(
       </p>
 
       <button
-        onclick="tambahKeranjang(
-          ${index}
-        )">
+        onclick="tambahKeranjang(${index})">
 
         🛒 Tambah ke Keranjang
 
@@ -1970,7 +2091,7 @@ function tambahKeranjang(index) {
 
       ...item,
 
-      jumlah:1
+      jumlah: 1
 
     });
 
@@ -1979,10 +2100,11 @@ function tambahKeranjang(index) {
 
   simpanKeranjang();
 
+
   alert(
     "✓ " +
     item.nama +
-    " berhasil ditambahkan!"
+    " ditambahkan ke keranjang."
   );
 
 }
@@ -2017,29 +2139,6 @@ function updateKeranjang() {
   let jumlahBarang = 0;
 
 
-  if(
-    keranjang.length === 0
-  ) {
-
-    daftarKeranjang.innerHTML = `
-
-      <div class="kosong">
-
-        <h3>
-          🛒 Keranjang Kosong
-        </h3>
-
-        <p>
-          Belum ada perangkat TJKT.
-        </p>
-
-      </div>
-
-    `;
-
-  }
-
-
   keranjang.forEach(
     (item,index) => {
 
@@ -2052,9 +2151,7 @@ function updateKeranjang() {
 
 
       const div =
-        document.createElement(
-          "div"
-        );
+        document.createElement("div");
 
 
       div.className =
@@ -2081,9 +2178,7 @@ function updateKeranjang() {
 
             <button
               onclick="kurangi(${index})">
-
               −
-
             </button>
 
             <span>
@@ -2092,9 +2187,7 @@ function updateKeranjang() {
 
             <button
               onclick="tambahJumlah(${index})">
-
               +
-
             </button>
 
           </div>
@@ -2118,8 +2211,30 @@ function updateKeranjang() {
   );
 
 
+  if(keranjang.length === 0) {
+
+    daftarKeranjang.innerHTML = `
+
+      <div class="kosong">
+
+        <h3>
+          🛒 Keranjang masih kosong
+        </h3>
+
+        <p>
+          Tambahkan produk terlebih dahulu.
+        </p>
+
+      </div>
+
+    `;
+
+  }
+
+
   totalTeks.textContent =
     rupiah(total);
+
 
   cartCount.textContent =
     jumlahBarang;
@@ -2128,7 +2243,7 @@ function updateKeranjang() {
 
 
 /* =====================================================
-   TAMBAH JUMLAH
+   JUMLAH
 ===================================================== */
 
 function tambahJumlah(index) {
@@ -2139,10 +2254,6 @@ function tambahJumlah(index) {
 
 }
 
-
-/* =====================================================
-   KURANGI JUMLAH
-===================================================== */
 
 function kurangi(index) {
 
@@ -2169,10 +2280,6 @@ function kurangi(index) {
 }
 
 
-/* =====================================================
-   HAPUS
-===================================================== */
-
 function hapusBarang(index) {
 
   keranjang.splice(
@@ -2186,8 +2293,36 @@ function hapusBarang(index) {
 
 
 /* =====================================================
-   TAMPIL KERANJANG
+   HALAMAN
 ===================================================== */
+
+function tampilkanProduk() {
+
+  halamanKeranjang.style.display =
+    "none";
+
+  produkContainer.style.display =
+    "grid";
+
+  document.querySelector(
+    ".search-area"
+  ).style.display =
+    "block";
+
+  document.querySelector(
+    ".hero"
+  ).style.display =
+    "block";
+
+  renderProduk();
+
+  window.scrollTo({
+    top:0,
+    behavior:"smooth"
+  });
+
+}
+
 
 function tampilkanKeranjang() {
 
@@ -2210,12 +2345,33 @@ function tampilkanKeranjang() {
   updateKeranjang();
 
   window.scrollTo({
-
     top:0,
-
     behavior:"smooth"
-
   });
+
+}
+
+
+function scrollProduk() {
+
+  tampilkanProduk();
+
+  setTimeout(() => {
+
+    window.scrollTo({
+
+      top:
+        document
+          .querySelector(
+            ".search-area"
+          )
+          .offsetTop - 70,
+
+      behavior:"smooth"
+
+    });
+
+  },100);
 
 }
 
@@ -2238,36 +2394,28 @@ function cariProduk() {
   const hasil =
     produk.filter(item => {
 
-      const cocokNama =
+      const cocok =
         item.nama
           .toLowerCase()
-          .includes(keyword);
-
-
-      const cocokKategori =
+          .includes(keyword)
+        ||
         item.kategori
           .toLowerCase()
-          .includes(keyword);
-
-
-      const cocokDeskripsi =
+          .includes(keyword)
+        ||
         item.deskripsi
           .toLowerCase()
           .includes(keyword);
 
 
-      const cocokFilter =
-        kategoriAktif === "Semua" ||
-        item.kategori === kategoriAktif;
+      const filter =
+        kategoriAktif === "Semua"
+        ||
+        item.kategori ===
+          kategoriAktif;
 
 
-      return (
-        (cocokNama ||
-         cocokKategori ||
-         cocokDeskripsi)
-        &&
-        cocokFilter
-      );
+      return cocok && filter;
 
     });
 
@@ -2278,7 +2426,7 @@ function cariProduk() {
 
 
 /* =====================================================
-   FILTER KATEGORI
+   FILTER
 ===================================================== */
 
 function filterKategori(
@@ -2308,34 +2456,6 @@ function filterKategori(
 
 
   cariProduk();
-
-}
-
-
-/* =====================================================
-   SCROLL PRODUK
-===================================================== */
-
-function scrollProduk() {
-
-  tampilkanProduk();
-
-  setTimeout(() => {
-
-    window.scrollTo({
-
-      top:
-        document
-          .querySelector(
-            ".search-area"
-          )
-          .offsetTop - 70,
-
-      behavior:"smooth"
-
-    });
-
-  },100);
 
 }
 
@@ -2384,7 +2504,7 @@ function isiSaldo(nominal) {
     "✓ Saldo berhasil ditambahkan!\n\n" +
     "Nominal: " +
     rupiah(nominal) +
-    "\nSaldo sekarang: " +
+    "\nSaldo: " +
     rupiah(saldo)
   );
 
@@ -2392,7 +2512,7 @@ function isiSaldo(nominal) {
 
 
 /* =====================================================
-   HITUNG TOTAL
+   CHECKOUT
 ===================================================== */
 
 function hitungTotal() {
@@ -2411,10 +2531,6 @@ function hitungTotal() {
 
 }
 
-
-/* =====================================================
-   CHECKOUT
-===================================================== */
 
 function bukaCheckout() {
 
@@ -2455,10 +2571,6 @@ function bukaCheckout() {
 }
 
 
-/* =====================================================
-   PROSES CHECKOUT
-===================================================== */
-
 function prosesCheckout() {
 
   const nama =
@@ -2495,8 +2607,6 @@ function prosesCheckout() {
     hitungTotal();
 
 
-  /* VALIDASI */
-
   if(!nama) {
 
     alert(
@@ -2530,8 +2640,6 @@ function prosesCheckout() {
   }
 
 
-  /* SALDO */
-
   if(
     pembayaran === "Saldo"
     &&
@@ -2552,9 +2660,11 @@ function prosesCheckout() {
 
     );
 
+
     tutupModal(
       "checkoutModal"
     );
+
 
     bukaSaldo();
 
@@ -2563,13 +2673,12 @@ function prosesCheckout() {
   }
 
 
-  /* SIMULASI PESANAN */
-
   if(
     pembayaran === "Saldo"
   ) {
 
     saldo -= total;
+
 
     localStorage.setItem(
       "saldo",
@@ -2595,19 +2704,15 @@ function prosesCheckout() {
     "\nTotal: " +
     rupiah(total) +
 
-    "\n\n📦 Pesanan sedang diproses."
+    "\n\nPesanan sedang diproses."
 
   );
 
-
-  /* KOSONGKAN CART */
 
   keranjang = [];
 
   simpanKeranjang();
 
-
-  /* RESET FORM */
 
   document.getElementById(
     "namaPenerima"
@@ -2647,7 +2752,7 @@ function tutupModal(id) {
 
 
 /* =====================================================
-   DARK MODE
+   THEME
 ===================================================== */
 
 function toggleTheme() {
@@ -2667,8 +2772,8 @@ function toggleTheme() {
     "themeButton"
   ).textContent =
     dark
-      ? "☀️ Light"
-      : "🌙 Dark";
+      ? "☀️"
+      : "🌙";
 
 
   localStorage.setItem(
@@ -2682,13 +2787,39 @@ function toggleTheme() {
 
 
 /* =====================================================
-   LOAD TEMA
+   LOAD
 ===================================================== */
 
+const produkContainer =
+  document.getElementById(
+    "produkContainer"
+  );
+
+const halamanKeranjang =
+  document.getElementById(
+    "halamanKeranjang"
+  );
+
+const daftarKeranjang =
+  document.getElementById(
+    "daftarKeranjang"
+  );
+
+const totalTeks =
+  document.getElementById(
+    "total"
+  );
+
+const cartCount =
+  document.getElementById(
+    "cartCount"
+  );
+
+
 if(
-  localStorage.getItem(
-    "theme"
-  ) === "dark"
+  localStorage.getItem("theme")
+  ===
+  "dark"
 ) {
 
   document.body.classList.add(
@@ -2698,20 +2829,47 @@ if(
   document.getElementById(
     "themeButton"
   ).textContent =
-    "☀️ Light";
+    "☀️";
 
 }
 
 
-/* =====================================================
-   START
-===================================================== */
+const sudahLogin =
+  localStorage.getItem(
+    "login"
+  );
+
+
+if(sudahLogin === "true") {
+
+  document.getElementById(
+    "loginScreen"
+  ).style.display =
+    "none";
+
+
+  const username =
+    localStorage.getItem(
+      "username"
+    );
+
+
+  if(username) {
+
+    document.getElementById(
+      "userDisplay"
+    ).textContent =
+      "👤 " + username;
+
+  }
+
+}
+
 
 renderProduk();
 
 updateKeranjang();
 
-</script>
-
-</body>
+</script></body>
 </html>
+        
