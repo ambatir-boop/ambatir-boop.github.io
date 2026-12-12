@@ -1,172 +1,198 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>For Chila</title>
-
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Special Letter</title>
 <style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-body {
-    min-height: 100vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    font-family: Arial, sans-serif;
-    background: #f7f7f7;
-    overflow: hidden;
-}
-
-.container {
-    text-align: center;
-    padding: 25px;
-}
-
-h1 {
-    font-size: 30px;
-    color: #252525;
-    margin-bottom: 35px;
-}
-
-button {
-    padding: 17px 38px;
-    border: none;
-    border-radius: 14px;
-    background: #222;
-    color: white;
-    font-size: 15px;
-    font-weight: bold;
-    cursor: pointer;
-    box-shadow: 0 6px 0 #999;
-    transition: .2s;
-}
-
-button:active {
-    transform: translateY(5px);
-    box-shadow: 0 1px 0 #999;
-}
-
-#message {
-    display: none;
-    margin-top: 35px;
-    font-size: clamp(23px, 6vw, 32px);
-    font-weight: bold;
-    color: #e76b91;
-}
-
-#message.show {
-    display: block;
-    animation: pop .6s ease;
-}
-
-#extra {
-    display: none;
-    margin-top: 15px;
-    font-size: 14px;
-    color: #888;
-    animation: pop .8s ease;
-}
-
-@keyframes pop {
-    0% {
-        transform: scale(0);
-        opacity: 0;
-    }
-
-    70% {
-        transform: scale(1.15);
-    }
-
-    100% {
-        transform: scale(1);
-        opacity: 1;
-    }
-}
-
-.confetti {
-    position: fixed;
-    top: -30px;
-    pointer-events: none;
-    font-size: 22px;
-    animation: fall linear forwards;
-}
-
-@keyframes fall {
-    to {
-        transform: translateY(110vh) rotate(600deg);
-        opacity: 0;
-    }
-}
+  html,body{margin:0;height:100%;background:#000;overflow:hidden;display:flex;align-items:center;justify-content:center}
+  canvas{width:min(100vw,100vh);height:min(100vw,100vh);background:#000;cursor:pointer}
+  #h{position:fixed;left:12px;bottom:10px;color:#666;font:13px sans-serif;pointer-events:none}
 </style>
 </head>
-
 <body>
-
-<div class="container">
-
-    <h1>Hai, Chila! 👋</h1>
-
-    <button onclick="showMessage()">
-        KETUK DI SINI
-    </button>
-
-    <div id="message">
-        MAAF YA CHILA CANTIK 😭🙏
-    </div>
-
-    <div id="extra">
-        Jangan marah lama-lama ya WKWKWK.
-    </div>
-
-</div>
-
+<canvas id="c" width="720" height="720"></canvas>
+<div id="h">Klik / tap / SPACE: ganti scene</div>
 <script>
+const TEXT = "FOR YOU";            // <-- ganti tulisan di amplop di sini
+const W = 720, CELL = 7, CH = ".:-=+*#%&@8", DUR = [5, 6]; // durasi scene (detik)
 
-function showMessage() {
+const cv = document.getElementById('c'), ctx = cv.getContext('2d');
+const rnd = (a, b) => a + Math.random() * (b - a);
 
-    const message = document.getElementById("message");
-    const extra = document.getElementById("extra");
-
-    message.classList.remove("show");
-
-    void message.offsetWidth;
-
-    message.classList.add("show");
-    extra.style.display = "block";
-
-    const emojis = ["😭", "🙏", "✨", "💗", "🎉"];
-
-    for (let i = 0; i < 40; i++) {
-
-        const item = document.createElement("span");
-
-        item.className = "confetti";
-
-        item.innerText =
-            emojis[Math.floor(Math.random() * emojis.length)];
-
-        item.style.left = Math.random() * 100 + "vw";
-
-        item.style.animationDuration =
-            (1.5 + Math.random() * 2) + "s";
-
-        document.body.appendChild(item);
-
-        setTimeout(() => {
-            item.remove();
-        }, 4000);
-    }
-
+/* ---------- helper gambar ---------- */
+function layer(fn) {
+  const c = document.createElement('canvas'); c.width = c.height = W;
+  const x = c.getContext('2d'); x.fillStyle = '#000'; x.fillRect(0, 0, W, W); fn(x); return x;
+}
+function poly(x, pts, fill, stroke, lw) {
+  x.beginPath(); pts.forEach((p, i) => i ? x.lineTo(p[0], p[1]) : x.moveTo(p[0], p[1])); x.closePath();
+  if (fill) { x.fillStyle = fill; x.fill(); }
+  if (stroke) { x.strokeStyle = stroke; x.lineWidth = lw; x.stroke(); }
+}
+function ell(cx, cy, a, b, rot, n = 48) {
+  const o = [];
+  for (let i = 0; i < n; i++) {
+    const t = 2 * Math.PI * i / n, px = a * Math.cos(t), py = b * Math.sin(t);
+    o.push([cx + px * Math.cos(rot) - py * Math.sin(rot), cy + px * Math.sin(rot) + py * Math.cos(rot)]);
+  }
+  return o;
+}
+function dot(x, cx, cy, r, col) { x.fillStyle = col; x.beginPath(); x.arc(cx, cy, r, 0, 7); x.fill(); }
+function heart(x, cx, cy, r, col) {
+  dot(x, cx - r * .55, cy - r * .3, r * .62, col); dot(x, cx + r * .55, cy - r * .3, r * .62, col);
+  poly(x, [[cx - r * 1.12, cy - r * .05], [cx + r * 1.12, cy - r * .05], [cx, cy + r * 1.2]], col);
+}
+function bez(p0, p1, p2, p3, n = 60) {
+  const o = [];
+  for (let i = 0; i <= n; i++) {
+    const t = i / n, u = 1 - t;
+    o.push([u ** 3 * p0[0] + 3 * u * u * t * p1[0] + 3 * u * t * t * p2[0] + t ** 3 * p3[0],
+            u ** 3 * p0[1] + 3 * u * u * t * p1[1] + 3 * u * t * t * p2[1] + t ** 3 * p3[1]]);
+  }
+  return o;
+}
+function leaf(x, b, ang, len, wd, col) {
+  const top = [], bot = [];
+  for (let i = 0; i <= 20; i++) {
+    const t = i / 20, w = Math.sin(Math.PI * t) * wd;
+    const ax = b[0] + Math.cos(ang) * len * t, ay = b[1] + Math.sin(ang) * len * t;
+    top.push([ax - Math.sin(ang) * w, ay + Math.cos(ang) * w]);
+    bot.push([ax + Math.sin(ang) * w, ay - Math.cos(ang) * w]);
+  }
+  poly(x, top.concat(bot.reverse()), col);
 }
 
-</script>
+/* ---------- bentuk 1: amplop ---------- */
+const letterCtx = layer(x => {
+  const w = W * .84, h = W * .58, x0 = (W - w) / 2, y0 = (W - h) / 2, mid = [x0 + w / 2, y0 + h * .55];
+  const g = x.createLinearGradient(0, y0, 0, y0 + h); g.addColorStop(0, 'rgb(235,150,80)'); g.addColorStop(1, 'rgb(175,95,50)');
+  x.fillStyle = g; x.fillRect(x0, y0, w, h);
+  poly(x, [[x0, y0], [x0, y0 + h], mid], 'rgb(150,85,45)');
+  poly(x, [[x0 + w, y0], [x0 + w, y0 + h], mid], 'rgb(150,85,45)');
+  poly(x, [[x0, y0 + h], [x0 + w, y0 + h], mid], 'rgb(195,112,62)');
+  poly(x, [[x0, y0], [x0 + w, y0], mid], 'rgb(250,175,105)');
+  x.strokeStyle = 'rgb(255,215,160)'; x.lineWidth = 3; x.strokeRect(x0, y0, w, h);
+  heart(x, mid[0], mid[1] - 4, W * .04, 'rgb(255,80,170)');
+  x.font = `bold ${W * .13}px Arial, Helvetica, sans-serif`; x.textAlign = 'center'; x.textBaseline = 'middle';
+  x.fillStyle = 'rgb(25,8,4)'; x.fillText(TEXT, W / 2, y0 + h * .8); // gelap -> jadi "lubang" di partikel
+});
 
+/* ---------- bentuk 2: mawar ---------- */
+const roseCtx = layer(x => {
+  const cx = W / 2, cy = W * .33, R = W * .19;
+  const stem = bez([cx, cy + R], [cx + W * .07, cy + W * .25], [cx - W * .09, cy + W * .4], [cx + 6, W * .94]);
+  stem.forEach(p => dot(x, p[0], p[1], 7, 'rgb(40,150,120)'));
+  leaf(x, stem[34], -25 * Math.PI / 180, W * .17, W * .035, 'rgb(50,170,130)');
+  leaf(x, stem[20], 205 * Math.PI / 180, W * .15, W * .032, 'rgb(35,130,105)');
+  poly(x, [[cx - R * .8, cy + R * .25], [cx + R * .8, cy + R * .25], [cx + R * .22, cy + R * 1.05], [cx - R * .22, cy + R * 1.05]], 'rgb(150,15,30)');
+  [-.9, -.3, .3, .9].forEach(a => leaf(x, [cx, cy + R], Math.PI / 2 + a * 1.1, R * .7, R * .12, 'rgb(45,150,110)'));
+  for (let k = 0; k < 5; k++) { const a = k * 2 * Math.PI / 5;
+    poly(x, ell(cx + Math.cos(a) * R * .55, cy + Math.sin(a) * R * .45, R * .55, R * .72, a + Math.PI / 2), 'rgb(125,8,24)'); }
+  for (let k = 0; k < 5; k++) { const a = k * 2 * Math.PI / 5 + Math.PI / 5;
+    poly(x, ell(cx + Math.cos(a) * R * .3, cy + Math.sin(a) * R * .26, R * .45, R * .58, a + Math.PI / 2), 'rgb(190,20,36)', 'rgb(18,0,4)', 3); }
+  poly(x, ell(cx, cy, R * .5, R * .5, 0), 'rgb(228,48,56)', 'rgb(18,0,4)', 3);
+  x.strokeStyle = 'rgb(18,0,4)'; x.lineWidth = 4; x.beginPath();
+  for (let i = 0; i <= 140; i++) { const t = i / 140 * 14, r = R * .42 * t / 14;
+    i ? x.lineTo(cx + Math.cos(t) * r, cy + Math.sin(t) * r) : x.moveTo(cx, cy); }
+  x.stroke();
+  x.strokeStyle = 'rgb(255,120,105)'; x.beginPath(); x.arc(cx, cy, R * .8, .4, 1.7); x.stroke();
+  x.strokeStyle = 'rgb(45,85,210)'; x.lineWidth = 2;   // garis "sinar" biru
+  [-.55, -.2, .15].forEach(d => { const y = cy + R * d;
+    x.beginPath(); x.moveTo(cx - R * 2.4, y); x.lineTo(cx - R * 1.1, y); x.moveTo(cx + R * 1.1, y); x.lineTo(cx + R * 2.4, y); x.stroke(); });
+});
+
+/* ---------- ubah gambar jadi titik target ---------- */
+function sample(x) {
+  const d = x.getImageData(0, 0, W, W).data, g = Math.floor(W / CELL), P = [], C = [];
+  for (let gx = 0; gx < g; gx++) for (let gy = 0; gy < g; gy++) {
+    let n = 0, r = 0, gg = 0, b = 0;
+    for (let i = 0; i < CELL; i++) for (let j = 0; j < CELL; j++) {
+      const k = ((gy * CELL + j) * W + gx * CELL + i) * 4, R = d[k], G = d[k + 1], B = d[k + 2];
+      if ((R + G + B) / 3 > 25) { n++; r += R; gg += G; b += B; }
+    }
+    if (n / (CELL * CELL) > .35) { P.push([gx * CELL + CELL / 2, gy * CELL + CELL / 2]); C.push([r / n, gg / n, b / n]); }
+  }
+  return { P, C };
+}
+
+/* ---------- glyph (karakter) di-cache biar ngebut ---------- */
+const GW = 10, GH = 14, cache = new Map();
+function glyph(c) {
+  const b = Math.max(...c) / 255;
+  const i = Math.min(CH.length - 1, Math.max(0, Math.floor(b * CH.length + rnd(-1.3, 1.3))));
+  const col = c.map(v => Math.min(255, v * 1.15 + 20) | 0).map(v => (v / 12 | 0) * 12 + 6);
+  const key = i + '|' + col.join(',');
+  if (!cache.has(key)) {
+    const g = document.createElement('canvas'); g.width = GW; g.height = GH;
+    const x = g.getContext('2d'); x.font = 'bold 11px Consolas,"DejaVu Sans Mono","Courier New",monospace';
+    x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillStyle = `rgb(${col})`; x.fillText(CH[i], GW / 2, GH / 2);
+    cache.set(key, g);
+  }
+  return cache.get(key);
+}
+
+/* ---------- partikel ---------- */
+const shapes = [sample(letterCtx), sample(roseCtx)];
+const N = Math.max(...shapes.map(s => s.P.length));
+const TG = shapes.map(s => {
+  const tx = new Float32Array(N), ty = new Float32Array(N), gl = [[], []];
+  const idx = [...s.P.keys()].sort(() => Math.random() - .5);
+  for (let i = 0; i < N; i++) {
+    const extra = i >= idx.length, k = extra ? Math.random() * s.P.length | 0 : idx[i], j = extra ? 3 : 0;
+    tx[i] = s.P[k][0] + rnd(-j, j); ty[i] = s.P[k][1] + rnd(-j, j);
+    gl[0].push(glyph(s.C[k])); gl[1].push(glyph(s.C[k]));  // 2 varian -> efek berkelip
+  }
+  return { tx, ty, gl };
+});
+
+const px = new Float32Array(N).map(() => rnd(0, W)), py = new Float32Array(N).map(() => rnd(0, W));
+const vx = new Float32Array(N), vy = new Float32Array(N);
+const delay = new Float32Array(N).map(() => rnd(0, 1.3));
+const ph = new Float32Array(N).map(() => rnd(0, 6.28));
+const vr = new Uint8Array(N).map(() => Math.random() < .5 ? 1 : 0);
+let stage = 0, t = 0, time = 0;
+
+function go(k) {  // meledak berputar, lalu ditarik ke bentuk baru
+  stage = k; t = 0;
+  for (let i = 0; i < N; i++) {
+    let dx = px[i] - W / 2, dy = py[i] - W / 2; const l = Math.hypot(dx, dy) + 1e-6; dx /= l; dy /= l;
+    const sp = rnd(150, 650), n = () => (Math.random() + Math.random() + Math.random() - 1.5) * 120;
+    vx[i] = dx * sp * .7 - dy * sp * .6 + n(); vy[i] = dy * sp * .7 + dx * sp * .6 + n();
+    delay[i] = rnd(.25, 1.1);
+  }
+}
+
+function step(dt) {
+  time += dt; t += dt;
+  if (t >= DUR[stage]) go((stage + 1) % 2);
+  const { tx, ty } = TG[stage], da = Math.exp(-9 * dt), di = Math.exp(-1.8 * dt);
+  for (let i = 0; i < N; i++) {
+    if (t >= delay[i]) { vx[i] += (tx[i] - px[i]) * 45 * dt; vy[i] += (ty[i] - py[i]) * 45 * dt; vx[i] *= da; vy[i] *= da; }
+    else { vx[i] *= di; vy[i] *= di; }
+    px[i] += vx[i] * dt; py[i] += vy[i] * dt;
+  }
+}
+
+function draw() {
+  ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, W);
+  const gl = TG[stage].gl;
+  for (let i = 0; i < N; i++) {
+    if (Math.random() < .04) vr[i] ^= 1;
+    const x = px[i] + Math.sin(time * 3 + ph[i]) * 1.3 - GW / 2, y = py[i] + Math.cos(time * 2.3 + ph[i] * 1.7) * 1.3 - GH / 2;
+    ctx.drawImage(gl[vr[i]][i], x | 0, y | 0);
+  }
+}
+
+let last = performance.now();
+(function loop(now) {
+  const dt = Math.min((now - last) / 1000, .05); last = now;
+  step(dt); draw(); requestAnimationFrame(loop);
+})(last);
+
+const next = () => go((stage + 1) % 2);
+addEventListener('keydown', e => { if (e.code === 'Space') { e.preventDefault(); next(); } });
+cv.addEventListener('pointerdown', next);
+</script>
 </body>
 </html>
