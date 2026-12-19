@@ -1,198 +1,663 @@
+
 <!DOCTYPE html>
-<html lang="id">
+<html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Special Letter</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEON BREAKER</title>
+
 <style>
-  html,body{margin:0;height:100%;background:#000;overflow:hidden;display:flex;align-items:center;justify-content:center}
-  canvas{width:min(100vw,100vh);height:min(100vw,100vh);background:#000;cursor:pointer}
-  #h{position:fixed;left:12px;bottom:10px;color:#666;font:13px sans-serif;pointer-events:none}
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Inter:wght@400;600;700&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #070910;
+  color: white;
+  font-family: 'Inter', sans-serif;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+.game-container {
+  width: min(94vw, 430px);
+  position: relative;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 18px;
+}
+
+.logo {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 19px;
+  font-weight: 900;
+  letter-spacing: 2px;
+}
+
+.logo span {
+  color: #00eaff;
+}
+
+.subtitle {
+  font-size: 9px;
+  color: #68748a;
+  letter-spacing: 3px;
+  margin-top: 5px;
+}
+
+.score-box {
+  text-align: right;
+}
+
+.score-label {
+  color: #64748b;
+  font-size: 9px;
+  letter-spacing: 2px;
+}
+
+.score {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 23px;
+  color: #00eaff;
+  margin-top: 3px;
+}
+
+.game-board {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  border: 1px solid #1a3040;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #090e18;
+  box-shadow: 0 0 35px #00d9ff0c;
+}
+
+canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  text-align: center;
+  padding: 25px;
+  background: #070910d9;
+  backdrop-filter: blur(7px);
+  z-index: 3;
+}
+
+.overlay.hidden {
+  display: none;
+}
+
+.overlay h1 {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 27px;
+  line-height: 1.4;
+  margin-bottom: 12px;
+}
+
+.overlay h1 span {
+  color: #00eaff;
+}
+
+.overlay p {
+  color: #8995aa;
+  font-size: 12px;
+  line-height: 1.8;
+  max-width: 260px;
+}
+
+.main-btn {
+  border: none;
+  background: #00dff5;
+  color: #061017;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 11px;
+  font-weight: 900;
+  padding: 15px 27px;
+  border-radius: 6px;
+  margin-top: 25px;
+  cursor: pointer;
+  transition: .2s;
+}
+
+.main-btn:hover {
+  background: white;
+  box-shadow: 0 0 25px #00eaff80;
+  transform: translateY(-2px);
+}
+
+.controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 17px;
+}
+
+.instructions {
+  color: #66758c;
+  font-size: 10px;
+  line-height: 1.8;
+}
+
+.pause-btn {
+  background: #111c29;
+  color: #00eaff;
+  border: 1px solid #1b3a4b;
+  border-radius: 6px;
+  padding: 10px 15px;
+  cursor: pointer;
+  font-size: 11px;
+}
+
+.mobile-controls {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  margin-top: 16px;
+}
+
+.move-btn {
+  width: 75px;
+  height: 42px;
+  border: 1px solid #1b3a4b;
+  background: #101a26;
+  color: #00eaff;
+  border-radius: 7px;
+  font-size: 18px;
+  touch-action: none;
+  user-select: none;
+}
+
+.move-btn:active {
+  background: #00dff5;
+  color: #071018;
+}
+
+.footer {
+  text-align: center;
+  margin-top: 17px;
+  color: #344256;
+  font-size: 9px;
+  letter-spacing: 2px;
+}
+
+@media (min-width: 600px) {
+  .mobile-controls {
+    opacity: .6;
+  }
+}
 </style>
 </head>
+
 <body>
-<canvas id="c" width="720" height="720"></canvas>
-<div id="h">Klik / tap / SPACE: ganti scene</div>
+
+<div class="game-container">
+
+  <header class="header">
+    <div>
+      <div class="logo">NEON<span>BREAKER</span></div>
+      <div class="subtitle">SURVIVAL PROTOCOL // 001</div>
+    </div>
+
+    <div class="score-box">
+      <div class="score-label">BEST SCORE</div>
+      <div class="score" id="bestScore">0000</div>
+    </div>
+  </header>
+
+  <div class="game-board">
+
+    <canvas id="game"></canvas>
+
+    <div class="overlay" id="startScreen">
+      <h1>ENTER THE<br><span>GRID.</span></h1>
+      <p>
+        Collect energy. Avoid the corrupted blocks.
+        Survive as long as you can.
+      </p>
+      <button class="main-btn" onclick="startGame()">
+        INITIALIZE GAME →
+      </button>
+    </div>
+
+    <div class="overlay hidden" id="gameOver">
+      <h1>SYSTEM<br><span>FAILED.</span></h1>
+      <p id="finalScore">Your score: 0</p>
+      <button class="main-btn" onclick="startGame()">
+        REBOOT SYSTEM ↻
+      </button>
+    </div>
+
+    <div class="overlay hidden" id="pauseScreen">
+      <h1>GAME<br><span>PAUSED.</span></h1>
+      <p>Take a breath. The grid is waiting.</p>
+      <button class="main-btn" onclick="togglePause()">
+        RESUME →
+      </button>
+    </div>
+
+  </div>
+
+  <div class="controls">
+    <div class="instructions">
+      MOVE: A / D OR ← / →<br>
+      COLLECT BLUE. AVOID RED.
+    </div>
+
+    <button class="pause-btn" onclick="togglePause()">
+      II PAUSE
+    </button>
+  </div>
+
+  <div class="mobile-controls">
+    <button class="move-btn" id="leftBtn">←</button>
+    <button class="move-btn" id="rightBtn">→</button>
+  </div>
+
+  <div class="footer">
+    BUILT FOR THE GRID. MADE TO SURVIVE.
+  </div>
+
+</div>
+
 <script>
-const TEXT = "FOR YOU";            // <-- ganti tulisan di amplop di sini
-const W = 720, CELL = 7, CH = ".:-=+*#%&@8", DUR = [5, 6]; // durasi scene (detik)
+const canvas = document.getElementById("game");
+const ctx = canvas.getContext("2d");
 
-const cv = document.getElementById('c'), ctx = cv.getContext('2d');
-const rnd = (a, b) => a + Math.random() * (b - a);
+const W = 400;
+const H = 500;
 
-/* ---------- helper gambar ---------- */
-function layer(fn) {
-  const c = document.createElement('canvas'); c.width = c.height = W;
-  const x = c.getContext('2d'); x.fillStyle = '#000'; x.fillRect(0, 0, W, W); fn(x); return x;
-}
-function poly(x, pts, fill, stroke, lw) {
-  x.beginPath(); pts.forEach((p, i) => i ? x.lineTo(p[0], p[1]) : x.moveTo(p[0], p[1])); x.closePath();
-  if (fill) { x.fillStyle = fill; x.fill(); }
-  if (stroke) { x.strokeStyle = stroke; x.lineWidth = lw; x.stroke(); }
-}
-function ell(cx, cy, a, b, rot, n = 48) {
-  const o = [];
-  for (let i = 0; i < n; i++) {
-    const t = 2 * Math.PI * i / n, px = a * Math.cos(t), py = b * Math.sin(t);
-    o.push([cx + px * Math.cos(rot) - py * Math.sin(rot), cy + px * Math.sin(rot) + py * Math.cos(rot)]);
-  }
-  return o;
-}
-function dot(x, cx, cy, r, col) { x.fillStyle = col; x.beginPath(); x.arc(cx, cy, r, 0, 7); x.fill(); }
-function heart(x, cx, cy, r, col) {
-  dot(x, cx - r * .55, cy - r * .3, r * .62, col); dot(x, cx + r * .55, cy - r * .3, r * .62, col);
-  poly(x, [[cx - r * 1.12, cy - r * .05], [cx + r * 1.12, cy - r * .05], [cx, cy + r * 1.2]], col);
-}
-function bez(p0, p1, p2, p3, n = 60) {
-  const o = [];
-  for (let i = 0; i <= n; i++) {
-    const t = i / n, u = 1 - t;
-    o.push([u ** 3 * p0[0] + 3 * u * u * t * p1[0] + 3 * u * t * t * p2[0] + t ** 3 * p3[0],
-            u ** 3 * p0[1] + 3 * u * u * t * p1[1] + 3 * u * t * t * p2[1] + t ** 3 * p3[1]]);
-  }
-  return o;
-}
-function leaf(x, b, ang, len, wd, col) {
-  const top = [], bot = [];
-  for (let i = 0; i <= 20; i++) {
-    const t = i / 20, w = Math.sin(Math.PI * t) * wd;
-    const ax = b[0] + Math.cos(ang) * len * t, ay = b[1] + Math.sin(ang) * len * t;
-    top.push([ax - Math.sin(ang) * w, ay + Math.cos(ang) * w]);
-    bot.push([ax + Math.sin(ang) * w, ay - Math.cos(ang) * w]);
-  }
-  poly(x, top.concat(bot.reverse()), col);
+canvas.width = W;
+canvas.height = H;
+
+const scoreDisplay = document.getElementById("bestScore");
+const startScreen = document.getElementById("startScreen");
+const gameOverScreen = document.getElementById("gameOver");
+const pauseScreen = document.getElementById("pauseScreen");
+
+let player;
+let obstacles = [];
+let energy = [];
+let particles = [];
+
+let score = 0;
+let best = Number(localStorage.getItem("neonBest")) || 0;
+let speed = 2.5;
+let frame = 0;
+let playing = false;
+let paused = false;
+let animationId;
+
+let keys = {
+  left: false,
+  right: false
+};
+
+scoreDisplay.textContent = String(best).padStart(4, "0");
+
+function reset() {
+  player = {
+    x: W / 2,
+    y: H - 65,
+    width: 23,
+    height: 23,
+    speed: 5
+  };
+
+  obstacles = [];
+  energy = [];
+  particles = [];
+  score = 0;
+  speed = 2.5;
+  frame = 0;
 }
 
-/* ---------- bentuk 1: amplop ---------- */
-const letterCtx = layer(x => {
-  const w = W * .84, h = W * .58, x0 = (W - w) / 2, y0 = (W - h) / 2, mid = [x0 + w / 2, y0 + h * .55];
-  const g = x.createLinearGradient(0, y0, 0, y0 + h); g.addColorStop(0, 'rgb(235,150,80)'); g.addColorStop(1, 'rgb(175,95,50)');
-  x.fillStyle = g; x.fillRect(x0, y0, w, h);
-  poly(x, [[x0, y0], [x0, y0 + h], mid], 'rgb(150,85,45)');
-  poly(x, [[x0 + w, y0], [x0 + w, y0 + h], mid], 'rgb(150,85,45)');
-  poly(x, [[x0, y0 + h], [x0 + w, y0 + h], mid], 'rgb(195,112,62)');
-  poly(x, [[x0, y0], [x0 + w, y0], mid], 'rgb(250,175,105)');
-  x.strokeStyle = 'rgb(255,215,160)'; x.lineWidth = 3; x.strokeRect(x0, y0, w, h);
-  heart(x, mid[0], mid[1] - 4, W * .04, 'rgb(255,80,170)');
-  x.font = `bold ${W * .13}px Arial, Helvetica, sans-serif`; x.textAlign = 'center'; x.textBaseline = 'middle';
-  x.fillStyle = 'rgb(25,8,4)'; x.fillText(TEXT, W / 2, y0 + h * .8); // gelap -> jadi "lubang" di partikel
+function startGame() {
+  cancelAnimationFrame(animationId);
+
+  reset();
+
+  playing = true;
+  paused = false;
+
+  startScreen.classList.add("hidden");
+  gameOverScreen.classList.add("hidden");
+  pauseScreen.classList.add("hidden");
+
+  loop();
+}
+
+function togglePause() {
+  if (!playing) return;
+
+  paused = !paused;
+
+  if (paused) {
+    pauseScreen.classList.remove("hidden");
+  } else {
+    pauseScreen.classList.add("hidden");
+    loop();
+  }
+}
+
+document.addEventListener("keydown", e => {
+  if (["ArrowLeft", "ArrowRight", " "].includes(e.key)) {
+    e.preventDefault();
+  }
+
+  if (e.key === "ArrowLeft" || e.key.toLowerCase() === "a") {
+    keys.left = true;
+  }
+
+  if (e.key === "ArrowRight" || e.key.toLowerCase() === "d") {
+    keys.right = true;
+  }
+
+  if (e.key.toLowerCase() === "p") {
+    togglePause();
+  }
 });
 
-/* ---------- bentuk 2: mawar ---------- */
-const roseCtx = layer(x => {
-  const cx = W / 2, cy = W * .33, R = W * .19;
-  const stem = bez([cx, cy + R], [cx + W * .07, cy + W * .25], [cx - W * .09, cy + W * .4], [cx + 6, W * .94]);
-  stem.forEach(p => dot(x, p[0], p[1], 7, 'rgb(40,150,120)'));
-  leaf(x, stem[34], -25 * Math.PI / 180, W * .17, W * .035, 'rgb(50,170,130)');
-  leaf(x, stem[20], 205 * Math.PI / 180, W * .15, W * .032, 'rgb(35,130,105)');
-  poly(x, [[cx - R * .8, cy + R * .25], [cx + R * .8, cy + R * .25], [cx + R * .22, cy + R * 1.05], [cx - R * .22, cy + R * 1.05]], 'rgb(150,15,30)');
-  [-.9, -.3, .3, .9].forEach(a => leaf(x, [cx, cy + R], Math.PI / 2 + a * 1.1, R * .7, R * .12, 'rgb(45,150,110)'));
-  for (let k = 0; k < 5; k++) { const a = k * 2 * Math.PI / 5;
-    poly(x, ell(cx + Math.cos(a) * R * .55, cy + Math.sin(a) * R * .45, R * .55, R * .72, a + Math.PI / 2), 'rgb(125,8,24)'); }
-  for (let k = 0; k < 5; k++) { const a = k * 2 * Math.PI / 5 + Math.PI / 5;
-    poly(x, ell(cx + Math.cos(a) * R * .3, cy + Math.sin(a) * R * .26, R * .45, R * .58, a + Math.PI / 2), 'rgb(190,20,36)', 'rgb(18,0,4)', 3); }
-  poly(x, ell(cx, cy, R * .5, R * .5, 0), 'rgb(228,48,56)', 'rgb(18,0,4)', 3);
-  x.strokeStyle = 'rgb(18,0,4)'; x.lineWidth = 4; x.beginPath();
-  for (let i = 0; i <= 140; i++) { const t = i / 140 * 14, r = R * .42 * t / 14;
-    i ? x.lineTo(cx + Math.cos(t) * r, cy + Math.sin(t) * r) : x.moveTo(cx, cy); }
-  x.stroke();
-  x.strokeStyle = 'rgb(255,120,105)'; x.beginPath(); x.arc(cx, cy, R * .8, .4, 1.7); x.stroke();
-  x.strokeStyle = 'rgb(45,85,210)'; x.lineWidth = 2;   // garis "sinar" biru
-  [-.55, -.2, .15].forEach(d => { const y = cy + R * d;
-    x.beginPath(); x.moveTo(cx - R * 2.4, y); x.lineTo(cx - R * 1.1, y); x.moveTo(cx + R * 1.1, y); x.lineTo(cx + R * 2.4, y); x.stroke(); });
+document.addEventListener("keyup", e => {
+  if (e.key === "ArrowLeft" || e.key.toLowerCase() === "a") {
+    keys.left = false;
+  }
+
+  if (e.key === "ArrowRight" || e.key.toLowerCase() === "d") {
+    keys.right = false;
+  }
 });
 
-/* ---------- ubah gambar jadi titik target ---------- */
-function sample(x) {
-  const d = x.getImageData(0, 0, W, W).data, g = Math.floor(W / CELL), P = [], C = [];
-  for (let gx = 0; gx < g; gx++) for (let gy = 0; gy < g; gy++) {
-    let n = 0, r = 0, gg = 0, b = 0;
-    for (let i = 0; i < CELL; i++) for (let j = 0; j < CELL; j++) {
-      const k = ((gy * CELL + j) * W + gx * CELL + i) * 4, R = d[k], G = d[k + 1], B = d[k + 2];
-      if ((R + G + B) / 3 > 25) { n++; r += R; gg += G; b += B; }
+function bindButton(id, direction) {
+  const btn = document.getElementById(id);
+
+  btn.addEventListener("pointerdown", e => {
+    e.preventDefault();
+    keys[direction] = true;
+    btn.setPointerCapture(e.pointerId);
+  });
+
+  ["pointerup", "pointercancel", "lostpointercapture"].forEach(event => {
+    btn.addEventListener(event, () => {
+      keys[direction] = false;
+    });
+  });
+}
+
+bindButton("leftBtn", "left");
+bindButton("rightBtn", "right");
+
+function spawnObstacle() {
+  const width = 25 + Math.random() * 30;
+
+  obstacles.push({
+    x: Math.random() * (W - width),
+    y: -35,
+    width,
+    height: 17 + Math.random() * 12,
+    speed: speed + Math.random() * 1.5
+  });
+}
+
+function spawnEnergy() {
+  energy.push({
+    x: 20 + Math.random() * (W - 40),
+    y: -20,
+    radius: 7,
+    speed: speed * .85
+  });
+}
+
+function createParticles(x, y, color, amount = 10) {
+  for (let i = 0; i < amount; i++) {
+    const angle = Math.random() * Math.PI * 2;
+    const force = 1 + Math.random() * 3;
+
+    particles.push({
+      x,
+      y,
+      vx: Math.cos(angle) * force,
+      vy: Math.sin(angle) * force,
+      life: 1,
+      color
+    });
+  }
+}
+
+function drawGrid() {
+  ctx.strokeStyle = "#142130";
+  ctx.lineWidth = 1;
+
+  for (let x = 0; x < W; x += 40) {
+    ctx.beginPath();
+    ctx.moveTo(x, 0);
+    ctx.lineTo(x, H);
+    ctx.stroke();
+  }
+
+  for (let y = 0; y < H; y += 40) {
+    ctx.beginPath();
+    ctx.moveTo(0, y);
+    ctx.lineTo(W, y);
+    ctx.stroke();
+  }
+}
+
+function drawPlayer() {
+  ctx.save();
+
+  ctx.translate(player.x, player.y);
+
+  ctx.shadowBlur = 22;
+  ctx.shadowColor = "#00eaff";
+
+  ctx.fillStyle = "#00eaff";
+  ctx.beginPath();
+
+  ctx.moveTo(0, -15);
+  ctx.lineTo(14, 0);
+  ctx.lineTo(0, 15);
+  ctx.lineTo(-14, 0);
+
+  ctx.closePath();
+  ctx.fill();
+
+  ctx.shadowBlur = 0;
+  ctx.fillStyle = "#ffffff";
+
+  ctx.beginPath();
+  ctx.arc(0, 0, 3, 0, Math.PI * 2);
+  ctx.fill();
+
+  ctx.restore();
+}
+
+function drawObstacles() {
+  obstacles.forEach(o => {
+    ctx.save();
+
+    ctx.shadowColor = "#ff3155";
+    ctx.shadowBlur = 15;
+
+    ctx.fillStyle = "#ff3155";
+
+    ctx.fillRect(o.x, o.y, o.width, o.height);
+
+    ctx.fillStyle = "#ff8799";
+    ctx.fillRect(o.x + 4, o.y + 3, o.width - 8, 2);
+
+    ctx.restore();
+  });
+}
+
+function drawEnergy() {
+  energy.forEach(e => {
+    ctx.save();
+
+    ctx.shadowColor = "#00eaff";
+    ctx.shadowBlur = 20;
+
+    ctx.fillStyle = "#00eaff";
+
+    ctx.beginPath();
+    ctx.arc(e.x, e.y, e.radius, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.restore();
+  });
+}
+
+function drawParticles() {
+  particles.forEach(p => {
+    ctx.globalAlpha = p.life;
+    ctx.fillStyle = p.color;
+
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, 2, 0, Math.PI * 2);
+    ctx.fill();
+
+    p.x += p.vx;
+    p.y += p.vy;
+    p.life -= .025;
+  });
+
+  ctx.globalAlpha = 1;
+
+  particles = particles.filter(p => p.life > 0);
+}
+
+function hit(a, b) {
+  return (
+    a.x - a.width / 2 < b.x + b.width &&
+    a.x + a.width / 2 > b.x &&
+    a.y - a.height / 2 < b.y + b.height &&
+    a.y + a.height / 2 > b.y
+  );
+}
+
+function update() {
+  frame++;
+
+  // Difficulty increases over time
+  speed = 2.5 + Math.min(score / 150, 5);
+
+  if (keys.left) player.x -= player.speed;
+  if (keys.right) player.x += player.speed;
+
+  player.x = Math.max(15, Math.min(W - 15, player.x));
+
+  if (frame % Math.max(18, Math.floor(55 - speed * 5)) === 0) {
+    spawnObstacle();
+  }
+
+  if (frame % 85 === 0) {
+    spawnEnergy();
+  }
+
+  obstacles.forEach(o => {
+    o.y += o.speed;
+
+    if (hit(player, o)) {
+      endGame();
     }
-    if (n / (CELL * CELL) > .35) { P.push([gx * CELL + CELL / 2, gy * CELL + CELL / 2]); C.push([r / n, gg / n, b / n]); }
-  }
-  return { P, C };
-}
+  });
 
-/* ---------- glyph (karakter) di-cache biar ngebut ---------- */
-const GW = 10, GH = 14, cache = new Map();
-function glyph(c) {
-  const b = Math.max(...c) / 255;
-  const i = Math.min(CH.length - 1, Math.max(0, Math.floor(b * CH.length + rnd(-1.3, 1.3))));
-  const col = c.map(v => Math.min(255, v * 1.15 + 20) | 0).map(v => (v / 12 | 0) * 12 + 6);
-  const key = i + '|' + col.join(',');
-  if (!cache.has(key)) {
-    const g = document.createElement('canvas'); g.width = GW; g.height = GH;
-    const x = g.getContext('2d'); x.font = 'bold 11px Consolas,"DejaVu Sans Mono","Courier New",monospace';
-    x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillStyle = `rgb(${col})`; x.fillText(CH[i], GW / 2, GH / 2);
-    cache.set(key, g);
-  }
-  return cache.get(key);
-}
+  energy.forEach(e => {
+    e.y += e.speed;
 
-/* ---------- partikel ---------- */
-const shapes = [sample(letterCtx), sample(roseCtx)];
-const N = Math.max(...shapes.map(s => s.P.length));
-const TG = shapes.map(s => {
-  const tx = new Float32Array(N), ty = new Float32Array(N), gl = [[], []];
-  const idx = [...s.P.keys()].sort(() => Math.random() - .5);
-  for (let i = 0; i < N; i++) {
-    const extra = i >= idx.length, k = extra ? Math.random() * s.P.length | 0 : idx[i], j = extra ? 3 : 0;
-    tx[i] = s.P[k][0] + rnd(-j, j); ty[i] = s.P[k][1] + rnd(-j, j);
-    gl[0].push(glyph(s.C[k])); gl[1].push(glyph(s.C[k]));  // 2 varian -> efek berkelip
-  }
-  return { tx, ty, gl };
-});
+    const distance = Math.hypot(
+      player.x - e.x,
+      player.y - e.y
+    );
 
-const px = new Float32Array(N).map(() => rnd(0, W)), py = new Float32Array(N).map(() => rnd(0, W));
-const vx = new Float32Array(N), vy = new Float32Array(N);
-const delay = new Float32Array(N).map(() => rnd(0, 1.3));
-const ph = new Float32Array(N).map(() => rnd(0, 6.28));
-const vr = new Uint8Array(N).map(() => Math.random() < .5 ? 1 : 0);
-let stage = 0, t = 0, time = 0;
+    if (distance < 21) {
+      score += 25;
 
-function go(k) {  // meledak berputar, lalu ditarik ke bentuk baru
-  stage = k; t = 0;
-  for (let i = 0; i < N; i++) {
-    let dx = px[i] - W / 2, dy = py[i] - W / 2; const l = Math.hypot(dx, dy) + 1e-6; dx /= l; dy /= l;
-    const sp = rnd(150, 650), n = () => (Math.random() + Math.random() + Math.random() - 1.5) * 120;
-    vx[i] = dx * sp * .7 - dy * sp * .6 + n(); vy[i] = dy * sp * .7 + dx * sp * .6 + n();
-    delay[i] = rnd(.25, 1.1);
-  }
-}
+      createParticles(e.x, e.y, "#00eaff", 14);
 
-function step(dt) {
-  time += dt; t += dt;
-  if (t >= DUR[stage]) go((stage + 1) % 2);
-  const { tx, ty } = TG[stage], da = Math.exp(-9 * dt), di = Math.exp(-1.8 * dt);
-  for (let i = 0; i < N; i++) {
-    if (t >= delay[i]) { vx[i] += (tx[i] - px[i]) * 45 * dt; vy[i] += (ty[i] - py[i]) * 45 * dt; vx[i] *= da; vy[i] *= da; }
-    else { vx[i] *= di; vy[i] *= di; }
-    px[i] += vx[i] * dt; py[i] += vy[i] * dt;
-  }
+      e.collected = true;
+    }
+  });
+
+  obstacles = obstacles.filter(o => o.y < H + 40);
+  energy = energy.filter(e => e.y < H + 30 && !e.collected);
+
+  score += .04;
+
+  drawParticles();
 }
 
 function draw() {
-  ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, W);
-  const gl = TG[stage].gl;
-  for (let i = 0; i < N; i++) {
-    if (Math.random() < .04) vr[i] ^= 1;
-    const x = px[i] + Math.sin(time * 3 + ph[i]) * 1.3 - GW / 2, y = py[i] + Math.cos(time * 2.3 + ph[i] * 1.7) * 1.3 - GH / 2;
-    ctx.drawImage(gl[vr[i]][i], x | 0, y | 0);
+  ctx.clearRect(0, 0, W, H);
+
+  drawGrid();
+  drawEnergy();
+  drawObstacles();
+  drawPlayer();
+  drawParticles();
+
+  ctx.fillStyle = "#ffffff";
+  ctx.font = "10px Orbitron";
+  ctx.fillText("SCORE " + Math.floor(score), 15, 25);
+
+  ctx.fillStyle = "#00eaff";
+  ctx.fillText("LEVEL " + (1 + Math.floor(score / 100)), W - 90, 25);
+}
+
+function endGame() {
+  if (!playing) return;
+
+  playing = false;
+
+  createParticles(player.x, player.y, "#00eaff", 25);
+
+  if (score > best) {
+    best = Math.floor(score);
+    localStorage.setItem("neonBest", best);
+    scoreDisplay.textContent = String(best).padStart(4, "0");
+  }
+
+  document.getElementById("finalScore").textContent =
+    "YOUR SCORE: " + Math.floor(score);
+
+  gameOverScreen.classList.remove("hidden");
+}
+
+function loop() {
+  if (!playing || paused) return;
+
+  update();
+  draw();
+
+  if (playing) {
+    animationId = requestAnimationFrame(loop);
   }
 }
 
-let last = performance.now();
-(function loop(now) {
-  const dt = Math.min((now - last) / 1000, .05); last = now;
-  step(dt); draw(); requestAnimationFrame(loop);
-})(last);
+// Initial static background
+reset();
+draw();
 
-const next = () => go((stage + 1) % 2);
-addEventListener('keydown', e => { if (e.code === 'Space') { e.preventDefault(); next(); } });
-cv.addEventListener('pointerdown', next);
 </script>
 </body>
 </html>
